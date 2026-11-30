@@ -2,7 +2,7 @@
 
 **Data:** 28/11/2026
 **Escopo:** backend (`backend/`, `database.py`, migrations), frontend (`frontend/`) e a integração entre os dois
-**Resultado:** 28 achados (18 de segurança e 10 de UI/UX), 27 corrigidos no código. Ficam os riscos residuais da seção 6 (dependem de decisão, de acesso ao banco real ou de infraestrutura)
+**Resultado:** 33 achados (23 de segurança e 10 de UI/UX), 32 corrigidos. Os 5 achados novos de 30/11 (S-19 a S-23) vieram do teste em PostgreSQL e da verificação do banco real; as migrations 006 e 007 **já estão aplicadas no Supabase**. Ficam os riscos residuais da seção 6
 **Estado do código:** comitado localmente na `main` (commit "fix: security and UI/UX audit of 2026-11-28"), **ainda não publicado no repositório e sem deploy** (ver seção 8)
 
 ---
@@ -91,6 +91,24 @@ Severidade: **Crítica** (tomada de conta), **Alta**, **Média**, **Baixa**.
 
 ---
 
+### 3.4 PostgreSQL e banco real (30/11/2026)
+
+Na primeira rodada contra PostgreSQL 16 de verdade (contêiner descartável) e na verificação do projeto Supabase de produção apareceram cinco achados que o SQLite escondia ou que ficam só no banco.
+
+| # | Sev. | Erro encontrado | Evidência | Ajuste | Teste |
+| --- | --- | --- | --- | --- | --- |
+| S-19 | Crítica | **Banco real aberto à internet.** Seis tabelas sem RLS (`empresas`, `pastas`, `notificacoes`, `produto_notas`, `produto_alteracoes`, `importacoes`) com leitura e escrita para `anon` (a chave pública do Supabase); quatro views `SECURITY DEFINER` (`vw_*`) legíveis por `anon`, que ignoram o RLS e expõem logins, cargos, produtos e lotes de todas as farmácias; `anon` e `authenticated` com privilégio em todas as tabelas | Alerta crítico do Supabase e consulta ao catálogo. Simulação local: `anon` leu 4 usuários e 1 empresa e **criou uma pasta** | Migration 007: RLS em toda tabela, views em `security_invoker`, `REVOKE` de `anon` e `authenticated`. O backend conecta como dono das tabelas e não usa a API REST do Supabase, então não é afetado | Aplicada no banco real e conferida (11 tabelas com RLS, `anon` e `authenticated` sem acesso, alertas ERROR e WARN zerados); 89 testes passando no Postgres depois dela |
+| S-20 | Alta | Criar pessoa e bloquear ou liberar pessoa gravavam `1` e `0` numa coluna `boolean`: **erro 500 no PostgreSQL** (no SQLite passava). Existia antes da auditoria | `psycopg2.errors.DatatypeMismatch` no `PATCH /users/:id` | Passa a gravar `bool` de Python | `test_fluxos_basicos`, nos dois motores |
+| S-21 | Média | CNPJ com máscara (18 caracteres) numa coluna `VARCHAR(14)` e CEP de 9 caracteres em `VARCHAR(8)`: erro 500. Limite do site em 200 numa coluna de 150 | `StringDataRightTruncation` | O servidor guarda só os dígitos (CNPJ de 14, CEP de 8) e o limite do site passa a 150, igual às colunas do banco real (conferidas) | Teste do caso bom e dos casos de CNPJ e CEP inválidos |
+| S-22 | Alta | **Queda silenciosa para SQLite.** O `psycopg2` estava comentado em `backend/requirements.txt`; sem ele o backend só imprime um aviso e sobe contra um SQLite local vazio, no lugar do Supabase | Primeira execução contra Postgres caiu para SQLite sem erro | `psycopg2-binary` instalado pelo `requirements.txt`; em produção a ausência do driver impede a subida | 2 testes de produção |
+| S-23 | Baixa | Três funções de gatilho (`fn_*`) sem `search_path` fixo (alerta do Supabase) | Alerta `function_search_path_mutable` | Migration 007 fixa `public, pg_temp` | Conferido no banco real |
+
+**S-05 no banco real.** Antes: `UNIQUE (ean)` no banco inteiro; verificada a ausência de EAN repetido na mesma empresa (a migration podia rodar). Depois da 006: índice `uk_produtos_empresa_ean` em `(id_empresa, ean)`, restrição antiga removida, nenhuma linha alterada.
+
+**Testes nos dois motores.** A suíte do backend passou a rodar também contra PostgreSQL (`VALIDE_TEST_DB=postgres`): **89 testes passando em SQLite e em PostgreSQL 16**. Foram adicionados 9 testes de fluxo (criar e bloquear pessoa, pastas, produto, lote, saída, estorno, ajuste, histórico, listagens) que exercitam SQL que só funciona direito nos dois motores.
+
+**Estado do banco real depois da aplicação** (projeto Supabase de produção, conferido por consulta de leitura): 1 empresa, 4 usuários, 12 produtos, 14 lotes, 10 movimentações e 4 pastas, **as mesmas contagens de antes**. O banco contém só dados de demonstração.
+
 ## 4. UI/UX: erros encontrados e ajustes
 
 Medido pelo axe-core (WCAG 2.0 a 2.2 nível AA e boas práticas), por medição de geometria e pelo console, em 33 telas × 3 larguras × 2 temas.
@@ -173,8 +191,8 @@ Dos 65 alvos da 2ª rodada, 35 são os dias do calendário (aceitos, 6.4). O res
 
 ### 6.1 Depende do time ou de acesso que não tenho
 
-1. **Aplicar a migration 006 no Supabase e no Render.** Os arquivos estão em `supabase/migrations/` e entraram na lista dos scripts de aplicar, mas não apliquei em banco nenhum e **não testei contra um PostgreSQL de verdade**. Bancos SQLite locais antigos têm de ser apagados (`data/valide.db`) para pegar a nova definição.
-2. **A senha do Supabase vazada no histórico do git** (pendência do Antônio desde 09/11, `Banco/.env`). Não rotacionei e não reescrevi o histórico. Continua exposta até ele trocar.
+1. **Migrations 006 e 007 no Render, se ele for usado.** No Supabase de produção as duas **já foram aplicadas e conferidas** (30/11), e a suíte rodou em PostgreSQL 16 de verdade. O Render não foi verificado. Bancos SQLite locais antigos têm de ser apagados (`data/valide.db`) para pegar a nova definição.
+2. **As senhas dos 4 usuários do banco real** (`admin`, `farmaceutico`, `balconista`, `mariana`) são hashes válidos de 120 mil iterações, provavelmente da senha de demonstração. Troque antes de expor o sistema. **A senha do Supabase vazada no histórico do git** (pendência do Antônio desde 09/11, `Banco/.env`). Não rotacionei e não reescrevi o histórico. Continua exposta até ele trocar.
 3. **Variáveis de produção do backend** (seção 7). Sem elas o servidor **recusa subir**, o que é de propósito.
 
 ### 6.2 Mudança de comportamento que o time precisa saber
@@ -222,7 +240,7 @@ No Next (Vercel), nada novo: `API_ORIGIN` e `NEXT_PUBLIC_API_*` seguem como ante
 
 ## 8. Arquivos alterados e como repetir
 
-**Registro no repositório (30/11/2026).** A auditoria está num commit local, **sem push e sem deploy**. O commit leva só o que é da auditoria: 99 arquivos, montados assim:
+**Registro no repositório (30/11/2026).** A auditoria está em cinco commits locais, **sem push e sem deploy**: o principal (99 arquivos, abaixo), a correção dos erros achados no PostgreSQL (boolean, tamanhos de coluna, queda silenciosa para SQLite, suíte nos dois motores), o script de verificação da 006 e a migration 007 com o seu script de verificação. O commit principal leva só o que é da auditoria, montado assim:
 
 - 92 arquivos que só a auditoria alterou ou criou (inclui testes, `throttle.py`, migration 006, `csp.ts`, `cookie-options.ts`, relatório, roteiros e evidências).
 - 6 arquivos que a auditoria compartilha com trabalho em andamento do Antônio ou da 086 (`backend/deps.py`, `database.py`, `frontend/next.config.ts`, `header-actions.tsx`, `lib/api/client.ts`, `lib/services/demo-store.ts`): entrou a versão do último commit mais **só** as alterações da auditoria. O restante continua na árvore de trabalho, sem commit.
