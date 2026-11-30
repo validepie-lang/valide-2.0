@@ -132,13 +132,16 @@ def criar(dados: dict = Depends(corpo), sessao: Sessao = Depends(sessao_atual)):
             conn,
             """
             INSERT INTO usuarios (nome, login, senha_hash, ativo, id_perfil, id_empresa)
-            VALUES (%(nome)s, %(login)s, %(hash)s, 1, %(perfil)s, %(empresa)s)
+            VALUES (%(nome)s, %(login)s, %(hash)s, %(ativo)s, %(perfil)s, %(empresa)s)
             RETURNING id_usuario
             """,
             {
                 "nome": nome,
                 "login": login,
                 "hash": gerar_hash_senha(senha),
+                # bool de Python: o SQLite grava 1 e o PostgreSQL grava TRUE. O literal
+                # `1` dava erro 500 no PostgreSQL (coluna boolean), achado de 30/11/2026
+                "ativo": True,
                 "perfil": id_perfil,
                 "empresa": sessao.id_empresa,
             },
@@ -180,7 +183,7 @@ def editar(id_usuario: int, dados: dict = Depends(corpo), sessao: Sessao = Depen
                     "Você não pode mudar o próprio cargo nem bloquear o próprio acesso. "
                     "Peça a outro administrador."
                 )
-            colunas["ativo"] = 1 if ativo else 0
+            colunas["ativo"] = ativo  # bool: `0` dava erro 500 no PostgreSQL (coluna boolean)
 
         if "role" in dados:
             nivel = _nivel_do_cargo(dados.get("role"))

@@ -68,3 +68,17 @@ def test_producao_desliga_docs_e_liga_hsts():
     assert r.returncode == 0, r.stderr
     linha = r.stdout.strip().splitlines()[-1]
     assert linha.startswith("404 404 max-age=31536000"), linha
+
+
+_SEM_DRIVER = "import sys; sys.modules['psycopg2'] = None; import database as d; print('ENGINE', d.DB_ENGINE)"
+
+
+def test_producao_sem_driver_do_postgres_recusa_subir_em_vez_de_cair_para_sqlite():
+    # Sem este cuidado o servidor subia "de pé" contra um SQLite local vazio no lugar do Supabase
+    r = _subir({"VALIDE_ENV": "production", "DB_ENGINE": "postgres", "SESSION_SECRET": "z" * 48}, _SEM_DRIVER)
+    assert r.returncode != 0 and "psycopg2" in r.stderr
+
+
+def test_desenvolvimento_sem_driver_do_postgres_ainda_cai_para_sqlite_com_aviso():
+    r = _subir({"DB_ENGINE": "postgres"}, _SEM_DRIVER)
+    assert r.returncode == 0 and "ENGINE sqlite" in r.stdout and "AVISO" in r.stdout

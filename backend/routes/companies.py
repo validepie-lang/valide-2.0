@@ -51,6 +51,7 @@ _ENDERECO = {
 # Tamanho máximo e rótulo de cada campo de texto: o que passa daqui o banco
 # truncaria ou recusaria com 500, e nenhuma farmácia real chega perto.
 _LIMITES = {
+    # Tamanhos = os das colunas do PostgreSQL (migration 001/003): cnpj e cep guardam só dígitos
     "cnpj": (18, "O CNPJ"),
     "razao_social": (150, "A razão social"),
     "nome_fantasia": (150, "O nome fantasia"),
@@ -59,7 +60,7 @@ _LIMITES = {
     "regime_tributario": (40, "O regime tributário"),
     "telefone": (20, "O telefone"),
     "email": (120, "O e-mail"),
-    "site": (200, "O site"),
+    "site": (150, "O site"),
     "cep": (9, "O CEP"),
     "logradouro": (150, "A rua"),
     "numero": (20, "O número"),
@@ -84,8 +85,17 @@ def _texto(coluna: str, valor):
     limite, rotulo = _LIMITES[coluna]
     if len(texto) > limite:
         raise erro_validacao(f"{rotulo} tem até {limite} caracteres.")
-    if coluna == "cnpj" and texto and not _CNPJ.match(texto):
-        raise erro_validacao("O CNPJ tem só números, ponto, barra e traço.")
+    if coluna == "cnpj" and texto:
+        if not _CNPJ.match(texto):
+            raise erro_validacao("O CNPJ tem só números, ponto, barra e traço.")
+        # A tela manda com máscara (18 letras); o banco guarda só os 14 dígitos
+        texto = re.sub(r"\D", "", texto)
+        if len(texto) != 14:
+            raise erro_validacao("O CNPJ tem 14 números.")
+    if coluna == "cep" and texto:
+        texto = re.sub(r"\D", "", texto)
+        if len(texto) != 8:
+            raise erro_validacao("O CEP tem 8 números.")
     if coluna == "email" and texto and not _EMAIL.match(texto):
         raise erro_validacao("Confira o e-mail: falta o @ ou o domínio.")
     if coluna == "site" and texto and not _SITE.match(texto):

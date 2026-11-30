@@ -8,6 +8,12 @@ processo com `TestClient`. Como rodar, da raiz do repositório:
     pip install -r backend/requirements-dev.txt
     python -m pytest backend/tests -q
 
+Por padrão roda em SQLite. Para rodar contra PostgreSQL de verdade (banco vazio,
+com as migrations 001 a 006 já aplicadas), defina `VALIDE_TEST_DB=postgres` e
+`SUPABASE_HOST`, `SUPABASE_PORT`, `SUPABASE_DB`, `SUPABASE_USER`,
+`SUPABASE_PASSWORD` e `SUPABASE_SSLMODE`. NUNCA aponte para o banco de produção:
+os testes criam empresas, usuários e produtos e trocam senhas.
+
 As variáveis de ambiente precisam existir ANTES de importar `backend`, porque
 `config.py` as lê na importação. Por isso o topo deste arquivo as define.
 """
@@ -22,7 +28,8 @@ RAIZ = Path(__file__).resolve().parent.parent.parent
 PASTA_TEMP = tempfile.mkdtemp(prefix="valide-testes-")
 BANCO = str(Path(PASTA_TEMP) / "valide.db")
 
-os.environ["DB_ENGINE"] = "sqlite"
+ENGINE = os.getenv("VALIDE_TEST_DB", "sqlite").lower()
+os.environ["DB_ENGINE"] = "postgres" if ENGINE == "postgres" else "sqlite"
 os.environ["SQLITE_PATH"] = BANCO
 os.environ["SESSION_SECRET"] = "segredo-de-teste-com-mais-de-trinta-e-dois-caracteres"
 os.environ["DEMO_PASSWORD"] = "valide123"
@@ -37,15 +44,50 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from database import DatabaseConnection  # noqa: E402
 
-# O SQLite nasce na primeira conexão (DDL + seed); só depois as migrations entram
-DatabaseConnection.get_connection().close()
-subprocess.run(
-    [sys.executable, str(RAIZ / "aplicar_migrations_sqlite.py")],
-    cwd=RAIZ,
-    env={**os.environ},
-    check=True,
-    capture_output=True,
-)
+if ENGINE != "postgres":
+    # O SQLite nasce na primeira conexão (DDL + seed); só depois as migrations entram
+    DatabaseConnection.get_connection().close()
+    subprocess.run(
+        [sys.executable, str(RAIZ / "aplicar_migrations_sqlite.py")],
+        cwd=RAIZ,
+        env={**os.environ},
+        check=True,
+        capture_output=True,
+    )
+
+
+def sql_cru(sql: str, params: tuple = ()) -> list:
+    """
+    SQL direto no banco de teste, fora da API (preparar dados que a API não cria,
+    como uma segunda empresa). Escreva com `?` e booleano em Python: serve aos dois motores.
+    """
+    if ENGINE == "postgres":
+        import psycopg2
+
+        conn = psycopg2.connect(
+            host=os.environ["SUPABASE_HOST"],
+            port=os.getenv("SUPABASE_PORT", "5432"),
+            dbname=os.getenv("SUPABASE_DB", "postgres"),
+            user=os.environ["SUPABASE_USER"],
+            password=os.environ["SUPABASE_PASSWORD"],
+            sslmode=os.getenv("SUPABASE_SSLMODE", "require"),
+        )
+        try:
+            with conn, conn.cursor() as cur:
+                cur.execute(sql.replace("?", "%s"), params)
+                return cur.fetchall() if cur.description else []
+        finally:
+            conn.close()
+    import sqlite3
+
+    conn = sqlite3.connect(BANCO)
+    try:
+        cur = conn.execute(sql, params)
+        linhas = cur.fetchall()
+        conn.commit()
+        return linhas
+    finally:
+        conn.close()
 
 from backend import throttle  # noqa: E402
 from backend.main import app  # noqa: E402
@@ -107,19 +149,14 @@ def balconista(api):
 @pytest.fixture(scope="session")
 def outra_empresa(api):
     """Uma segunda farmácia, com o seu administrador, para provar o isolamento."""
-    import sqlite3
-
-    banco = sqlite3.connect(BANCO)
-    banco.execute(
+    sql_cru(
         "INSERT INTO empresas (cnpj, razao_social, nome_fantasia) "
         "VALUES ('99999999000199', 'Outra LTDA', 'Outra Farmácia')"
     )
-    id_empresa = banco.execute("SELECT MAX(id_empresa) FROM empresas").fetchone()[0]
-    banco.execute(
+    id_empresa = sql_cru("SELECT MAX(id_empresa) FROM empresas")[0][0]
+    sql_cru(
         "INSERT INTO usuarios (nome, login, senha_hash, ativo, id_perfil, id_empresa) "
-        "VALUES ('Dono B', 'donob', ?, 1, 3, ?)",
-        (gerar_hash_senha(SENHA), id_empresa),
+        "VALUES ('Dono B', 'donob', ?, ?, 3, ?)",
+        (gerar_hash_senha(SENHA), True, id_empresa),
     )
-    banco.commit()
-    banco.close()
     return cliente_de("donob", api)

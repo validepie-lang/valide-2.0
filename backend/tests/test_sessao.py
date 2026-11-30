@@ -233,27 +233,22 @@ def test_hash_novo_usa_600_mil_iteracoes_e_o_antigo_sobe_de_nivel_no_login(api):
     assert senha_confere("SenhaAntiga-1", hash_120k)  # o antigo continua valendo
     assert precisa_novo_hash(hash_120k)
 
-    import sqlite3
-
-    from .conftest import BANCO
+    from .conftest import sql_cru
 
     # Usuário só deste teste: trocar o hash de alguém derruba a sessão dele (é o
     # que se quer), então não se mexe nos usuários que os outros testes usam
-    banco = sqlite3.connect(BANCO)
-    banco.execute(
+    sql_cru(
         "INSERT INTO usuarios (nome, login, senha_hash, ativo, id_perfil, id_empresa) "
-        "VALUES ('Hash Antigo', 'hash.antigo', ?, 1, 1, 1)",
-        (hash_120k,),
+        "VALUES ('Hash Antigo', 'hash.antigo', ?, ?, 1, 1)",
+        (hash_120k, True),
     )
-    banco.commit()
     # Entra com a senha antiga, e o hash no banco passa a ter 600 mil
     r = api.post("/api/v1/auth/login", json={"login": "hash.antigo", "password": "SenhaAntiga-1"})
     assert r.status_code == 200
-    novo = banco.execute("SELECT senha_hash FROM usuarios WHERE login='hash.antigo'").fetchone()[0]
+    novo = sql_cru("SELECT senha_hash FROM usuarios WHERE login = 'hash.antigo'")[0][0]
     assert f"${ITERACOES_PBKDF2}$" in novo
     # A sessão emitida nesse login já nasce com a impressão do hash NOVO
     assert api.get("/api/v1/auth/me").status_code == 200
-    banco.close()
     api.cookies.clear()
 
 

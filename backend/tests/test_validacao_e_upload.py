@@ -36,6 +36,8 @@ def produto(admin):
         {"website": "javascript:alert(1)"},
         {"cnpj": "<script>"},
         {"cnpj": ""},
+        {"cnpj": "123"},
+        {"address": {"zipCode": "123"}},
         {"legalName": "   "},
         {"address": {"state": "Goiás"}},
         {"address": {"zipCode": "1" * 50}},
@@ -55,11 +57,15 @@ def test_empresa_aceita_dado_bom_e_normaliza(admin):
             "website": "https://farmacia.com.br",
             "soonThresholdDays": 45,
             "timezone": "America/Sao_Paulo",
+            "cnpj": "18.472.905/0001-20",
             "address": {"state": "go", "zipCode": "74000-000"},
         },
     )
     assert r.status_code == 200, r.text
     assert r.json()["address"]["state"] == "GO"
+    # Máscara entra, dígitos ficam (cabe nas colunas de 14 e 8 do PostgreSQL)
+    assert r.json()["cnpj"] == "18472905000120"
+    assert r.json()["address"]["zipCode"] == "74000000"
     assert r.json()["soonThresholdDays"] == 45
     admin.patch("/api/v1/companies/current", json={"soonThresholdDays": 30})
 
