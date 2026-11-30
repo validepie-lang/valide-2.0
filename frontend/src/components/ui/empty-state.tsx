@@ -31,7 +31,7 @@ export function EmptyState({
     >
       {/* Ícone solto, sem quadrado (SPEC 4.6) */}
       <Icon className="size-8 text-fg-muted" strokeWidth={1.5} aria-hidden />
-      <h3 className="mt-4 text-section font-semibold text-fg">{title}</h3>
+      <h2 className="mt-4 text-section font-semibold text-fg">{title}</h2>
       <p className="mt-1.5 max-w-sm text-body text-fg-muted">{description}</p>
       {action ? (
         <div className={cn("mt-5 flex flex-wrap gap-2", align === "center" && "justify-center")}>

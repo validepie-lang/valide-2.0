@@ -13,7 +13,7 @@ export function EmptyStockState() {
     <div className="py-8">
       <div className="mx-auto max-w-2xl text-center">
         <PackageSearch className="mx-auto size-8 text-fg-muted" strokeWidth={1.5} aria-hidden />
-        <h3 className="mt-4 text-section font-semibold text-fg">Comece trazendo seus produtos</h3>
+        <h2 className="mt-4 text-section font-semibold text-fg">Comece trazendo seus produtos</h2>
         <p className="mx-auto mt-2 max-w-md text-body text-fg-muted">
           Você não precisa digitar produto por produto. Traga a lista que já existe no sistema da sua loja.
         </p>

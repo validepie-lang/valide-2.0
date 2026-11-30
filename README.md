@@ -18,6 +18,8 @@ Um repositório, três pastas, um dono por pasta.
 | `backend/` | API e regras de negócio | Pedro | a criar |
 | `banco/` | Modelagem e scripts do banco de dados | Antônio | a criar |
 
+**Segurança do backend (auditoria de 28/11/2026):** em produção (`VALIDE_ENV=production` ou `SESSION_COOKIE_SECURE=true`) o servidor só sobe com `SESSION_SECRET` de 32+ caracteres aleatórios, não semeia senha de demonstração e desliga `/api/v1/docs`. Trocar a senha de alguém derruba as sessões abertas dele. Testes: `pip install -r backend/requirements-dev.txt` e `python -m pytest backend/tests -q` na raiz. Relatório: `frontend/docs/06-validations/auditoria-2026-11/`.
+
 Quem cuida de QA e testes é o João, e Gabriel e Eduardo cuidam da parte de extensão com a farmácia parceira.
 
 **A regra é simples: cada um edita a própria pasta.** Como ninguém mexe no arquivo do outro, conflito de merge praticamente não acontece, mesmo com os três trabalhando ao mesmo tempo.

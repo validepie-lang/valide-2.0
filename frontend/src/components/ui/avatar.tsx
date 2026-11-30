@@ -15,13 +15,15 @@ export function Avatar({
   return (
     <span
       aria-hidden
+      // As iniciais saem por CSS (data-initials): são só desenho, e como texto da página
+      // faziam o botão da conta falhar em "rótulo no nome" (WCAG 2.5.3) com o nome "Conta de ..."
+      data-initials={initials(name)}
       className={cn(
-        "grid shrink-0 place-items-center rounded-pill bg-primary font-semibold text-primary-fg select-none",
+        "grid shrink-0 place-items-center rounded-pill bg-primary font-semibold text-primary-fg select-none after:content-[attr(data-initials)]",
         dim[size],
         className,
       )}
     >
-      {initials(name)}
     </span>
   )
 }

@@ -21,7 +21,7 @@ export function MovementsTable({
   return (
     <>
       {/* Desktop: tabela */}
-      <div className="hidden overflow-x-auto md:block">
+      <div className="relative hidden overflow-x-auto md:block">
         <table className="w-full border-collapse text-body">
           <thead>
             <tr className="border-b border-line text-left">

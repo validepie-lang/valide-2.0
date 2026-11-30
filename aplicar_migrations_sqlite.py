@@ -48,8 +48,8 @@ if not DB_PATH.is_absolute():
     DB_PATH = BASE / DB_PATH
 
 PASTA = BASE / "supabase" / "migrations" / "sqlite"
-# Por padrão, aplica a 003, a 004 e a 005 (nesta ordem).
-PADRAO = ["003", "004", "005"]
+# Por padrão, aplica a 003, a 004, a 005 e a 006 (nesta ordem).
+PADRAO = ["003", "004", "005", "006"]
 
 # Detecta comandos "ALTER TABLE <t> ADD COLUMN <col> ..." (para pular se a
 # coluna já existir — o SQLite não aceita "ADD COLUMN IF NOT EXISTS").

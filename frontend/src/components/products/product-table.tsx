@@ -46,7 +46,7 @@ export function ProductTable({
         Arraste a tabela para o lado para ver todas as colunas.
       </p>
       {/* Região com foco: quem usa teclado rola com as setas (WCAG 2.1.1) */}
-      <div role="region" aria-label="Tabela de produtos" tabIndex={0} className="overflow-x-auto">
+      <div role="region" aria-label="Tabela de produtos" tabIndex={0} className="relative overflow-x-auto">
         <table className="w-full min-w-[44rem] border-collapse lg:min-w-0">
           <thead>
             <tr className="border-b border-line bg-sunken text-left">
@@ -101,13 +101,13 @@ export function ProductTable({
               return (
                 <tr key={p.id} className="group border-b border-line last:border-b-0 hover:bg-primary-soft">
                   <Td className={cn(STICKY, "bg-surface group-hover:bg-primary-soft")}>
-                    <div className="flex min-h-10 items-stretch gap-3">
+                    <div className="flex min-h-11 items-stretch gap-3 md:min-h-10">
                       {/* Só aparece dentro de StockSelection (issue 069) */}
                       <RowCheckbox id={p.id} name={p.name} />
                       <span aria-hidden className={cn("w-1 shrink-0 rounded-pill", BAR[p.nearestExpiryStatus])} />
                       <Link
                         href={`/estoque/${p.id}`}
-                        className="block w-36 self-center text-body font-semibold text-fg hover:underline sm:w-56 lg:w-auto lg:max-w-sm"
+                        className="block w-36 self-center py-2.5 text-body font-semibold text-fg hover:underline sm:w-56 md:py-1 lg:w-auto lg:max-w-sm"
                       >
                         {p.name}
                       </Link>
@@ -145,7 +145,7 @@ export function ProductTable({
                       href={`/estoque/${p.id}/baixa`}
                       aria-label={`Registrar saída de ${p.name}`}
                       title="Registrar saída"
-                      className="inline-grid size-9 place-items-center rounded-sm text-fg-muted transition-colors hover:bg-surface hover:text-fg"
+                      className="inline-grid size-11 place-items-center rounded-sm md:size-9 text-fg-muted transition-colors hover:bg-surface hover:text-fg"
                     >
                       <ArrowDownToLine className="size-4" aria-hidden />
                     </Link>

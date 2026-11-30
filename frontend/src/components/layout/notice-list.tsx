@@ -107,7 +107,7 @@ export function NoticeList({ items }: { items: Notification[] }) {
                   aria-pressed={on}
                   onClick={() => setFilter(f.id)}
                   className={cn(
-                    "inline-flex h-9 items-center gap-1.5 rounded-pill border px-3.5 text-label font-semibold whitespace-nowrap transition-colors",
+                    "inline-flex h-11 items-center gap-1.5 rounded-pill border px-3.5 md:h-9 text-label font-semibold whitespace-nowrap transition-colors",
                     on
                       ? "border-primary bg-primary text-primary-fg"
                       : "border-line bg-surface text-fg hover:border-line-strong",

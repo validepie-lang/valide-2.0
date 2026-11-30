@@ -231,7 +231,10 @@ CREATE TABLE IF NOT EXISTS usuarios (
 -- TABELA 3: PRODUTOS -> Cadastro mestre de medicamentos
 CREATE TABLE IF NOT EXISTS produtos (
     id_produto      INTEGER PRIMARY KEY AUTOINCREMENT,
-    ean             TEXT UNIQUE,
+    -- Único por empresa, não no banco todo: o índice vem na migration sqlite 006
+    -- (a coluna id_empresa nasce na 003). UNIQUE aqui impedia duas farmácias de
+    -- cadastrar o mesmo código de barras.
+    ean             TEXT,
     nome_comercial  TEXT    NOT NULL,
     principio_ativo TEXT    NOT NULL,
     categoria       TEXT    NOT NULL,

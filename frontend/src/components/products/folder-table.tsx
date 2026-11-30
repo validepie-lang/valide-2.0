@@ -31,7 +31,8 @@ export function RiskCell({ folder }: { folder: RowView }) {
   return (
     <Link
       href={`/estoque?pasta=${folder.param}&status=expired,soon`}
-      className="font-medium text-fg tnum underline-offset-4 hover:underline"
+      // -m-2 p-2: o número é um dígito só (8px de largura); o preenchimento dá ao menos 24px de toque
+      className="-m-2 inline-block min-w-6 p-2 text-center font-medium text-fg tnum underline-offset-4 hover:underline"
     >
       {formatNumber(folder.atRiskCount)}
       <span className="sr-only"> vencidos e a vencer em {folder.name}</span>
@@ -144,7 +145,7 @@ export function FolderTable({
                   <FolderCheckbox folder={folder} checked={marked.has(folder.id)} onToggle={onMark} />
                   <Link
                     href={`/estoque?pasta=${folder.id}`}
-                    className="flex w-fit items-center gap-3 text-body font-medium text-fg underline-offset-4 hover:underline"
+                    className="flex min-h-11 w-fit items-center gap-3 text-body font-medium text-fg underline-offset-4 hover:underline md:min-h-0"
                   >
                     <FolderOpen className="size-5 shrink-0 text-fg-muted" aria-hidden />
                     {name(folder)}
@@ -176,7 +177,7 @@ export function FolderTable({
             <div className="min-w-0 flex-1">
               <Link
                 href={`/estoque?pasta=${folder.id}`}
-                className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-body font-medium text-fg underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 text-body font-medium text-fg underline-offset-4 hover:underline"
               >
                 {name(folder)}
               </Link>

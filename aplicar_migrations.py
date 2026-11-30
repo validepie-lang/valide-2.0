@@ -42,7 +42,7 @@ DSN = (
 
 PASTA = BASE / "supabase" / "migrations"
 # Por padrão, aplica da 003 em diante (001 e 002 já rodaram no painel).
-PADRAO = ["003", "004"]
+PADRAO = ["003", "004", "006"]
 
 
 def arquivos_a_aplicar(pref):

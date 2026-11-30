@@ -73,7 +73,7 @@ export function FilterBar({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <form action="/estoque" role="search" className="relative flex-1 sm:max-w-md">
+        <form action="/estoque" role="search" aria-label="Buscar no estoque" className="relative flex-1 sm:max-w-md">
           {/* A busca mantém os outros filtros */}
           {(["status", "pasta", "origem", "fornecedor", "marca", "ordem"] as const).map((key) =>
             params[key] ? <input key={key} type="hidden" name={key} value={params[key]} /> : null,
@@ -154,7 +154,7 @@ export function Chip({
       aria-current={active ? "true" : undefined}
       className={cn(
         // Sem sombra: os chips moram dentro do card da tabela desde a 029
-        "inline-flex h-10 items-center gap-2 rounded-pill border px-4 text-label font-semibold whitespace-nowrap transition-colors",
+        "inline-flex h-11 items-center gap-2 rounded-pill border px-4 md:h-10 text-label font-semibold whitespace-nowrap transition-colors",
         active
           ? "border-primary bg-primary text-primary-fg [&_.tnum]:text-primary-fg"
           : "border-line bg-surface text-fg hover:border-line-strong [&_.tnum]:text-fg-muted",

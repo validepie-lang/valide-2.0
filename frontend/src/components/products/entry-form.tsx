@@ -146,7 +146,7 @@ export function EntryForm({
           />
         </Card>
 
-        <aside className="flex flex-col gap-4">
+        <aside aria-label="Resumo" className="flex flex-col gap-4">
           <EntrySummary product={product} quantity={lot.quantity} />
 
           <div className="flex flex-col gap-2">

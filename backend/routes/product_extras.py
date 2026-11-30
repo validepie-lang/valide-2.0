@@ -17,7 +17,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, Request, UploadFile
 
-from ..config import FOTO_TAMANHO_MAXIMO, FOTO_TIPOS_ACEITOS, UPLOAD_DIR
+from ..config import API_PUBLIC_URL, FOTO_TAMANHO_MAXIMO, FOTO_TIPOS_ACEITOS, UPLOAD_DIR
 from ..db import conexao, transacao
 from ..deps import Sessao, corpo, sessao_atual
 from ..errors import erro_nao_encontrado, erro_validacao
@@ -72,12 +72,26 @@ def _alteracao(linha: dict) -> dict:
     return mudanca
 
 
+def _tipo_pelo_conteudo(conteudo: bytes) -> str | None:
+    """
+    O tipo REAL da imagem, lido dos primeiros bytes. O `Content-Type` que o
+    cliente manda é só uma afirmação: um HTML com cabeçalho `image/png` passava.
+    """
+    if conteudo.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if conteudo.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if conteudo[:4] == b"RIFF" and conteudo[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
 def _arquivo_da_foto(endereco: str | None) -> Path | None:
     """O caminho local da foto, quando o endereço aponta para o nosso /uploads."""
     if not endereco:
         return None
     nome = endereco.rsplit("/", 1)[-1]
-    if not nome or nome in {".", ".."}:
+    if not nome or nome in {".", ".."} or nome != Path(nome).name:
         return None
     return UPLOAD_DIR / nome
 
@@ -138,13 +152,20 @@ async def enviar_foto(
     if foto.content_type not in FOTO_TIPOS_ACEITOS:
         raise erro_validacao("Envie a foto em JPG, PNG ou WebP.", "PHOTO_NOT_ACCEPTED")
 
-    conteudo = await foto.read()
+    # Lê um byte a mais que o teto: se ele existe, a foto passou de 2 MB
+    conteudo = await foto.read(FOTO_TAMANHO_MAXIMO + 1)
     if not conteudo:
         raise erro_validacao("A foto chegou vazia. Escolha o arquivo de novo.", "PHOTO_NOT_ACCEPTED")
     if len(conteudo) > FOTO_TAMANHO_MAXIMO:
         raise erro_validacao("A foto passou de 2 MB. Envie uma menor.", "PHOTO_NOT_ACCEPTED")
 
-    extensao = FOTO_TIPOS_ACEITOS[foto.content_type]
+    tipo_real = _tipo_pelo_conteudo(conteudo)
+    if tipo_real is None:
+        raise erro_validacao(
+            "Este arquivo não é uma foto JPG, PNG ou WebP. Escolha outro.", "PHOTO_NOT_ACCEPTED"
+        )
+    # A extensão sai do conteúdo, nunca do que o cliente declarou
+    extensao = FOTO_TIPOS_ACEITOS[tipo_real]
     nome = f"produto-{id_produto}-{uuid4().hex}{extensao}"
 
     with conexao() as conn:
@@ -152,7 +173,10 @@ async def enviar_foto(
 
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     (UPLOAD_DIR / nome).write_bytes(conteudo)
-    endereco = f"{str(request.base_url).rstrip('/')}/uploads/{nome}"
+    # O endereço público vem da configuração: o `Host` da requisição é do cliente,
+    # e a foto gravada com um Host inventado apontaria a imagem para outro servidor
+    base = API_PUBLIC_URL or str(request.base_url).rstrip("/")
+    endereco = f"{base}/uploads/{nome}"
 
     with transacao() as conn:
         definir_foto_produto(conn, sessao.id_empresa, id_produto, endereco)

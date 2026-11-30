@@ -107,7 +107,7 @@ export function FolderManager({
           />
         ) : null}
 
-        <div className="border-t border-line">
+        <div className="relative overflow-x-auto border-t border-line">
           {rows.length > 0 ? (
             <FolderTable
               folders={rows}

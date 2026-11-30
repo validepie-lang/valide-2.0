@@ -407,6 +407,8 @@ def corrigir(
             raise erro_validacao(
                 "A quantidade não pode ser negativa. Use zero se não aconteceu."
             )
+        if quantidade > 10_000_000:
+            raise erro_validacao("A quantidade passou do limite que o Valide aceita. Confira o número.")
         if quantidade == registrada:
             raise erro_validacao(
                 f"É a mesma quantidade registrada "

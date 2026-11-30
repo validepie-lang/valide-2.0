@@ -1,0 +1,64 @@
+[
+ {
+  "route": "/login",
+  "paradas": 8,
+  "primeiro": "Entrar",
+  "semFocoVisivel": [],
+  "invisiveis": []
+ },
+ {
+  "route": "/",
+  "paradas": 45,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [],
+  "invisiveis": []
+ },
+ {
+  "route": "/estoque",
+  "paradas": 45,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [],
+  "invisiveis": []
+ },
+ {
+  "route": "/estoque/p1",
+  "paradas": 45,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [],
+  "invisiveis": []
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "paradas": 24,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [
+   "input:"
+  ],
+  "invisiveis": []
+ },
+ {
+  "route": "/estoque/novo",
+  "paradas": 45,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [
+   "input:",
+   "input:",
+   "input:"
+  ],
+  "invisiveis": []
+ },
+ {
+  "route": "/configuracoes",
+  "paradas": 45,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [],
+  "invisiveis": []
+ },
+ {
+  "route": "/avisos",
+  "paradas": 42,
+  "primeiro": "Pular para o conteúdo",
+  "semFocoVisivel": [],
+  "invisiveis": []
+ }
+]

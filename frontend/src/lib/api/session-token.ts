@@ -27,3 +27,35 @@ export async function getSessionCookieHeader(): Promise<string | null> {
     return null
   }
 }
+
+/**
+ * Repassa ao navegador o cookie de sessão que a API devolveu.
+ *
+ * A chamada à API é feita pelo servidor do Next (server action ou Server
+ * Component), então o `Set-Cookie` da resposta chegaria só até aqui e morreria.
+ * Isso importa na troca de senha: o servidor emite uma sessão nova para quem
+ * trocou (as outras caem), e sem repassar o navegador ficava com a sessão
+ * antiga, já inválida, e era mandado ao login. Em Server Component não dá para
+ * gravar cookie (o Next recusa), e ali também não há sessão nova a repassar.
+ */
+export async function forwardSessionCookie(response: Response): Promise<void> {
+  const header = response.headers.getSetCookie().find((c) => c.startsWith(`${SESSION_COOKIE}=`))
+  if (!header) return
+  const [pair, ...attributes] = header.split(";").map((part) => part.trim())
+  const value = pair.slice(SESSION_COOKIE.length + 1)
+  const maxAge = Number(attributes.find((a) => a.toLowerCase().startsWith("max-age="))?.split("=")[1])
+  try {
+    const store = await cookies()
+    if (!value || maxAge === 0) store.delete(SESSION_COOKIE)
+    else
+      store.set(SESSION_COOKIE, value, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        ...(Number.isFinite(maxAge) ? { maxAge } : {}),
+      })
+  } catch {
+    // Renderizando uma tela o Next não deixa gravar cookie, e nenhuma tela recebe sessão nova
+  }
+}

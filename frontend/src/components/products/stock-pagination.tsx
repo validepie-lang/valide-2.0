@@ -108,7 +108,7 @@ function PageLink({
   const base = "inline-flex size-11 items-center justify-center rounded-md text-label font-semibold md:size-9"
   if (!href) {
     return (
-      <span aria-disabled="true" aria-label={label} className={cn(base, "text-fg-disabled")}>
+      <span role="link" aria-disabled="true" aria-label={label} className={cn(base, "text-fg-disabled")}>
         {children}
       </span>
     )

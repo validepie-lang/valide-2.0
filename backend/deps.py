@@ -18,7 +18,7 @@ from fastapi import Cookie, Request
 from .config import hoje_da_empresa
 from .db import conexao, consultar_um
 from .errors import erro_nao_encontrado, erro_permissao, nao_autorizado
-from .security import ler_token
+from .security import impressao_da_senha, ler_token
 from .serialize import CARGO_POR_NIVEL, cargo_do_nivel
 
 
@@ -96,9 +96,10 @@ def sessao_atual(valide_session: Annotated[str | None, Cookie()] = None) -> Sess
     TODA rota protegida, cada requisição ganhava uma ida e volta ao banco.
     Combinando as duas, economizamos uma consulta por requisição.
     """
-    usuario_id = ler_token(valide_session)
-    if usuario_id is None:
+    lido = ler_token(valide_session)
+    if lido is None:
         raise nao_autorizado()
+    usuario_id, impressao = lido
 
     with conexao() as conn:
         linha = consultar_um(
@@ -137,6 +138,10 @@ def sessao_atual(valide_session: Annotated[str | None, Cookie()] = None) -> Sess
             {"id": usuario_id},
         )
         if not linha or not int(linha.get("ativo") or 0):
+            raise nao_autorizado()
+        # Sessão de uma senha que já foi trocada não vale mais (nem a do
+        # aparelho de quem perdeu o celular, nem a de quem teve a senha redefinida).
+        if impressao != impressao_da_senha(linha.get("senha_hash")):
             raise nao_autorizado()
         # Separa os campos da empresa (prefixo emp_) dos campos do usuário.
         empresa = {

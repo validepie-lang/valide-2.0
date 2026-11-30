@@ -51,7 +51,7 @@ export function HelpCenter() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div role="search" className="relative max-w-2xl">
+      <div role="search" aria-label="Buscar na ajuda" className="relative max-w-2xl">
         <label htmlFor="ajuda-busca" className="sr-only">
           Escreva a dúvida
         </label>

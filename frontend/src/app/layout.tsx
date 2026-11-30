@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Instrument_Sans } from "next/font/google"
+import { headers } from "next/headers"
 import "./globals.css"
 
 /**
@@ -55,11 +56,14 @@ const themeScript = `
 })();
 `
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // O proxy cria um nonce por requisição e o põe na política de segurança de
+  // conteúdo (CSP); sem ele, este script em linha seria barrado pelo navegador
+  const nonce = (await headers()).get("x-nonce") ?? undefined
   return (
     <html lang="pt-BR" className={instrument.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans antialiased">{children}</body>
     </html>

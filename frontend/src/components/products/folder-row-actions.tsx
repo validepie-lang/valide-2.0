@@ -60,6 +60,8 @@ export function InactiveBadge() {
 }
 
 const CHECK = "size-4 shrink-0 cursor-pointer accent-[var(--primary)]"
+/** A caixa tem 16px; o rótulo em volta dá os 44px de toque no celular sem mexer no desenho */
+const HIT_AREA = "-m-3.5 grid size-11 shrink-0 cursor-pointer place-items-center md:-m-2.5 md:size-9"
 
 export function FolderCheckbox({
   folder,
@@ -71,13 +73,15 @@ export function FolderCheckbox({
   onToggle: (id: string) => void
 }) {
   return (
-    <input
-      type="checkbox"
-      checked={checked}
-      onChange={() => onToggle(folder.id)}
-      aria-label={`Marcar ${folder.name}`}
-      className={CHECK}
-    />
+    <label className={HIT_AREA}>
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={() => onToggle(folder.id)}
+        aria-label={`Marcar ${folder.name}`}
+        className={CHECK}
+      />
+    </label>
   )
 }
 
@@ -90,15 +94,17 @@ export function FolderPageCheckbox({
   onToggle: () => void
 }) {
   return (
-    <input
-      type="checkbox"
-      checked={state === "all"}
-      ref={(el) => {
-        if (el) el.indeterminate = state === "some"
-      }}
-      onChange={onToggle}
-      aria-label={state === "all" ? "Desmarcar as pastas desta página" : "Marcar as pastas desta página"}
-      className={CHECK}
-    />
+    <label className={HIT_AREA}>
+      <input
+        type="checkbox"
+        checked={state === "all"}
+        ref={(el) => {
+          if (el) el.indeterminate = state === "some"
+        }}
+        onChange={onToggle}
+        aria-label={state === "all" ? "Desmarcar as pastas desta página" : "Marcar as pastas desta página"}
+        className={CHECK}
+      />
+    </label>
   )
 }

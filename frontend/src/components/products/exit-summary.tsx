@@ -33,13 +33,12 @@ export function ExitSummary({
           label="Saindo"
           value={valid ? formatQuantity(-amount, product.unit, { signed: true }) : "nada ainda"}
         />
-        <div className="border-t border-line pt-3">
-          <StockPreviewRow
-            label="Fica neste lote"
-            value={tooMany ? "confira a quantidade" : qty(Math.max(0, remaining))}
-            strong
-          />
-        </div>
+        <StockPreviewRow
+          label="Fica neste lote"
+          value={tooMany ? "confira a quantidade" : qty(Math.max(0, remaining))}
+          strong
+          className="border-t border-line pt-3"
+        />
         <StockPreviewRow
           label="Total do produto"
           value={tooMany || !valid ? qty(product.totalQuantity) : qty(product.totalQuantity - amount)}

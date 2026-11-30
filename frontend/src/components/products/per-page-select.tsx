@@ -2,6 +2,7 @@
 
 import { useTransition } from "react"
 import { useRouter } from "next/navigation"
+import { preferenceCookie } from "@/lib/utils/cookie-options"
 import { PER_PAGE_COOKIE, PER_PAGE_OPTIONS, type PerPage } from "@/lib/utils/per-page"
 
 /** Um ano, como as colunas: é preferência de quem usa o computador */
@@ -23,7 +24,7 @@ export function PerPageSelect({ value, firstPageHref }: { value: PerPage; firstP
         value={value}
         aria-busy={pending}
         onChange={(event) => {
-          document.cookie = `${PER_PAGE_COOKIE}=${event.target.value}; path=/; max-age=${ONE_YEAR}; samesite=lax`
+          document.cookie = preferenceCookie(PER_PAGE_COOKIE, event.target.value, ONE_YEAR)
           startTransition(() => {
             router.push(firstPageHref, { scroll: false })
             router.refresh()

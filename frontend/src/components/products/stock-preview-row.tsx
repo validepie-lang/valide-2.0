@@ -8,13 +8,15 @@ export function StockPreviewRow({
   label,
   value,
   strong,
+  className,
 }: {
   label: string
   value: string
   strong?: boolean
+  className?: string
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4">
+    <div className={cn("flex items-baseline justify-between gap-4", className)}>
       <dt className="text-label text-fg-muted">{label}</dt>
       <dd className={cn("tnum", strong ? "text-section font-semibold text-fg" : "text-body text-fg")}>
         {value}

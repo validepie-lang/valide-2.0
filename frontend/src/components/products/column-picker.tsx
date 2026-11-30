@@ -6,6 +6,7 @@ import { Columns3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useDismiss } from "@/lib/hooks/use-dismiss"
 import { cn } from "@/lib/utils/cn"
+import { preferenceCookie } from "@/lib/utils/cookie-options"
 import {
   COLUMNS_COOKIE,
   OPTIONAL_COLUMNS,
@@ -16,7 +17,7 @@ import {
 const ONE_YEAR = 60 * 60 * 24 * 365
 
 function saveColumns(columns: OptionalColumn[]) {
-  document.cookie = `${COLUMNS_COOKIE}=${columns.join(",")}; path=/; max-age=${ONE_YEAR}; samesite=lax`
+  document.cookie = preferenceCookie(COLUMNS_COOKIE, columns.join(","), ONE_YEAR)
 }
 
 /**

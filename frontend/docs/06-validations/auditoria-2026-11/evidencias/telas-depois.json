@@ -1,0 +1,8348 @@
+[
+ {
+  "route": "/login",
+  "width": 360,
+  "theme": "light",
+  "ms": 1594,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Entrar | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_login.png"
+ },
+ {
+  "route": "/cadastro-empresa",
+  "width": 360,
+  "theme": "light",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Cadastrar empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_cadastro_empresa.png"
+ },
+ {
+  "route": "/esqueci-a-senha",
+  "width": 360,
+  "theme": "light",
+  "ms": 554216,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Esqueci a senha | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_esqueci_a_senha.png"
+ },
+ {
+  "route": "/",
+  "width": 360,
+  "theme": "light",
+  "ms": 1685,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 166,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 166,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 166,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+     ".size-40 :: Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-360-_.png"
+ },
+ {
+  "route": "/estoque",
+  "width": 360,
+  "theme": "light",
+  "ms": 1635,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Estoque | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque.png"
+ },
+ {
+  "route": "/estoque/p1",
+  "width": 360,
+  "theme": "light",
+  "ms": 1565,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_p1.png"
+ },
+ {
+  "route": "/estoque/p1/editar",
+  "width": 360,
+  "theme": "light",
+  "ms": 1549,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Editar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_p1_editar.png"
+ },
+ {
+  "route": "/estoque/p1/entrada",
+  "width": 360,
+  "theme": "light",
+  "ms": 1556,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_p1_entrada.png"
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "width": 360,
+  "theme": "light",
+  "ms": 1564,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_p1_baixa.png"
+ },
+ {
+  "route": "/estoque/novo",
+  "width": 360,
+  "theme": "light",
+  "ms": 1546,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Adicionar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_novo.png"
+ },
+ {
+  "route": "/estoque/importar",
+  "width": 360,
+  "theme": "light",
+  "ms": 1537,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Importar produtos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_importar.png"
+ },
+ {
+  "route": "/estoque/pastas",
+  "width": 360,
+  "theme": "light",
+  "ms": 1548,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "input",
+     "text": "Marcar Dermocosméticos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Dermocosméticos",
+     "w": 120,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Genéricos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Genéricos",
+     "w": 66,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Higiene e beleza",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Higiene e beleza",
+     "w": 106,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Infantil",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Infantil",
+     "w": 45,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Medicamentos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Medicamentos",
+     "w": 97,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Suplementos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Suplementos",
+     "w": 87,
+     "h": 20
+    }
+   ],
+   "offscreen": [],
+   "title": "Pastas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_pastas.png"
+ },
+ {
+  "route": "/estoque/movimentacoes",
+  "width": 360,
+  "theme": "light",
+  "ms": 1614,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Movimentações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_movimentacoes.png"
+ },
+ {
+  "route": "/estoque/calendario",
+  "width": 360,
+  "theme": "light",
+  "ms": 1551,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "1",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "2",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "3",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "4",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "5",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "6",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "71, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "8",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "9",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "10",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "11",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "12",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "13",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "14",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "15",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "161, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "17",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "18",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "19",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "20",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "211, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "22",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "23",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "241, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "251, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "26",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "27",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "28, hoje",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "29",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "30",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "11, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "2",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "31, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "41, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "51, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "title": "Calendário de vencimentos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_calendario.png"
+ },
+ {
+  "route": "/estoque/entrada",
+  "width": 360,
+  "theme": "light",
+  "ms": 1538,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_entrada.png"
+ },
+ {
+  "route": "/estoque/saida",
+  "width": 360,
+  "theme": "light",
+  "ms": 1550,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_saida.png"
+ },
+ {
+  "route": "/estoque/retirar-vencidos",
+  "width": 360,
+  "theme": "light",
+  "ms": 1548,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Retirar vencidos | Valide",
+   "h1": 2,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_retirar_vencidos.png"
+ },
+ {
+  "route": "/estoque/validades-pendentes",
+  "width": 360,
+  "theme": "light",
+  "ms": 791257,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Validades pendentes | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_estoque_validades_pendentes.png"
+ },
+ {
+  "route": "/perdas",
+  "width": 360,
+  "theme": "light",
+  "ms": 1627,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Perdas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_perdas.png"
+ },
+ {
+  "route": "/avisos",
+  "width": 360,
+  "theme": "light",
+  "ms": 1565,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Avisos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_avisos.png"
+ },
+ {
+  "route": "/ajuda",
+  "width": 360,
+  "theme": "light",
+  "ms": 1540,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Configurações, Empresa",
+     "w": 160,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Ajuda | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_ajuda.png"
+ },
+ {
+  "route": "/configuracoes",
+  "width": 360,
+  "theme": "light",
+  "ms": 1557,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Meu perfil | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_configuracoes.png"
+ },
+ {
+  "route": "/configuracoes/empresa",
+  "width": 360,
+  "theme": "light",
+  "ms": 1535,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_configuracoes_empresa.png"
+ },
+ {
+  "route": "/configuracoes/usuarios",
+  "width": 360,
+  "theme": "light",
+  "ms": 1556,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Usuários | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_configuracoes_usuarios.png"
+ },
+ {
+  "route": "/configuracoes/notificacoes",
+  "width": 360,
+  "theme": "light",
+  "ms": 1550,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    }
+   ],
+   "offscreen": [],
+   "title": "Notificações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_configuracoes_notificacoes.png"
+ },
+ {
+  "route": "/rede",
+  "width": 360,
+  "theme": "light",
+  "ms": 1566,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_rede.png"
+ },
+ {
+  "route": "/rede/oferta/oferta-3",
+  "width": 360,
+  "theme": "light",
+  "ms": 1526,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Oferta da rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_rede_oferta_oferta_3.png"
+ },
+ {
+  "route": "/rede/carrinho",
+  "width": 360,
+  "theme": "light",
+  "ms": 1536,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Carrinho | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_rede_carrinho.png"
+ },
+ {
+  "route": "/rede/pedidos",
+  "width": 360,
+  "theme": "light",
+  "ms": 1557,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Pedidos recebidos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_rede_pedidos.png"
+ },
+ {
+  "route": "/rede/anuncios",
+  "width": 360,
+  "theme": "light",
+  "ms": 1576,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ciprofloxacino 500mg, 14 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Buscopan Composto, 20 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Amoxicilina 500mg, 21 cápsulas",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Allegra 120mg, 10 comprimidos",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Episol Sérum FPS 70, 60g",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Ver os 62 lotes",
+     "w": 88,
+     "h": 16
+    }
+   ],
+   "offscreen": [],
+   "title": "Meus anúncios | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_rede_anuncios.png"
+ },
+ {
+  "route": "/rede/compras",
+  "width": 360,
+  "theme": "light",
+  "ms": 1555,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Minhas compras | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-360-_rede_compras.png"
+ },
+ {
+  "route": "/rota-que-nao-existe",
+  "width": 360,
+  "theme": "light",
+  "ms": 1503,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Avisos",
+     "w": 42,
+     "h": 44
+    }
+   ],
+   "offscreen": [],
+   "title": "Página não encontrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [
+   {
+    "kind": "log-error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:3199/rota-que-nao-existe"
+   }
+  ],
+  "file": "light-360-_rota_que_nao_existe.png"
+ },
+ {
+  "route": "/login",
+  "width": 768,
+  "theme": "light",
+  "ms": 1518,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Entrar",
+     "w": 205,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cadastrar farmácia",
+     "w": 205,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Entrar | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_login.png"
+ },
+ {
+  "route": "/cadastro-empresa",
+  "width": 768,
+  "theme": "light",
+  "ms": 1487,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Entrar",
+     "w": 331,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cadastrar farmácia",
+     "w": 331,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Cadastrar empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_cadastro_empresa.png"
+ },
+ {
+  "route": "/esqueci-a-senha",
+  "width": 768,
+  "theme": "light",
+  "ms": 1483,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Esqueci a senha | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_esqueci_a_senha.png"
+ },
+ {
+  "route": "/",
+  "width": 768,
+  "theme": "light",
+  "ms": 1556,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 154,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Adicionar produto",
+     "w": 176,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Retirar os 6",
+     "w": 116,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 454,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 454,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 454,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Pôr à venda",
+     "w": 116,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+     ".size-40 :: Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-768-_.png"
+ },
+ {
+  "route": "/estoque",
+  "width": 768,
+  "theme": "light",
+  "ms": 1587,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Importar produtos",
+     "w": 176,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Adicionar produto",
+     "w": 176,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Mais filtros",
+     "w": 129,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Colunas",
+     "w": 95,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Todos",
+     "w": 71,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Vencido6",
+     "w": 116,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "A vencer23",
+     "w": 127,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "No prazo36",
+     "w": 127,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Sem validade19",
+     "w": 155,
+     "h": 40
+    },
+    {
+     "tag": "input",
+     "text": "Marcar os produtos desta página",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Torsilax, 30 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Torsilax, 30 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Torsilax, 30 comprimi",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Maleato de Enalapril 10mg, 30 com",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Maleato de Enalapril ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Dipirona Sódica 500mg, 20 comprim",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Dipirona Sódica 500mg",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Omeprazol 20mg, 28 cápsulas",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Omeprazol 20mg, 28 cápsulas",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Omeprazol 20mg, 28 cá",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Esparadrapo Impermeável 10cm x 4,",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Esparadrapo Impermeáv",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Hidratante Nivea Body Milk 400ml",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Hidratante Nivea Body Milk 400ml",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Hidratante Nivea Body",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Cataflam Pro Emulgel 30g",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Cataflam Pro Emulgel ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Amoxil BD 875mg, 14 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Amoxil BD 875mg, 14 c",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Centrum Homem, 30 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Centrum Homem, 30 com",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Ciprofloxacino 500mg, 14 comprimi",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Ciprofloxacino 500mg,",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Buscopan Composto, 20 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Buscopan Composto, 20",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Amoxicilina 500mg, 21 cápsulas",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Amoxicilina 500mg, 21 cápsulas",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Amoxicilina 500mg, 21",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Allegra 120mg, 10 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Allegra 120mg, 10 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Allegra 120mg, 10 com",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Episol Sérum FPS 70, 60g",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Episol Sérum FPS 70, 60g",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Episol Sérum FPS 70, ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Prednisona 20mg, 10 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Prednisona 20mg, 10 c",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Leite Nan Comfor 1, 400g",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Leite Nan Comfor 1, 400g",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Leite Nan Comfor 1, 4",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Losartana Potássica 50mg, 30 comp",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Losartana Potássica 5",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Álcool em Gel 70%, 500ml",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Álcool em Gel 70%, 500ml",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Álcool em Gel 70%, 50",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Dorflex, 36 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Dorflex, 36 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Dorflex, 36 comprimid",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Suplemento de Ferro Quelato, 60 c",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Suplemento de Ferro Q",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Metformina 850mg, 30 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Metformina 850mg, 30 ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Benegrip Multi, 20 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Benegrip Multi, 20 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Benegrip Multi, 20 co",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Vichy Normaderm Gel de Limpeza 30",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Vichy Normaderm Gel d",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Soro Fisiológico 0,9% 500ml",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Soro Fisiológico 0,9% 500ml",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Soro Fisiológico 0,9%",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Azitromicina 500mg, 5 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Azitromicina 500mg, 5",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "select",
+     "text": "2550100",
+     "w": 66,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 1",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 2",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 4",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Próxima página",
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Estoque | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque.png"
+ },
+ {
+  "route": "/estoque/p1",
+  "width": 768,
+  "theme": "light",
+  "ms": 1515,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Editar produto",
+     "w": 152,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 152,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Trocar foto",
+     "w": 114,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Remover",
+     "w": 100,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Registrar entrada",
+     "w": 128,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_p1.png"
+ },
+ {
+  "route": "/estoque/p1/editar",
+  "width": 768,
+  "theme": "light",
+  "ms": 1499,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao produto",
+     "w": 125,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Registrar entrada",
+     "w": 171,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 154,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cancelar",
+     "w": 90,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Editar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_p1_editar.png"
+ },
+ {
+  "route": "/estoque/p1/entrada",
+  "width": 768,
+  "theme": "light",
+  "ms": 1518,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao produto",
+     "w": 125,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Voltar sem registrar",
+     "w": 624,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-768-_estoque_p1_entrada.png"
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "width": 768,
+  "theme": "light",
+  "ms": 1518,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao produto",
+     "w": 125,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Voltar sem registrar",
+     "w": 624,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-768-_estoque_p1_baixa.png"
+ },
+ {
+  "route": "/estoque/novo",
+  "width": 768,
+  "theme": "light",
+  "ms": 1514,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar outro lote",
+     "w": 187,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar sem salvar",
+     "w": 143,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Adicionar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_novo.png"
+ },
+ {
+  "route": "/estoque/importar",
+  "width": 768,
+  "theme": "light",
+  "ms": 1499,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Escolher arquivos",
+     "w": 171,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cadastrar um produto",
+     "w": 162,
+     "h": 20
+    }
+   ],
+   "offscreen": [],
+   "title": "Importar produtos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_importar.png"
+ },
+ {
+  "route": "/estoque/pastas",
+  "width": 768,
+  "theme": "light",
+  "ms": 1515,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Criar pasta",
+     "w": 127,
+     "h": 40
+    },
+    {
+     "tag": "input",
+     "text": "Marcar as pastas desta página",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Dermocosméticos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Dermocosméticos",
+     "w": 152,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "3 vencidos e a vencer em Dermocosméticos",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Dermocosméticos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Dermocosméticos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Dermocosméticos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Genéricos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Genéricos",
+     "w": 98,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "8 vencidos e a vencer em Genéricos",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Genéricos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Genéricos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Genéricos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Higiene e beleza",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Higiene e beleza",
+     "w": 138,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Higiene e belez",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Higiene e beleza",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Higiene e beleza",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Higiene e beleza",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Infantil",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Infantil",
+     "w": 77,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Infantil",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Infantil",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Infantil",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Infantil",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Medicamentos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Medicamentos",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "10 vencidos e a vencer em Medicamentos",
+     "w": 17,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Medicamentos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Medicamentos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Medicamentos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Suplementos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Suplementos",
+     "w": 119,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Suplementos",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Suplementos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Suplementos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Suplementos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Sem pasta",
+     "w": 100,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Sem pasta",
+     "w": 8,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Pastas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_pastas.png"
+ },
+ {
+  "route": "/estoque/movimentacoes",
+  "width": 768,
+  "theme": "light",
+  "ms": 1584,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 154,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar entrada",
+     "w": 169,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Todas70",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Entradas10",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Saídas60",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ajustes0",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Hoje",
+     "w": 87,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "7 dias",
+     "w": 87,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "30 dias",
+     "w": 87,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Aplicar filtros",
+     "w": 121,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Exportar planilha",
+     "w": 169,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Página 1",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 2",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 3",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Próxima página",
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Movimentações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_movimentacoes.png"
+ },
+ {
+  "route": "/estoque/calendario",
+  "width": 768,
+  "theme": "light",
+  "ms": 1516,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Mês anterior",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Próximo mês",
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Calendário de vencimentos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_calendario.png"
+ },
+ {
+  "route": "/estoque/entrada",
+  "width": 768,
+  "theme": "light",
+  "ms": 1499,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar às movimentações",
+     "w": 172,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_entrada.png"
+ },
+ {
+  "route": "/estoque/saida",
+  "width": 768,
+  "theme": "light",
+  "ms": 1481,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar às movimentações",
+     "w": 172,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_saida.png"
+ },
+ {
+  "route": "/estoque/retirar-vencidos",
+  "width": 768,
+  "theme": "light",
+  "ms": 1522,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao painel",
+     "w": 113,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Imprimir lista",
+     "w": 143,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Registrar descarte de 6",
+     "w": 206,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Retirar vencidos | Valide",
+   "h1": 2,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_retirar_vencidos.png"
+ },
+ {
+  "route": "/estoque/validades-pendentes",
+  "width": 768,
+  "theme": "light",
+  "ms": 1500,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Validades pendentes | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_estoque_validades_pendentes.png"
+ },
+ {
+  "route": "/perdas",
+  "width": 768,
+  "theme": "light",
+  "ms": 1515,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "30 dias",
+     "w": 76,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "90 dias",
+     "w": 76,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "12 meses",
+     "w": 87,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Exportar planilha",
+     "w": 169,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ver vencidos agora",
+     "w": 252,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Perdas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_perdas.png"
+ },
+ {
+  "route": "/avisos",
+  "width": 768,
+  "theme": "light",
+  "ms": 1537,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Escolher o que avisa",
+     "w": 189,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Marcar todos como lidos",
+     "w": 150,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Todos6",
+     "w": 81,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Não lidos3",
+     "w": 100,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Validade1",
+     "w": 97,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Estoque mínimo2",
+     "w": 144,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Equipe2",
+     "w": 86,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Importação1",
+     "w": 115,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Avisos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_avisos.png"
+ },
+ {
+  "route": "/ajuda",
+  "width": 768,
+  "theme": "light",
+  "ms": 1516,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Configurações, Empresa",
+     "w": 160,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Ajuda | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_ajuda.png"
+ },
+ {
+  "route": "/configuracoes",
+  "width": 768,
+  "theme": "light",
+  "ms": 1512,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Enviar foto",
+     "w": 113,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Apagar o que a demonstração guardou",
+     "w": 310,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Meu perfil | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_configuracoes.png"
+ },
+ {
+  "route": "/configuracoes/empresa",
+  "width": 768,
+  "theme": "light",
+  "ms": 1517,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Enviar logotipo",
+     "w": 139,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_configuracoes_empresa.png"
+ },
+ {
+  "route": "/configuracoes/usuarios",
+  "width": 768,
+  "theme": "light",
+  "ms": 1519,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar pessoa",
+     "w": 168,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Editar Marcus Campos",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Rafael Nogueira",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Juliana Ferreira",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Camila Duarte",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Bruno Teixeira",
+     "w": 52,
+     "h": 26
+    }
+   ],
+   "offscreen": [],
+   "title": "Usuários | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_configuracoes_usuarios.png"
+ },
+ {
+  "route": "/configuracoes/notificacoes",
+  "width": 768,
+  "theme": "light",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    }
+   ],
+   "offscreen": [],
+   "title": "Notificações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_configuracoes_notificacoes.png"
+ },
+ {
+  "route": "/rede",
+  "width": 768,
+  "theme": "light",
+  "ms": 1551,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Vence antes",
+     "w": 109,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Maior desconto",
+     "w": 129,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Mais perto",
+     "w": 99,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_rede.png"
+ },
+ {
+  "route": "/rede/oferta/oferta-3",
+  "width": 768,
+  "theme": "light",
+  "ms": 1543,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Oferta da rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_rede_oferta_oferta_3.png"
+ },
+ {
+  "route": "/rede/carrinho",
+  "width": 768,
+  "theme": "light",
+  "ms": 1500,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ver a vitrine",
+     "w": 109,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Carrinho | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_rede_carrinho.png"
+ },
+ {
+  "route": "/rede/pedidos",
+  "width": 768,
+  "theme": "light",
+  "ms": 1507,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Recusar",
+     "w": 95,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Aceitar",
+     "w": 92,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Recusar",
+     "w": 95,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Aceitar",
+     "w": 92,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Conversar pelo WhatsApp",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Marcar como entregue",
+     "w": 186,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Pedidos recebidos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_rede_pedidos.png"
+ },
+ {
+  "route": "/rede/anuncios",
+  "width": 768,
+  "theme": "light",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ver pedidos recebidos",
+     "w": 134,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Ciprofloxacino 500mg, 14 comprimidos",
+     "w": 234,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Buscopan Composto, 20 comprimidos",
+     "w": 234,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Amoxicilina 500mg, 21 cápsulas",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Allegra 120mg, 10 comprimidos",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Episol Sérum FPS 70, 60g",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Ver os 62 lotes",
+     "w": 88,
+     "h": 16
+    },
+    {
+     "tag": "button",
+     "text": "Tirar da vitrine",
+     "w": 133,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Tirar da vitrine",
+     "w": 133,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Meus anúncios | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_rede_anuncios.png"
+ },
+ {
+  "route": "/rede/compras",
+  "width": 768,
+  "theme": "light",
+  "ms": 1508,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Conversar pelo WhatsApp",
+     "w": 207,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Minhas compras | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-768-_rede_compras.png"
+ },
+ {
+  "route": "/rota-que-nao-existe",
+  "width": 768,
+  "theme": "light",
+  "ms": 1462,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Estoque",
+     "w": 54,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Validades pendentes",
+     "w": 136,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Avisos",
+     "w": 42,
+     "h": 20
+    }
+   ],
+   "offscreen": [],
+   "title": "Página não encontrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [
+   {
+    "kind": "log-error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:3199/rota-que-nao-existe"
+   }
+  ],
+  "file": "light-768-_rota_que_nao_existe.png"
+ },
+ {
+  "route": "/login",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1524,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Entrar | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_login.png"
+ },
+ {
+  "route": "/cadastro-empresa",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1507,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Cadastrar empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_cadastro_empresa.png"
+ },
+ {
+  "route": "/esqueci-a-senha",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1478,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Esqueci a senha | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_esqueci_a_senha.png"
+ },
+ {
+  "route": "/",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1574,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+     ".size-40 :: Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-1440-_.png"
+ },
+ {
+  "route": "/estoque",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1585,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Estoque | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque.png"
+ },
+ {
+  "route": "/estoque/p1",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1535,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_p1.png"
+ },
+ {
+  "route": "/estoque/p1/editar",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1527,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Editar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_p1_editar.png"
+ },
+ {
+  "route": "/estoque/p1/entrada",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-1440-_estoque_p1_entrada.png"
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1497,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "light-1440-_estoque_p1_baixa.png"
+ },
+ {
+  "route": "/estoque/novo",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1516,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Adicionar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_novo.png"
+ },
+ {
+  "route": "/estoque/importar",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1502,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Importar produtos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_importar.png"
+ },
+ {
+  "route": "/estoque/pastas",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1547,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Pastas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_pastas.png"
+ },
+ {
+  "route": "/estoque/movimentacoes",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1590,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Movimentações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_movimentacoes.png"
+ },
+ {
+  "route": "/estoque/calendario",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1525,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Calendário de vencimentos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_calendario.png"
+ },
+ {
+  "route": "/estoque/entrada",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1501,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_entrada.png"
+ },
+ {
+  "route": "/estoque/saida",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1498,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_saida.png"
+ },
+ {
+  "route": "/estoque/retirar-vencidos",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1542,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Retirar vencidos | Valide",
+   "h1": 2,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_retirar_vencidos.png"
+ },
+ {
+  "route": "/estoque/validades-pendentes",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1514,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Validades pendentes | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_estoque_validades_pendentes.png"
+ },
+ {
+  "route": "/perdas",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1498,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Perdas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_perdas.png"
+ },
+ {
+  "route": "/avisos",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1522,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Avisos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_avisos.png"
+ },
+ {
+  "route": "/ajuda",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1527,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Ajuda | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_ajuda.png"
+ },
+ {
+  "route": "/configuracoes",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Meu perfil | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_configuracoes.png"
+ },
+ {
+  "route": "/configuracoes/empresa",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1560,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_configuracoes_empresa.png"
+ },
+ {
+  "route": "/configuracoes/usuarios",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1524,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Usuários | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_configuracoes_usuarios.png"
+ },
+ {
+  "route": "/configuracoes/notificacoes",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1515,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Notificações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_configuracoes_notificacoes.png"
+ },
+ {
+  "route": "/rede",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1575,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_rede.png"
+ },
+ {
+  "route": "/rede/oferta/oferta-3",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1524,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Oferta da rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_rede_oferta_oferta_3.png"
+ },
+ {
+  "route": "/rede/carrinho",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1497,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Carrinho | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_rede_carrinho.png"
+ },
+ {
+  "route": "/rede/pedidos",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1524,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Pedidos recebidos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_rede_pedidos.png"
+ },
+ {
+  "route": "/rede/anuncios",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1539,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Meus anúncios | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_rede_anuncios.png"
+ },
+ {
+  "route": "/rede/compras",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1506,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Minhas compras | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "light-1440-_rede_compras.png"
+ },
+ {
+  "route": "/rota-que-nao-existe",
+  "width": 1440,
+  "theme": "light",
+  "ms": 1476,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Página não encontrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [
+   {
+    "kind": "log-error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:3199/rota-que-nao-existe"
+   }
+  ],
+  "file": "light-1440-_rota_que_nao_existe.png"
+ },
+ {
+  "route": "/login",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1542,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Entrar | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_login.png"
+ },
+ {
+  "route": "/cadastro-empresa",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1503,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Cadastrar empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_cadastro_empresa.png"
+ },
+ {
+  "route": "/esqueci-a-senha",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Esqueci a senha | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_esqueci_a_senha.png"
+ },
+ {
+  "route": "/",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1566,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 166,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 166,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 166,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+     ".size-40 :: Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-360-_.png"
+ },
+ {
+  "route": "/estoque",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1584,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Estoque | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque.png"
+ },
+ {
+  "route": "/estoque/p1",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1553,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_p1.png"
+ },
+ {
+  "route": "/estoque/p1/editar",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1549,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Editar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_p1_editar.png"
+ },
+ {
+  "route": "/estoque/p1/entrada",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_p1_entrada.png"
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_p1_baixa.png"
+ },
+ {
+  "route": "/estoque/novo",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Adicionar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_novo.png"
+ },
+ {
+  "route": "/estoque/importar",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1532,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Importar produtos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_importar.png"
+ },
+ {
+  "route": "/estoque/pastas",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1567,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "input",
+     "text": "Marcar Dermocosméticos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Dermocosméticos",
+     "w": 120,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Genéricos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Genéricos",
+     "w": 66,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Higiene e beleza",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Higiene e beleza",
+     "w": 106,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Infantil",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Infantil",
+     "w": 45,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Medicamentos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Medicamentos",
+     "w": 97,
+     "h": 20
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Suplementos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Suplementos",
+     "w": 87,
+     "h": 20
+    }
+   ],
+   "offscreen": [],
+   "title": "Pastas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_pastas.png"
+ },
+ {
+  "route": "/estoque/movimentacoes",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1596,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Movimentações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_movimentacoes.png"
+ },
+ {
+  "route": "/estoque/calendario",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1551,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "1",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "2",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "3",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "4",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "5",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "6",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "71, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "8",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "9",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "10",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "11",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "12",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "13",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "14",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "15",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "161, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "17",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "18",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "19",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "20",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "211, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "22",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "23",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "241, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "251, 1 lote vence, o pior Vencido",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "26",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "27",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "28, hoje",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "29",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "30",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "11, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "2",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "31, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "41, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "text": "51, 1 lote vence, o pior A vencer",
+     "w": 38,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "title": "Calendário de vencimentos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_calendario.png"
+ },
+ {
+  "route": "/estoque/entrada",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_entrada.png"
+ },
+ {
+  "route": "/estoque/saida",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_saida.png"
+ },
+ {
+  "route": "/estoque/retirar-vencidos",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1548,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Retirar vencidos | Valide",
+   "h1": 2,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_retirar_vencidos.png"
+ },
+ {
+  "route": "/estoque/validades-pendentes",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1534,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Validades pendentes | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_estoque_validades_pendentes.png"
+ },
+ {
+  "route": "/perdas",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1551,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Perdas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_perdas.png"
+ },
+ {
+  "route": "/avisos",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1547,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Avisos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_avisos.png"
+ },
+ {
+  "route": "/ajuda",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1535,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Configurações, Empresa",
+     "w": 160,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Ajuda | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_ajuda.png"
+ },
+ {
+  "route": "/configuracoes",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1548,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Meu perfil | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_configuracoes.png"
+ },
+ {
+  "route": "/configuracoes/empresa",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1565,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_configuracoes_empresa.png"
+ },
+ {
+  "route": "/configuracoes/usuarios",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1552,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Usuários | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_configuracoes_usuarios.png"
+ },
+ {
+  "route": "/configuracoes/notificacoes",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1540,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    }
+   ],
+   "offscreen": [],
+   "title": "Notificações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_configuracoes_notificacoes.png"
+ },
+ {
+  "route": "/rede",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1579,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_rede.png"
+ },
+ {
+  "route": "/rede/oferta/oferta-3",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1528,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Oferta da rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_rede_oferta_oferta_3.png"
+ },
+ {
+  "route": "/rede/carrinho",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1537,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Carrinho | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_rede_carrinho.png"
+ },
+ {
+  "route": "/rede/pedidos",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1517,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Pedidos recebidos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_rede_pedidos.png"
+ },
+ {
+  "route": "/rede/anuncios",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1550,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ciprofloxacino 500mg, 14 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Buscopan Composto, 20 comprimidos",
+     "w": 214,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Amoxicilina 500mg, 21 cápsulas",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Allegra 120mg, 10 comprimidos",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Episol Sérum FPS 70, 60g",
+     "w": 214,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Ver os 62 lotes",
+     "w": 88,
+     "h": 16
+    }
+   ],
+   "offscreen": [],
+   "title": "Meus anúncios | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_rede_anuncios.png"
+ },
+ {
+  "route": "/rede/compras",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1535,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Minhas compras | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-360-_rede_compras.png"
+ },
+ {
+  "route": "/rota-que-nao-existe",
+  "width": 360,
+  "theme": "dark",
+  "ms": 1507,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Avisos",
+     "w": 42,
+     "h": 44
+    }
+   ],
+   "offscreen": [],
+   "title": "Página não encontrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [
+   {
+    "kind": "log-error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:3199/rota-que-nao-existe"
+   }
+  ],
+  "file": "dark-360-_rota_que_nao_existe.png"
+ },
+ {
+  "route": "/login",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1516,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Entrar",
+     "w": 205,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cadastrar farmácia",
+     "w": 205,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Entrar | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_login.png"
+ },
+ {
+  "route": "/cadastro-empresa",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1486,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Entrar",
+     "w": 331,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cadastrar farmácia",
+     "w": 331,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Cadastrar empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_cadastro_empresa.png"
+ },
+ {
+  "route": "/esqueci-a-senha",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1483,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Esqueci a senha | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_esqueci_a_senha.png"
+ },
+ {
+  "route": "/",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1555,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 154,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Adicionar produto",
+     "w": 176,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Retirar os 6",
+     "w": 116,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 454,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 454,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 454,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Pôr à venda",
+     "w": 116,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+     ".size-40 :: Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-768-_.png"
+ },
+ {
+  "route": "/estoque",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1589,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Importar produtos",
+     "w": 176,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Adicionar produto",
+     "w": 176,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Mais filtros",
+     "w": 129,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Colunas",
+     "w": 95,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Todos",
+     "w": 71,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Vencido6",
+     "w": 116,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "A vencer23",
+     "w": 127,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "No prazo36",
+     "w": 127,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Sem validade19",
+     "w": 155,
+     "h": 40
+    },
+    {
+     "tag": "input",
+     "text": "Marcar os produtos desta página",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Torsilax, 30 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Torsilax, 30 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Torsilax, 30 comprimi",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Maleato de Enalapril 10mg, 30 com",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Maleato de Enalapril ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Dipirona Sódica 500mg, 20 comprim",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Dipirona Sódica 500mg",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Omeprazol 20mg, 28 cápsulas",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Omeprazol 20mg, 28 cápsulas",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Omeprazol 20mg, 28 cá",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Esparadrapo Impermeável 10cm x 4,",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Esparadrapo Impermeáv",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Hidratante Nivea Body Milk 400ml",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Hidratante Nivea Body Milk 400ml",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Hidratante Nivea Body",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Cataflam Pro Emulgel 30g",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Cataflam Pro Emulgel ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Amoxil BD 875mg, 14 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Amoxil BD 875mg, 14 c",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Centrum Homem, 30 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Centrum Homem, 30 com",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Ciprofloxacino 500mg, 14 comprimi",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Ciprofloxacino 500mg,",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Buscopan Composto, 20 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Buscopan Composto, 20",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Amoxicilina 500mg, 21 cápsulas",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Amoxicilina 500mg, 21 cápsulas",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Amoxicilina 500mg, 21",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Allegra 120mg, 10 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Allegra 120mg, 10 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Allegra 120mg, 10 com",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Episol Sérum FPS 70, 60g",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Episol Sérum FPS 70, 60g",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Episol Sérum FPS 70, ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Prednisona 20mg, 10 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Prednisona 20mg, 10 c",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Leite Nan Comfor 1, 400g",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Leite Nan Comfor 1, 400g",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Leite Nan Comfor 1, 4",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Losartana Potássica 50mg, 30 comp",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Losartana Potássica 5",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Álcool em Gel 70%, 500ml",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Álcool em Gel 70%, 500ml",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Álcool em Gel 70%, 50",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Dorflex, 36 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Dorflex, 36 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Dorflex, 36 comprimid",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Suplemento de Ferro Quelato, 60 c",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Suplemento de Ferro Q",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Metformina 850mg, 30 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Metformina 850mg, 30 ",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Benegrip Multi, 20 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Benegrip Multi, 20 comprimidos",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Benegrip Multi, 20 co",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Vichy Normaderm Gel de Limpeza 30",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Vichy Normaderm Gel d",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Soro Fisiológico 0,9% 500ml",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Soro Fisiológico 0,9% 500ml",
+     "w": 224,
+     "h": 28
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Soro Fisiológico 0,9%",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Azitromicina 500mg, 5 comprimidos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída de Azitromicina 500mg, 5",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "select",
+     "text": "2550100",
+     "w": 66,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 1",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 2",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 4",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Próxima página",
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Estoque | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque.png"
+ },
+ {
+  "route": "/estoque/p1",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1533,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Editar produto",
+     "w": 152,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 152,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Trocar foto",
+     "w": 114,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Remover",
+     "w": 100,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Registrar entrada",
+     "w": 128,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_p1.png"
+ },
+ {
+  "route": "/estoque/p1/editar",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1513,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao produto",
+     "w": 125,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Registrar entrada",
+     "w": 171,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 154,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cancelar",
+     "w": 90,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Editar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_p1_editar.png"
+ },
+ {
+  "route": "/estoque/p1/entrada",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1501,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao produto",
+     "w": 125,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Voltar sem registrar",
+     "w": 624,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-768-_estoque_p1_entrada.png"
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1498,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao produto",
+     "w": 125,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Voltar sem registrar",
+     "w": 624,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-768-_estoque_p1_baixa.png"
+ },
+ {
+  "route": "/estoque/novo",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1503,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar outro lote",
+     "w": 187,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar sem salvar",
+     "w": 143,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Adicionar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_novo.png"
+ },
+ {
+  "route": "/estoque/importar",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1498,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Escolher arquivos",
+     "w": 171,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Cadastrar um produto",
+     "w": 162,
+     "h": 20
+    }
+   ],
+   "offscreen": [],
+   "title": "Importar produtos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_importar.png"
+ },
+ {
+  "route": "/estoque/pastas",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1513,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Criar pasta",
+     "w": 127,
+     "h": 40
+    },
+    {
+     "tag": "input",
+     "text": "Marcar as pastas desta página",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Dermocosméticos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Dermocosméticos",
+     "w": 152,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "3 vencidos e a vencer em Dermocosméticos",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Dermocosméticos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Dermocosméticos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Dermocosméticos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Genéricos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Genéricos",
+     "w": 98,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "8 vencidos e a vencer em Genéricos",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Genéricos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Genéricos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Genéricos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Higiene e beleza",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Higiene e beleza",
+     "w": 138,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Higiene e belez",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Higiene e beleza",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Higiene e beleza",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Higiene e beleza",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Infantil",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Infantil",
+     "w": 77,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Infantil",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Infantil",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Infantil",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Infantil",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Medicamentos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Medicamentos",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "10 vencidos e a vencer em Medicamentos",
+     "w": 17,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Medicamentos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Medicamentos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Medicamentos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "input",
+     "text": "Marcar Suplementos",
+     "w": 16,
+     "h": 16
+    },
+    {
+     "tag": "a",
+     "text": "Suplementos",
+     "w": 119,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Suplementos",
+     "w": 8,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Renomear Suplementos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Desativar Suplementos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Excluir Suplementos",
+     "w": 44,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Sem pasta",
+     "w": 100,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "2 vencidos e a vencer em Sem pasta",
+     "w": 8,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Pastas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_pastas.png"
+ },
+ {
+  "route": "/estoque/movimentacoes",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1586,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar saída",
+     "w": 154,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Registrar entrada",
+     "w": 169,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Todas70",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Entradas10",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Saídas60",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ajustes0",
+     "w": 135,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Hoje",
+     "w": 87,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "7 dias",
+     "w": 87,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "30 dias",
+     "w": 87,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Aplicar filtros",
+     "w": 121,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Exportar planilha",
+     "w": 169,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Página 1",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 2",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Página 3",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Próxima página",
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Movimentações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_movimentacoes.png"
+ },
+ {
+  "route": "/estoque/calendario",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1517,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Mês anterior",
+     "w": 36,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Próximo mês",
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Calendário de vencimentos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_calendario.png"
+ },
+ {
+  "route": "/estoque/entrada",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1497,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar às movimentações",
+     "w": 172,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_entrada.png"
+ },
+ {
+  "route": "/estoque/saida",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1502,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar às movimentações",
+     "w": 172,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_saida.png"
+ },
+ {
+  "route": "/estoque/retirar-vencidos",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1554,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao painel",
+     "w": 113,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Imprimir lista",
+     "w": 143,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Registrar descarte de 6",
+     "w": 206,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Retirar vencidos | Valide",
+   "h1": 2,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_retirar_vencidos.png"
+ },
+ {
+  "route": "/estoque/validades-pendentes",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1499,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Voltar ao estoque",
+     "w": 126,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Validades pendentes | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_estoque_validades_pendentes.png"
+ },
+ {
+  "route": "/perdas",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1514,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "30 dias",
+     "w": 76,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "90 dias",
+     "w": 76,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "12 meses",
+     "w": 87,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Exportar planilha",
+     "w": 169,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ver vencidos agora",
+     "w": 252,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Perdas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_perdas.png"
+ },
+ {
+  "route": "/avisos",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1518,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Escolher o que avisa",
+     "w": 189,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Marcar todos como lidos",
+     "w": 150,
+     "h": 18
+    },
+    {
+     "tag": "button",
+     "text": "Todos6",
+     "w": 81,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Não lidos3",
+     "w": 100,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Validade1",
+     "w": 97,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Estoque mínimo2",
+     "w": 144,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Equipe2",
+     "w": 86,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Importação1",
+     "w": 115,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Abrir",
+     "w": 49,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Avisos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_avisos.png"
+ },
+ {
+  "route": "/ajuda",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1517,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Configurações, Empresa",
+     "w": 160,
+     "h": 18
+    }
+   ],
+   "offscreen": [],
+   "title": "Ajuda | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_ajuda.png"
+ },
+ {
+  "route": "/configuracoes",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1500,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Enviar foto",
+     "w": 113,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Apagar o que a demonstração guardou",
+     "w": 310,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Meu perfil | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_configuracoes.png"
+ },
+ {
+  "route": "/configuracoes/empresa",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1513,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Enviar logotipo",
+     "w": 139,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_configuracoes_empresa.png"
+ },
+ {
+  "route": "/configuracoes/usuarios",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1521,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar pessoa",
+     "w": 168,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Editar Marcus Campos",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Rafael Nogueira",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Juliana Ferreira",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Camila Duarte",
+     "w": 52,
+     "h": 26
+    },
+    {
+     "tag": "button",
+     "text": "Editar Bruno Teixeira",
+     "w": 52,
+     "h": 26
+    }
+   ],
+   "offscreen": [],
+   "title": "Usuários | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_configuracoes_usuarios.png"
+ },
+ {
+  "route": "/configuracoes/notificacoes",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1496,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    },
+    {
+     "tag": "input",
+     "text": "",
+     "w": 48,
+     "h": 28
+    }
+   ],
+   "offscreen": [],
+   "title": "Notificações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_configuracoes_notificacoes.png"
+ },
+ {
+  "route": "/rede",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1558,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Vence antes",
+     "w": 109,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Maior desconto",
+     "w": 129,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Mais perto",
+     "w": 99,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Adicionar",
+     "w": 106,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_rede.png"
+ },
+ {
+  "route": "/rede/oferta/oferta-3",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1525,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Oferta da rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_rede_oferta_oferta_3.png"
+ },
+ {
+  "route": "/rede/carrinho",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1499,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ver a vitrine",
+     "w": 109,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "title": "Carrinho | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_rede_carrinho.png"
+ },
+ {
+  "route": "/rede/pedidos",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1505,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Recusar",
+     "w": 95,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Aceitar",
+     "w": 92,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Recusar",
+     "w": 95,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Aceitar",
+     "w": 92,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Conversar pelo WhatsApp",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Marcar como entregue",
+     "w": 186,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Pedidos recebidos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_rede_pedidos.png"
+ },
+ {
+  "route": "/rede/anuncios",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1537,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Ver pedidos recebidos",
+     "w": 134,
+     "h": 18
+    },
+    {
+     "tag": "a",
+     "text": "Cataflam Pro Emulgel 30g",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Amoxil BD 875mg, 14 comprimidos",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Centrum Homem, 30 comprimidos",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Ciprofloxacino 500mg, 14 comprimidos",
+     "w": 234,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Buscopan Composto, 20 comprimidos",
+     "w": 234,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Amoxicilina 500mg, 21 cápsulas",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Allegra 120mg, 10 comprimidos",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Episol Sérum FPS 70, 60g",
+     "w": 234,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "text": "Pôr à venda",
+     "w": 118,
+     "h": 36
+    },
+    {
+     "tag": "a",
+     "text": "Ver os 62 lotes",
+     "w": 88,
+     "h": 16
+    },
+    {
+     "tag": "button",
+     "text": "Tirar da vitrine",
+     "w": 133,
+     "h": 36
+    },
+    {
+     "tag": "button",
+     "text": "Tirar da vitrine",
+     "w": 133,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Meus anúncios | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_rede_anuncios.png"
+ },
+ {
+  "route": "/rede/compras",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1510,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "button",
+     "text": "Alternar entre tema claro e escuro",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Avisos, 3 não lidos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "button",
+     "text": "Conta de Marcus Campos",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Carrinho",
+     "w": 115,
+     "h": 40
+    },
+    {
+     "tag": "a",
+     "text": "Conversar pelo WhatsApp",
+     "w": 207,
+     "h": 36
+    }
+   ],
+   "offscreen": [],
+   "title": "Minhas compras | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-768-_rede_compras.png"
+ },
+ {
+  "route": "/rota-que-nao-existe",
+  "width": 768,
+  "theme": "dark",
+  "ms": 1478,
+  "checks": {
+   "overflow": 0,
+   "small": [
+    {
+     "tag": "a",
+     "text": "Estoque",
+     "w": 54,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Validades pendentes",
+     "w": 136,
+     "h": 20
+    },
+    {
+     "tag": "a",
+     "text": "Avisos",
+     "w": 42,
+     "h": 20
+    }
+   ],
+   "offscreen": [],
+   "title": "Página não encontrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [
+   {
+    "kind": "log-error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:3199/rota-que-nao-existe"
+   }
+  ],
+  "file": "dark-768-_rota_que_nao_existe.png"
+ },
+ {
+  "route": "/login",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1532,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Entrar | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_login.png"
+ },
+ {
+  "route": "/cadastro-empresa",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1506,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Cadastrar empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_cadastro_empresa.png"
+ },
+ {
+  "route": "/esqueci-a-senha",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1477,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Esqueci a senha | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_esqueci_a_senha.png"
+ },
+ {
+  "route": "/",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1555,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+     ".size-40 :: Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-1440-_.png"
+ },
+ {
+  "route": "/estoque",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1588,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Estoque | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque.png"
+ },
+ {
+  "route": "/estoque/p1",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1517,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_p1.png"
+ },
+ {
+  "route": "/estoque/p1/editar",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1527,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Editar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_p1_editar.png"
+ },
+ {
+  "route": "/estoque/p1/entrada",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-1440-_estoque_p1_entrada.png"
+ },
+ {
+  "route": "/estoque/p1/baixa",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1517,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "nodes": 1,
+    "sample": [
+     ".inset-y-0 :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ],
+  "logs": [],
+  "file": "dark-1440-_estoque_p1_baixa.png"
+ },
+ {
+  "route": "/estoque/novo",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1514,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Adicionar produto | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_novo.png"
+ },
+ {
+  "route": "/estoque/importar",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1537,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Importar produtos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_importar.png"
+ },
+ {
+  "route": "/estoque/pastas",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1545,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Pastas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_pastas.png"
+ },
+ {
+  "route": "/estoque/movimentacoes",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1593,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Movimentações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_movimentacoes.png"
+ },
+ {
+  "route": "/estoque/calendario",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1522,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Calendário de vencimentos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_calendario.png"
+ },
+ {
+  "route": "/estoque/entrada",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1502,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar entrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_entrada.png"
+ },
+ {
+  "route": "/estoque/saida",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1498,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Registrar saída | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_saida.png"
+ },
+ {
+  "route": "/estoque/retirar-vencidos",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1522,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Retirar vencidos | Valide",
+   "h1": 2,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_retirar_vencidos.png"
+ },
+ {
+  "route": "/estoque/validades-pendentes",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1516,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Validades pendentes | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_estoque_validades_pendentes.png"
+ },
+ {
+  "route": "/perdas",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1516,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Perdas | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_perdas.png"
+ },
+ {
+  "route": "/avisos",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1540,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Avisos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_avisos.png"
+ },
+ {
+  "route": "/ajuda",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1526,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Ajuda | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_ajuda.png"
+ },
+ {
+  "route": "/configuracoes",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1500,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Meu perfil | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_configuracoes.png"
+ },
+ {
+  "route": "/configuracoes/empresa",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1549,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Empresa | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_configuracoes_empresa.png"
+ },
+ {
+  "route": "/configuracoes/usuarios",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Usuários | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_configuracoes_usuarios.png"
+ },
+ {
+  "route": "/configuracoes/notificacoes",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1512,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Notificações | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_configuracoes_notificacoes.png"
+ },
+ {
+  "route": "/rede",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1560,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_rede.png"
+ },
+ {
+  "route": "/rede/oferta/oferta-3",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1520,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Oferta da rede | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_rede_oferta_oferta_3.png"
+ },
+ {
+  "route": "/rede/carrinho",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1500,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Carrinho | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_rede_carrinho.png"
+ },
+ {
+  "route": "/rede/pedidos",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1524,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Pedidos recebidos | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_rede_pedidos.png"
+ },
+ {
+  "route": "/rede/anuncios",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1540,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Meus anúncios | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_rede_anuncios.png"
+ },
+ {
+  "route": "/rede/compras",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1506,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Minhas compras | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [],
+  "file": "dark-1440-_rede_compras.png"
+ },
+ {
+  "route": "/rota-que-nao-existe",
+  "width": 1440,
+  "theme": "dark",
+  "ms": 1478,
+  "checks": {
+   "overflow": 0,
+   "small": [],
+   "offscreen": [],
+   "title": "Página não encontrada | Valide",
+   "h1": 1,
+   "lang": "pt-BR"
+  },
+  "axe": [],
+  "logs": [
+   {
+    "kind": "log-error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:3199/rota-que-nao-existe"
+   }
+  ],
+  "file": "dark-1440-_rota_que_nao_existe.png"
+ }
+]

@@ -48,7 +48,8 @@ export function SortableTh<S extends string = ProductSort>({
       <Link
         href={hrefFor(next.sort)}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-fg",
+          // py/-my: aumenta a área de toque (44px no celular) sem engordar a linha do cabeçalho
+          "-my-3.5 inline-flex items-center gap-1.5 rounded-sm py-3.5 transition-colors hover:text-fg",
           active && "text-fg",
         )}
       >
