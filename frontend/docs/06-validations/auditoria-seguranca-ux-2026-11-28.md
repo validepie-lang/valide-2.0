@@ -195,6 +195,16 @@ Dos 65 alvos da 2ª rodada, 35 são os dias do calendário (aceitos, 6.4). O res
 2. **As senhas dos 4 usuários do banco real** (`admin`, `farmaceutico`, `balconista`, `mariana`) são hashes válidos de 120 mil iterações, provavelmente da senha de demonstração. Troque antes de expor o sistema. **A senha do Supabase vazada no histórico do git** (pendência do Antônio desde 09/11, `Banco/.env`). Não rotacionei e não reescrevi o histórico. Continua exposta até ele trocar.
 3. **Variáveis de produção do backend** (seção 7). Sem elas o servidor **recusa subir**, o que é de propósito.
 
+### 6.1b Publicação no repositório (30/11/2026): em aberto
+
+Os cinco commits da auditoria continuam **só locais**. O destino do envio não está resolvido:
+
+- O repositório privado `validepie-lang/valide` (o `origin` local) **não existe mais**: o GitHub responde "não encontrado" até com o token da conta certa. A conta `validepie-lang` só tem hoje o repositório **`valide-2.0`, público**, com último push em 15/11. O Marcus indicou que esse é o repositório correto.
+- **Risco de publicar o histórico inteiro:** o `main` local tem 135 commits e o histórico contém o arquivo `Banco/.env` (commit `b9f1b5b`, retirado do versionamento só no `6bc804c`) com a senha do Supabase **antigo**. Enviar o `main` inteiro para um repositório público publicaria esse segredo, além do relatório de segurança.
+- Os cinco commits novos **não** contêm segredo (verificado). O risco está no histórico anterior.
+- Caminhos: (a) enviar só os commits novos, como **branch**, depois de confirmar com o Antônio e de checar que nenhum commit enviado carrega segredo; (b) criar repositório **privado** novo; (c) aguardar o Antônio dizer onde o código oficial está. Antes de qualquer envio, confirmar que a senha do Supabase antigo já foi trocada.
+- O deploy na Vercel não foi feito: o site público está em modo demonstração e não muda com a auditoria.
+
 ### 6.2 Mudança de comportamento que o time precisa saber
 
 - Em produção, os usuários do seed (`admin`, `farmaceutico`, `balconista`, `mariana`) **ficam sem acesso** enquanto não tiverem senha definida, porque `valide123` deixou de ser semeada. Se o ambiente publicado hoje depende dessa senha, defina `DEMO_PASSWORD` de propósito ou redefina as senhas pelo administrador.
