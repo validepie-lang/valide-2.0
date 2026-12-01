@@ -10,17 +10,24 @@ de `PATCH /users/:id` de propósito: o FastAPI casa as rotas em ordem, e
 `me` cairia no `{id}` se viesse depois.
 """
 
+import re
+
 from fastapi import APIRouter, Depends
 
 from ..db import conexao, consultar, consultar_um, executar, transacao
 from ..deps import Sessao, corpo, sessao_atual
 from ..errors import erro_conflito, erro_nao_encontrado, erro_permissao, erro_validacao
-from ..security import gerar_hash_senha
+from ..security import SENHA_MAXIMA, gerar_hash_senha
 from ..serialize import NIVEL_POR_CARGO, usuario as serializar_usuario
 
 router = APIRouter(tags=["users"])
 
 SENHA_MINIMA = 8
+NOME_MAXIMO = 100
+LOGIN_MAXIMO = 50
+# Letras sem acento, números, ponto, hífen e sublinhado: a mesma regra da janela
+# de adicionar pessoa. Quem decide é o servidor, o front só avisa antes.
+_LOGIN_VALIDO = re.compile(r"^[A-Za-z0-9._-]+$")
 
 _SELECT_USUARIOS = """
     SELECT u.*, pa.nivel, pa.nome_perfil
@@ -56,6 +63,24 @@ def _id_perfil_de(conn, nivel: int) -> int | None:
     return int(linha["id_perfil"]) if linha else None
 
 
+def _nome_valido(valor) -> str:
+    nome = " ".join(str(valor or "").split())
+    if not nome:
+        raise erro_validacao("O nome não pode ficar em branco.")
+    if len(nome) > NOME_MAXIMO:
+        raise erro_validacao(f"O nome tem até {NOME_MAXIMO} caracteres.")
+    return nome
+
+
+def _senha_valida(valor) -> str:
+    senha = str(valor or "")
+    if len(senha) < SENHA_MINIMA:
+        raise erro_validacao(f"A senha precisa de ao menos {SENHA_MINIMA} caracteres.")
+    if len(senha) > SENHA_MAXIMA:
+        raise erro_validacao(f"A senha tem até {SENHA_MAXIMA} caracteres.")
+    return senha
+
+
 def _nivel_do_cargo(cargo) -> int:
     nivel = NIVEL_POR_CARGO.get(str(cargo or ""))
     if nivel is None:
@@ -78,13 +103,16 @@ def listar(sessao: Sessao = Depends(sessao_atual)):
 def criar(dados: dict = Depends(corpo), sessao: Sessao = Depends(sessao_atual)):
     sessao.exige_admin("Só quem administra a conta adiciona pessoas.")
 
-    nome = str(dados.get("name") or "").strip()
     login = str(dados.get("login") or "").strip()
-    senha = str(dados.get("password") or "")
-    if not nome or not login:
+    if not str(dados.get("name") or "").strip() or not login:
         raise erro_validacao("Informe o nome e o usuário da pessoa.")
-    if len(senha) < SENHA_MINIMA:
-        raise erro_validacao(f"A senha precisa de ao menos {SENHA_MINIMA} caracteres.")
+    nome = _nome_valido(dados.get("name"))
+    if len(login) > LOGIN_MAXIMO or not _LOGIN_VALIDO.match(login):
+        raise erro_validacao(
+            "O usuário usa letras sem acento, números, ponto, hífen e sublinhado, sem espaço, "
+            f"com até {LOGIN_MAXIMO} caracteres."
+        )
+    senha = _senha_valida(dados.get("password"))
     nivel = _nivel_do_cargo(dados.get("role"))
 
     with transacao() as conn:
@@ -104,13 +132,16 @@ def criar(dados: dict = Depends(corpo), sessao: Sessao = Depends(sessao_atual)):
             conn,
             """
             INSERT INTO usuarios (nome, login, senha_hash, ativo, id_perfil, id_empresa)
-            VALUES (%(nome)s, %(login)s, %(hash)s, 1, %(perfil)s, %(empresa)s)
+            VALUES (%(nome)s, %(login)s, %(hash)s, %(ativo)s, %(perfil)s, %(empresa)s)
             RETURNING id_usuario
             """,
             {
                 "nome": nome,
                 "login": login,
                 "hash": gerar_hash_senha(senha),
+                # bool de Python: o SQLite grava 1 e o PostgreSQL grava TRUE. O literal
+                # `1` dava erro 500 no PostgreSQL (coluna boolean), achado de 30/11/2026
+                "ativo": True,
                 "perfil": id_perfil,
                 "empresa": sessao.id_empresa,
             },
@@ -121,9 +152,7 @@ def criar(dados: dict = Depends(corpo), sessao: Sessao = Depends(sessao_atual)):
 @router.patch("/users/me")
 def editar_meu_nome(dados: dict = Depends(corpo), sessao: Sessao = Depends(sessao_atual)):
     """O próprio nome, para qualquer cargo (v21)."""
-    nome = str(dados.get("name") or "").strip()
-    if not nome:
-        raise erro_validacao("O nome não pode ficar em branco.")
+    nome = _nome_valido(dados.get("name"))
     with transacao() as conn:
         executar(
             conn,
@@ -145,10 +174,7 @@ def editar(id_usuario: int, dados: dict = Depends(corpo), sessao: Sessao = Depen
 
         colunas: dict = {}
         if "name" in dados:
-            nome = str(dados.get("name") or "").strip()
-            if not nome:
-                raise erro_validacao("O nome não pode ficar em branco.")
-            colunas["nome"] = nome
+            colunas["nome"] = _nome_valido(dados.get("name"))
 
         if "active" in dados:
             ativo = bool(dados.get("active"))
@@ -157,7 +183,7 @@ def editar(id_usuario: int, dados: dict = Depends(corpo), sessao: Sessao = Depen
                     "Você não pode mudar o próprio cargo nem bloquear o próprio acesso. "
                     "Peça a outro administrador."
                 )
-            colunas["ativo"] = 1 if ativo else 0
+            colunas["ativo"] = ativo  # bool: `0` dava erro 500 no PostgreSQL (coluna boolean)
 
         if "role" in dados:
             nivel = _nivel_do_cargo(dados.get("role"))
@@ -169,10 +195,8 @@ def editar(id_usuario: int, dados: dict = Depends(corpo), sessao: Sessao = Depen
             colunas["id_perfil"] = _id_perfil_de(conn, nivel)
 
         if dados.get("password"):
-            senha = str(dados["password"])
-            if len(senha) < SENHA_MINIMA:
-                raise erro_validacao(f"A senha precisa de ao menos {SENHA_MINIMA} caracteres.")
-            colunas["senha_hash"] = gerar_hash_senha(senha)
+            # A senha nova derruba as sessões abertas dessa pessoa (impressão no token)
+            colunas["senha_hash"] = gerar_hash_senha(_senha_valida(dados["password"]))
 
         if colunas:
             atribuicoes = ", ".join(f"{coluna} = %({coluna})s" for coluna in colunas)

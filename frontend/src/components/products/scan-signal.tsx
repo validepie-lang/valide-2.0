@@ -64,6 +64,7 @@ export function ScanSearchForm({
     <Form
       action={action}
       role="search"
+      aria-label="Buscar produto"
       className={className}
       onKeyDownCapture={unlockScanSound}
       onPointerDownCapture={unlockScanSound}

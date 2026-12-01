@@ -174,7 +174,7 @@ export function ExitForm({ product, role }: { product: Product; role: UserRole }
           </Card>
         </div>
 
-        <aside className="flex flex-col gap-4">
+        <aside aria-label="Resumo" className="flex flex-col gap-4">
           <ExitSummary product={product} lot={lot} quantity={quantity} />
 
           <div className="flex flex-col gap-2">

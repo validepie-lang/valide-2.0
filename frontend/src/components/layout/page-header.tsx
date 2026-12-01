@@ -21,7 +21,7 @@ export function PageHeader({
       {back ? (
         <Link
           href={back.href}
-          className="mb-3 inline-flex items-center gap-1 text-label font-medium text-fg-muted transition-colors hover:text-fg"
+          className="mb-1 inline-flex min-h-11 items-center gap-1 text-label font-medium text-fg-muted transition-colors hover:text-fg md:mb-2 md:min-h-9"
         >
           <ChevronLeft className="size-4" aria-hidden />
           {back.label}

@@ -23,7 +23,7 @@ const TYPES = [
 function Group({ title, cols, children }: { title: string; cols: 2 | 3; children: React.ReactNode }) {
   return (
     <nav aria-label={title} className="flex flex-col gap-2">
-      <h3 className="text-label font-semibold text-fg-muted">{title}</h3>
+      <h2 className="text-label font-semibold text-fg-muted">{title}</h2>
       {/* Linhas cheias, como os botões de situação do Inventar: nenhum cai sozinho na linha de baixo */}
       <ul className={cols === 2 ? "grid grid-cols-2 gap-2" : "grid grid-cols-3 gap-2"}>{children}</ul>
     </nav>

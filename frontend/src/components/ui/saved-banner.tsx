@@ -31,7 +31,7 @@ export function SavedBanner({
         href={closeHref}
         scroll={false}
         aria-label="Fechar aviso"
-        className="-my-1.5 grid size-9 shrink-0 place-items-center rounded-md text-fg-muted transition-colors hover:bg-primary-soft hover:text-fg"
+        className="-my-1.5 grid size-11 shrink-0 md:size-9 place-items-center rounded-md text-fg-muted transition-colors hover:bg-primary-soft hover:text-fg"
       >
         <X className="size-4" aria-hidden />
       </Link>

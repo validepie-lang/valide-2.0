@@ -40,7 +40,7 @@ export function StepSource() {
         Prefere cadastrar um produto de cada vez?{" "}
         <Link
           href="/estoque/novo"
-          className="inline-flex items-center gap-1 font-medium text-fg underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 font-medium text-fg underline-offset-4 hover:underline md:min-h-0"
         >
           Cadastrar um produto
           <ArrowRight className="size-3.5" aria-hidden />

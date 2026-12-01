@@ -4,5 +4,7 @@ uvicorn[standard]>=0.30
 python-dotenv>=1.0
 # Necessário para o upload da foto do produto (multipart/form-data).
 python-multipart>=0.0.9
-# Somente para o motor PostgreSQL/Supabase (o SQLite usa a biblioteca padrão):
-# psycopg2-binary>=2.9
+# Motor PostgreSQL/Supabase (produção). Sem ele o backend cairia para SQLite sem
+# avisar a produção (por isso o database.py agora recusa subir em produção sem ele).
+# O SQLite local usa só a biblioteca padrão e ignora este pacote.
+psycopg2-binary>=2.9.9

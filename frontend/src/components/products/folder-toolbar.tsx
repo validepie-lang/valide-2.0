@@ -9,7 +9,7 @@ import type { FolderQuery } from "@/lib/utils/folder-list"
  */
 export function FolderSearch({ query }: { query: FolderQuery }) {
   return (
-    <form action="/estoque/pastas" role="search" className="relative w-full sm:max-w-xs">
+    <form action="/estoque/pastas" role="search" aria-label="Buscar pasta" className="relative w-full sm:max-w-xs">
       {query.ordem ? <input type="hidden" name="ordem" value={query.ordem} /> : null}
       {query.cargo ? <input type="hidden" name="cargo" value={query.cargo} /> : null}
       <label htmlFor="busca-pasta" className="sr-only">

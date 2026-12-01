@@ -41,6 +41,7 @@ router = APIRouter(tags=["lots"])
 CODIGO_MAXIMO = 50
 FORNECEDOR_MAXIMO = 80
 NOTA_MAXIMA = 20
+QUANTIDADE_MAXIMA = 10_000_000
 
 # "começando por número, só números, ponto, traço e barra" (contrato v27)
 _NOTA_VALIDA = re.compile(r"^[0-9][0-9./-]*$")
@@ -86,6 +87,8 @@ def validar_lote(dados: dict) -> dict:
     quantidade = _inteiro(dados.get("quantity"))
     if quantidade is None or quantidade <= 0:
         raise erro_validacao("A quantidade precisa ser maior que zero.")
+    if quantidade > QUANTIDADE_MAXIMA:
+        raise erro_validacao("A quantidade passou do limite que o Valide aceita. Confira o número.")
 
     fornecedor = str(dados.get("supplier") or "").strip() or None
     if fornecedor and len(fornecedor) > FORNECEDOR_MAXIMO:

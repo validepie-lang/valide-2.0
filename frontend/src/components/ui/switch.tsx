@@ -43,7 +43,8 @@ export function Switch({
         onChange={onChange ? (e) => onChange(e.target.checked) : undefined}
         disabled={disabled}
         aria-describedby={describedBy}
-        className="peer absolute inset-0 z-10 m-0 cursor-pointer opacity-0 disabled:cursor-wait"
+        // -inset-y-2.5: a área de toque passa de 28 para 48px de altura sem mudar o desenho
+        className="peer absolute inset-x-0 -inset-y-2.5 z-10 m-0 h-12 w-12 cursor-pointer opacity-0 disabled:cursor-wait"
       />
       <span
         aria-hidden

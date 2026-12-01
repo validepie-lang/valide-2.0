@@ -13,6 +13,7 @@ import {
   type JournalEntry,
 } from "@/lib/utils/demo-journal"
 import type { Folder, Movement, Product } from "@/lib/types"
+import { privateCookie } from "@/lib/utils/cookie-options"
 
 /**
  * O registro do modo de demonstração no cookie (issue 071, item 99). Só os
@@ -33,12 +34,7 @@ export async function readJournal(): Promise<JournalEntry[]> {
 export async function record(entry: JournalEntry): Promise<void> {
   const jar = await cookies()
   const journal = parseJournal(jar.get(JOURNAL_COOKIE)?.value)
-  jar.set(JOURNAL_COOKIE, serializeJournal([...journal, entry]), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: THIRTY_DAYS,
-  })
+  jar.set(JOURNAL_COOKIE, serializeJournal([...journal, entry]), privateCookie(THIRTY_DAYS))
 }
 
 /**
@@ -50,12 +46,7 @@ export async function unrecord(id: string): Promise<boolean> {
   const journal = parseJournal(jar.get(JOURNAL_COOKIE)?.value)
   const kept = journal.filter((entry) => !("id" in entry) || entry.id !== id)
   if (kept.length === journal.length) return false
-  jar.set(JOURNAL_COOKIE, serializeJournal(kept), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: THIRTY_DAYS,
-  })
+  jar.set(JOURNAL_COOKIE, serializeJournal(kept), privateCookie(THIRTY_DAYS))
   return true
 }
 

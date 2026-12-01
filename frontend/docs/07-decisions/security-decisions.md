@@ -96,6 +96,24 @@ Regras vigentes em `01-references/security-rules.md`. Este arquivo registra o **
 
 ---
 
+## 2026-11-28: Auditoria de segurança do sistema (backend e frontend)
+
+**Decisão:** o servidor se recusa a subir inseguro em produção; a sessão passa a morrer quando a senha muda; o login tem freio; o navegador recebe CSP com nonce e os cabeçalhos de proteção.
+
+**Por quê:** a auditoria achou uma sessão forjável por quem lesse o repositório (segredo fixo no código), login sem limite de tentativas, sessão que sobrevivia à troca de senha, upload de foto aceitando qualquer conteúdo, código de barras único no banco inteiro (vazava dado entre farmácias) e Next.js com falhas críticas conhecidas. Relatório completo: `docs/06-validations/auditoria-seguranca-ux-2026-11-28.md`.
+
+**Consequência:**
+- Em produção (`VALIDE_ENV=production` ou `SESSION_COOKIE_SECURE=true`) o backend exige `SESSION_SECRET` de 32+ caracteres, não semeia senha de demonstração e desliga `/api/v1/docs`.
+- Token de sessão `v2` leva a impressão da senha (`pv`): trocar a senha, a própria ou pelo administrador, derruba as outras sessões. O cookie novo da própria pessoa é repassado ao navegador pelo `forwardSessionCookie` (`lib/api/session-token.ts`). "Sair dos outros aparelhos" deixou de ser opção.
+- `POST /auth/login` responde `429 TOO_MANY_ATTEMPTS` (com `Retry-After`) depois de `LOGIN_MAX_FALHAS` erros por usuário (padrão 8 em 15 min) ou dez vezes isso por IP. A contagem é por processo: com mais de um servidor, vai para o banco ou Redis.
+- Todo cookie gravado pelo Next usa `privateCookie()` (`lib/utils/cookie-options.ts`): httpOnly, SameSite=Lax e Secure em produção. Não escreva `cookies().set` com atributos soltos.
+- A CSP nasce em `src/proxy.ts` (montada por `lib/utils/csp.ts`) com nonce por requisição. Script em linha novo precisa do nonce (`headers().get("x-nonce")`), e origem externa nova precisa entrar em `csp.ts`.
+- `produtos.ean` é único por empresa (migration 006), não no banco todo.
+
+**Teste correspondente:** `backend/tests/` (80 testes: `python -m pytest backend/tests -q`), `src/lib/utils/csp.test.ts`, `cookie-options.test.ts`, e os roteiros de `docs/06-validations/auditoria-2026-11/`.
+
+---
+
 ## Template para nova decisão
 
 ```

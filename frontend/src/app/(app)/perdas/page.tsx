@@ -57,7 +57,7 @@ export default async function PerdasPage({ searchParams }: { searchParams: Promi
                   href={p.key === "30d" ? "/perdas" : `/perdas?periodo=${p.key}`}
                   aria-current={p.key === period ? "true" : undefined}
                   className={cn(
-                    "inline-flex h-9 items-center rounded-pill px-4 text-label font-semibold transition-colors",
+                    "inline-flex h-11 items-center rounded-pill px-4 md:h-9 text-label font-semibold transition-colors",
                     p.key === period ? "bg-primary text-primary-fg" : "text-fg-muted hover:text-fg",
                   )}
                 >

@@ -77,6 +77,16 @@ if DB_ENGINE == "postgres":
         from psycopg2 import OperationalError, pool as pgpool
         from psycopg2.extras import RealDictCursor
     except ImportError:
+        # Em produção o fallback é PERIGOSO: o servidor subiria "de pé" contra um
+        # SQLite local vazio, no lugar do banco real, só com um aviso no terminal
+        # (achado da auditoria de 28/11/2026). Em produção, recusa.
+        _prod = (os.getenv("VALIDE_ENV", "").strip().lower() in ("production", "producao", "prod")
+                 or os.getenv("SESSION_COOKIE_SECURE", "").strip().lower() in ("1", "true", "sim", "yes"))
+        if _prod:
+            raise ImportError(
+                "DB_ENGINE=postgres, mas a biblioteca 'psycopg2' não está instalada. "
+                "Instale com: pip install psycopg2-binary. Em produção não há fallback para SQLite."
+            )
         print("[AVISO] PostgreSQL selecionado, mas a biblioteca 'psycopg2'"
               " não foi encontrada.")
         print("         Instale com: pip install psycopg2-binary")
@@ -231,7 +241,10 @@ CREATE TABLE IF NOT EXISTS usuarios (
 -- TABELA 3: PRODUTOS -> Cadastro mestre de medicamentos
 CREATE TABLE IF NOT EXISTS produtos (
     id_produto      INTEGER PRIMARY KEY AUTOINCREMENT,
-    ean             TEXT UNIQUE,
+    -- Único por empresa, não no banco todo: o índice vem na migration sqlite 006
+    -- (a coluna id_empresa nasce na 003). UNIQUE aqui impedia duas farmácias de
+    -- cadastrar o mesmo código de barras.
+    ean             TEXT,
     nome_comercial  TEXT    NOT NULL,
     principio_ativo TEXT    NOT NULL,
     categoria       TEXT    NOT NULL,

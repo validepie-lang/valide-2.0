@@ -20,6 +20,8 @@ type Selection = {
 const SelectionContext = createContext<Selection | null>(null)
 
 const CHECK = "size-4 shrink-0 cursor-pointer accent-[var(--primary)]"
+/** A caixa tem 16px; o rótulo em volta dá os 44px de toque no celular sem mexer no desenho */
+const HIT_AREA = "-m-3.5 grid size-11 shrink-0 cursor-pointer place-items-center md:-m-2.5 md:size-9"
 
 /**
  * Marcar produtos no Estoque e agir em vários (issue 069, itens 8, 46 e 68),
@@ -151,13 +153,15 @@ export function RowCheckbox({ id, name }: { id: string; name: string }) {
   const selection = useContext(SelectionContext)
   if (!selection) return null
   return (
-    <input
-      type="checkbox"
-      checked={selection.selected.has(id)}
-      onChange={() => selection.toggle(id)}
-      aria-label={`Marcar ${name}`}
-      className={`${CHECK} self-center`}
-    />
+    <label className={`${HIT_AREA} self-center`}>
+      <input
+        type="checkbox"
+        checked={selection.selected.has(id)}
+        onChange={() => selection.toggle(id)}
+        aria-label={`Marcar ${name}`}
+        className={CHECK}
+      />
+    </label>
   )
 }
 
@@ -167,15 +171,17 @@ export function PageCheckbox() {
   if (!selection) return null
   const state = pageCheckState(selection.pageIds, selection.selected)
   return (
-    <input
-      type="checkbox"
-      checked={state === "all"}
-      ref={(el) => {
-        if (el) el.indeterminate = state === "some"
-      }}
-      onChange={selection.togglePage}
-      aria-label={state === "all" ? "Desmarcar os produtos desta página" : "Marcar os produtos desta página"}
-      className={CHECK}
-    />
+    <label className={HIT_AREA}>
+      <input
+        type="checkbox"
+        checked={state === "all"}
+        ref={(el) => {
+          if (el) el.indeterminate = state === "some"
+        }}
+        onChange={selection.togglePage}
+        aria-label={state === "all" ? "Desmarcar os produtos desta página" : "Marcar os produtos desta página"}
+        className={CHECK}
+      />
+    </label>
   )
 }

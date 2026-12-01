@@ -10,9 +10,10 @@ import { sliceColor, type FolderSlice } from "@/lib/utils/folder-share"
  */
 export function FolderRiskDonut({ slices, total }: { slices: FolderSlice[]; total: number }) {
   return (
-    <div className="relative size-40 shrink-0" aria-hidden>
+    // inert: o desenho do Recharts tem um elemento focável, e dentro de aria-hidden isso falha no WCAG
+    <div className="relative size-40 shrink-0" aria-hidden inert>
       <ResponsiveContainer width="100%" height="100%">
-        <PieChart accessibilityLayer={false}>
+        <PieChart accessibilityLayer={false} tabIndex={-1}>
           <Pie
             data={slices}
             dataKey="count"

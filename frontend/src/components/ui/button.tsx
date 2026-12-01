@@ -27,8 +27,9 @@ const VARIANTS: Record<Variant, string> = {
 
 const SIZES: Record<Size, string> = {
   // 44px no celular, 36px no desktop: alvo de toque generoso sem inchar a tela
-  sm: "h-11 md:h-9 px-3 text-label gap-1.5",
-  md: "h-11 md:h-10 px-4 text-body gap-2",
+  // min-w-11: botão só com ícone no celular tinha 42px de largura (px-3 + ícone)
+  sm: "h-11 min-w-11 md:h-9 md:min-w-0 px-3 text-label gap-1.5",
+  md: "h-11 min-w-11 md:h-10 md:min-w-0 px-4 text-body gap-2",
   lg: "h-12 px-6 text-body gap-2",
   icon: "size-11 md:size-10 p-0",
 }

@@ -1,6 +1,6 @@
 import { currentApiBaseUrl, REQUEST_TIMEOUT_MS } from "@/lib/api/config"
 import { ApiError, fallbackMessage, kindFromStatus, toApiError } from "@/lib/api/errors"
-import { getSessionCookieHeader } from "@/lib/api/session-token"
+import { forwardSessionCookie, getSessionCookieHeader } from "@/lib/api/session-token"
 import type { Paginated } from "@/lib/types"
 
 type Query = Record<string, string | number | boolean | undefined | null>
@@ -59,6 +59,9 @@ async function request<T>(
   } finally {
     clearTimeout(timeout)
   }
+
+  // Sessão nova (troca de senha): o navegador precisa do cookie novo, não do antigo
+  await forwardSessionCookie(response)
 
   if (response.status === 204) return undefined as T
 

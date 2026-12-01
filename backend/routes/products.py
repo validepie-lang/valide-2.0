@@ -48,6 +48,11 @@ SKU_MAXIMO = 60
 MARCA_MAXIMA = 80
 FORNECEDOR_MAXIMO = 80
 
+# Tetos que nenhuma farmácia real alcança, e que mantêm o número dentro do INTEGER
+# do banco (o Postgres responderia 500 acima de 2,1 bilhões).
+VALOR_MAXIMO = 100_000_000  # centavos: R$ 1.000.000,00
+ESTOQUE_MAXIMO = 10_000_000
+
 UNIDADES = ("un", "kg", "cx")
 STATUS = ("expired", "soon", "ok", "unknown")
 FONTES = ("file", "integration", "manual")
@@ -90,10 +95,12 @@ def _texto_ou_nulo(valor) -> str | None:
     return texto or None
 
 
-def _nao_negativo(valor, rotulo: str) -> int:
+def _nao_negativo(valor, rotulo: str, teto: int = VALOR_MAXIMO) -> int:
     numero = _inteiro(valor)
     if numero is None or numero < 0:
         raise erro_validacao(f"{rotulo} precisa ser um número igual ou maior que zero.")
+    if numero > teto:
+        raise erro_validacao(f"{rotulo} passou do limite que o Valide aceita.")
     return numero
 
 
@@ -168,11 +175,11 @@ def _campos(conn, sessao: Sessao, dados: dict, *, exigir_nome: bool) -> dict:
         saida["unit"] = unidade
 
     if "minStock" in dados:
-        saida["minStock"] = _nao_negativo(dados.get("minStock"), "O estoque mínimo")
+        saida["minStock"] = _nao_negativo(dados.get("minStock"), "O estoque mínimo", ESTOQUE_MAXIMO)
     if "maxStock" in dados:
         maximo = dados.get("maxStock")
         saida["maxStock"] = (
-            None if maximo is None or str(maximo).strip() == "" else _nao_negativo(maximo, "O estoque máximo")
+            None if maximo is None or str(maximo).strip() == "" else _nao_negativo(maximo, "O estoque máximo", ESTOQUE_MAXIMO)
         )
     if "acquisitionCost" in dados:
         saida["acquisitionCost"] = _nao_negativo(dados.get("acquisitionCost"), "O custo de aquisição")

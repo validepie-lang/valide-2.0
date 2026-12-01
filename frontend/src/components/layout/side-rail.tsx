@@ -75,7 +75,7 @@ export function SideRail() {
   const pathname = usePathname()
   const current = activeHref(pathname, [...RAIL, HELP])
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-24 flex-col items-center border-r border-rail-line bg-rail py-5 md:flex print:hidden">
+    <aside aria-label="Menu principal" className="fixed inset-y-0 left-0 z-40 hidden w-24 flex-col items-center border-r border-rail-line bg-rail py-5 md:flex print:hidden">
       <Link
         href="/"
         aria-label="Valide, ir para o início"

@@ -24,7 +24,7 @@ const SHORTCUTS = [
 export default function NotFound() {
   return (
     <main className="flex min-h-dvh flex-col bg-page px-4 py-8 sm:px-10">
-      <Link href="/" aria-label="Valide, ir para o painel" className="self-start">
+      <Link href="/" aria-label="Valide, ir para o painel" className="inline-flex min-h-11 items-center self-start">
         <Logo />
       </Link>
 
@@ -50,7 +50,7 @@ export default function NotFound() {
               <li key={s.href}>
                 <Link
                   href={s.href}
-                  className="inline-flex min-h-11 items-center text-body font-medium text-fg underline-offset-4 hover:underline md:min-h-0"
+                  className="inline-flex min-h-11 min-w-11 items-center text-body font-medium text-fg underline-offset-4 hover:underline md:min-h-0 md:min-w-0"
                 >
                   {s.label}
                 </Link>

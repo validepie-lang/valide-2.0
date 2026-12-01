@@ -1,6 +1,7 @@
 import { cookies } from "next/headers"
 import type { CatalogSample } from "@/lib/utils/catalog-read"
 import type { ImportStatus } from "@/lib/types"
+import { privateCookie } from "@/lib/utils/cookie-options"
 
 /**
  * A importação em andamento no modo de demonstração (issue 075), num cookie
@@ -62,10 +63,5 @@ function fit(draft: ImportDraft): string {
 }
 
 export async function writeImportDraft(draft: ImportDraft): Promise<void> {
-  ;(await cookies()).set(IMPORT_COOKIE, fit(draft), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 7,
-  })
+  ;(await cookies()).set(IMPORT_COOKIE, fit(draft), privateCookie(60 * 60 * 24 * 7))
 }
