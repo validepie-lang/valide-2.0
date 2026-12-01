@@ -1,7 +1,7 @@
 """
 aplicar_migrations_render.py
 ----------------------------
-Aplica as migrations de schema (001, 003, 005) no banco Postgres do Render.
+Aplica as migrations de schema (001, 003, 005, 006) no banco Postgres do Render.
 Não aplica 002 e 004 (seeds) — os dados reais virão do Supabase via
 importar_render.py.
 
@@ -21,7 +21,12 @@ import psycopg2
 
 MIGRATIONS_DIR = Path("supabase/migrations")
 # Apenas schema (002 e 004 são seeds de dados mock)
-MIGRATIONS = ["001_create_schema.sql", "003_expand_schema.sql", "005_performance_indexes.sql"]
+MIGRATIONS = [
+    "001_create_schema.sql",
+    "003_expand_schema.sql",
+    "005_performance_indexes.sql",
+    "006_ean_unico_por_empresa.sql",
+]
 
 
 def main():

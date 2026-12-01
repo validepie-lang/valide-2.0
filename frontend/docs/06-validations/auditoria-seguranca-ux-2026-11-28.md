@@ -195,14 +195,17 @@ Dos 65 alvos da 2ª rodada, 35 são os dias do calendário (aceitos, 6.4). O res
 2. **As senhas dos 4 usuários do banco real** (`admin`, `farmaceutico`, `balconista`, `mariana`) são hashes válidos de 120 mil iterações, provavelmente da senha de demonstração. Troque antes de expor o sistema. **A senha do Supabase vazada no histórico do git** (pendência do Antônio desde 09/11, `Banco/.env`). Não rotacionei e não reescrevi o histórico. Continua exposta até ele trocar.
 3. **Variáveis de produção do backend** (seção 7). Sem elas o servidor **recusa subir**, o que é de propósito.
 
-### 6.1b Publicação no repositório (30/11/2026): em aberto
+### 6.1b Publicação no repositório (30/11 a 01/12/2026)
 
-Os cinco commits da auditoria continuam **só locais**. O destino do envio não está resolvido:
+O repositório oficial é **`github.com/validepie-lang/valide-2.0`** (público, branch padrão `master`). O repositório privado antigo (`validepie-lang/valide`) não existe mais.
 
-- O repositório privado `validepie-lang/valide` (o `origin` local) **não existe mais**: o GitHub responde "não encontrado" até com o token da conta certa. A conta `validepie-lang` só tem hoje o repositório **`valide-2.0`, público**, com último push em 15/11. O Marcus indicou que esse é o repositório correto.
-- **Risco de publicar o histórico inteiro:** o `main` local tem 135 commits e o histórico contém o arquivo `Banco/.env` (commit `b9f1b5b`, retirado do versionamento só no `6bc804c`) com a senha do Supabase **antigo**. Enviar o `main` inteiro para um repositório público publicaria esse segredo, além do relatório de segurança.
-- Os cinco commits novos **não** contêm segredo (verificado). O risco está no histórico anterior.
-- Caminhos: (a) enviar só os commits novos, como **branch**, depois de confirmar com o Antônio e de checar que nenhum commit enviado carrega segredo; (b) criar repositório **privado** novo; (c) aguardar o Antônio dizer onde o código oficial está. Antes de qualquer envio, confirmar que a senha do Supabase antigo já foi trocada.
+- **Por que não foi enviado o `main` local:** ele tem 135 commits e o histórico contém `Banco/.env` (commit `b9f1b5b`) com a senha do Supabase antigo. O `valide-2.0` nunca teve esse arquivo. Uma branch criada a partir do `main` local levaria o histórico junto.
+- **Como foi feito:** os seis commits da auditoria foram aplicados (cherry-pick) em cima do `master` do Antônio (commit `4345529`, de 15/11), numa branch `auditoria-seguranca-ux`, para abrir pull request. O `master` não é tocado.
+- **Verificação de segredos na branch:** nenhum `.env`, nenhuma pasta `Banco/`, e o valor da senha antiga não aparece em nenhum arquivo.
+- **Conflitos resolvidos:** `backend/deps.py` (fica a consulta única com JOIN do Antônio, e a checagem da impressão da senha da auditoria entra logo depois), `frontend/next.config.ts` (o proxy `/api/v1` dele e os cabeçalhos de segurança convivem), `frontend/src/proxy.ts` (fica a versão com CSP, que é um superconjunto da dele).
+- **Não aplicado, porque o frontend dele é mais antigo e não tem essas telas:** `lide-panel`, `network/listable-lots`, `offer-card`, `offer-toolbar`, `services/cart.ts`, `rede/anuncios`, `auth-tabs`, `expiry-timeline-bars`. Os ajustes de acessibilidade e de cookie nesses arquivos ficam para quando o frontend dele for atualizado. Em `shelf-tip-card`, `entry-summary` e `entry-form` ficou a versão dele (só `aria-label="Resumo"` foi reaplicado).
+- **Testes sobre a base dele:** backend 89 de 89 em SQLite e em PostgreSQL 16 (migrations 001 a 006 aplicadas pelo `aplicar_migrations.py`); frontend com `tsc` sem erro, `eslint` sem aviso, 234 testes passando e `next build` de produção concluído; servidor de produção responde com CSP com nonce e os cabeçalhos de segurança.
+- **Não reauditado no frontend dele:** as 192 combinações de tela (axe, estouro horizontal, CSP no navegador) foram medidas no frontend do projeto local, não no dele. Fazer essa rodada depois que ele for atualizado.
 - O deploy na Vercel não foi feito: o site público está em modo demonstração e não muda com a auditoria.
 
 ### 6.2 Mudança de comportamento que o time precisa saber
