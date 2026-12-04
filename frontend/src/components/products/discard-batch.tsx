@@ -18,6 +18,8 @@ export type ExpiredLotRow = {
   unit: string
   /** centavos por unidade */
   unitCost: number
+  /** a foto do produto (issue 084) */
+  photoUrl?: string | null
 }
 
 /**

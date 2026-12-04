@@ -148,12 +148,14 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     id: "entrada",
     topic: "entrada-e-saida",
     question: "Chegou mercadoria. Como registro?",
-    keywords: "entrada receber caixa leitor código de barras bipar lote",
+    keywords: "entrada receber caixa leitor código de barras bipar lote 2d datamatrix somar",
     answer: (
       <p>
         Em <To href="/estoque/entrada">Registrar entrada</To> (também em Estoque, Movimentações): bipe o
-        código de barras da caixa com o leitor do caixa, ou escreva o nome. Depois, o número do lote, a
-        validade e a quantidade, que vêm impressos na caixa. Seu nome, a data e a hora entram no histórico
+        código de barras da caixa com o leitor do caixa, ou escreva o nome. Se chegou mais de um lote que já
+        está no estoque, escolha o lote e informe só a quantidade; se é outro, escolha Lote novo e informe o
+        número, a validade e a quantidade, que vêm impressos na caixa. Bipando o código 2D da caixa de
+        remédio, o lote e a validade já vêm preenchidos. Seu nome, a data e a hora entram no histórico
         sozinhos.
       </p>
     ),
@@ -176,12 +178,66 @@ export const HELP_QUESTIONS: HelpQuestion[] = [
     topic: "entrada-e-saida",
     question: "Como tiro os vencidos da prateleira?",
     keywords: "descarte retirar vencidos lote prateleira",
+    // Até a issue 079 a dica do Início levava direto para cá; desde então leva à rede (resposta "rede")
     answer: (
-      <p>
-        Em <To href="/estoque/retirar-vencidos">Retirar vencidos</To>, que abre também pelo painel: todos os
-        lotes vencidos numa lista, já marcados, para registrar o descarte de uma vez. Descartar por vencimento
-        ou avaria é do Farmacêutico e do Administrador; o Balconista vê a lista para separar as caixas.
-      </p>
+      <>
+        <ol className="flex list-decimal flex-col gap-2 pl-5 marker:font-semibold marker:text-fg">
+          <li>
+            Abra <To href="/estoque/retirar-vencidos">Retirar vencidos</To>. No Início, é o botão
+            &quot;Retirar os N&quot; da coluna Vencidos. Todos os lotes vencidos aparecem já marcados, do que
+            venceu há mais tempo ao mais recente.
+          </li>
+          <li>
+            Use &quot;Imprimir lista&quot; para percorrer as gôndolas e separar as caixas, lote por lote.
+          </li>
+          <li>
+            Desmarque o lote que não está mais na loja e ajuste a quantidade se achou menos caixas do que o
+            lote tem.
+          </li>
+          <li>
+            Toque em &quot;Registrar descarte&quot; e depois em &quot;Confirmar descarte&quot;. Cada lote sai
+            do estoque como saída por vencimento, no histórico do produto.
+          </li>
+        </ol>
+        <p>
+          Registrar o descarte é do Farmacêutico e do Administrador. O Balconista vê a mesma lista para
+          separar as caixas.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "rede",
+    topic: "entrada-e-saida",
+    question: "Como vendo para outra farmácia um lote que vai vencer?",
+    keywords: "rede vender venda anunciar vitrine pedido farmácia desconto",
+    answer: (
+      <>
+        <ol className="flex list-decimal flex-col gap-2 pl-5 marker:font-semibold marker:text-fg">
+          <li>
+            Abra <To href="/rede/anuncios">Rede, Meus anúncios</To>. No Início, é o botão &quot;Pôr à
+            venda&quot;. Os lotes ainda válidos aparecem do que vence antes, com um preço sugerido: quanto
+            mais perto do vencimento, maior o desconto sobre o custo.
+          </li>
+          <li>
+            Toque em &quot;Pôr à venda&quot;, confira a quantidade e o preço e confirme. O lote aparece na
+            vitrine das outras farmácias da rede; o seu estoque não.
+          </li>
+          <li>
+            Quando chegar um pedido, ele aparece em <To href="/rede/pedidos">Pedidos recebidos</To>. Aceite ou
+            recuse, e combine a entrega e o pagamento pelo WhatsApp.
+          </li>
+          <li>
+            Depois de entregar, toque em &quot;Marcar como entregue&quot;. O lote sai do estoque como venda,
+            no histórico do produto.
+          </li>
+        </ol>
+        <p>
+          Para comprar, a aba <To href="/rede">Comprar</To> mostra o que as outras farmácias puseram à venda:
+          ponha no carrinho e envie, e cada farmácia recebe o seu pedido. Anunciar, comprar e responder
+          pedidos é do Farmacêutico e do Administrador.
+        </p>
+      </>
     ),
   },
   {

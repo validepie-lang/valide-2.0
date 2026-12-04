@@ -16,8 +16,8 @@ export function ThemeToggle({
   tone = "default",
 }: {
   className?: string
-  /** `rail`: no trilho escuro, sem a moldura de botão do cabeçalho. */
-  tone?: "default" | "rail"
+  /** `rail`: no trilho escuro, sem a moldura de botão do cabeçalho. `text`: com o nome, no rodapé do entrar */
+  tone?: "default" | "rail" | "text"
 }) {
   function toggle() {
     const root = document.documentElement
@@ -30,6 +30,24 @@ export function ThemeToggle({
     }
     // A escolha de tema do perfil acompanha a troca feita aqui
     window.dispatchEvent(new Event(THEME_EVENT))
+  }
+
+  if (tone === "text") {
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        className={cn(
+          "inline-flex min-h-11 items-center gap-2 rounded-pill px-3 text-label font-medium text-fg-muted transition-colors hover:text-fg",
+          className,
+        )}
+      >
+        <Moon className="size-4 dark:hidden" aria-hidden />
+        <span className="dark:hidden">Modo escuro</span>
+        <Sun className="hidden size-4 dark:block" aria-hidden />
+        <span className="hidden dark:inline">Modo claro</span>
+      </button>
+    )
   }
 
   return (

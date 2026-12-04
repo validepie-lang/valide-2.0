@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Plus, Search } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -17,10 +17,25 @@ const INDEX = HELP_QUESTIONS.map((q) => ({ q, text: normalize(`${q.question} ${q
  * Pergunta que abre e fecha, como a FAQ Section (Behance): a linha com "+" à
  * direita, que gira para "×" aberta. É o `<details>` do navegador, então
  * teclado e leitor de tela funcionam sem nada a mais.
+ *
+ * Cada pergunta tem âncora própria (`/ajuda#vencidos`): quem chega por um
+ * link de outra tela cai na resposta, já aberta e marcada, não no assunto.
+ * Sem `id` quando aparece na busca, para não repetir a âncora da lista.
  */
-function Question({ item, topicTitle }: { item: HelpQuestion; topicTitle?: string }) {
+function Question({
+  item,
+  topicTitle,
+  anchor,
+}: {
+  item: HelpQuestion
+  topicTitle?: string
+  anchor?: boolean
+}) {
   return (
-    <details className="group border-b border-line last:border-b-0">
+    <details
+      id={anchor ? item.id : undefined}
+      className="group scroll-mt-24 border-b border-line transition-colors last:border-b-0 target:bg-primary-soft"
+    >
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 md:px-6 [&::-webkit-details-marker]:hidden">
         <span>
           {topicTitle ? <span className="block text-label text-fg-muted">{topicTitle}</span> : null}
@@ -48,6 +63,20 @@ export function HelpCenter() {
   const query = normalize(term.trim())
   const found = query ? INDEX.filter((entry) => entry.text.includes(query)).map((entry) => entry.q) : null
   const titleOf = (id: string) => HELP_TOPICS.find((t) => t.id === id)?.title
+
+  // A pergunta do endereço (`#vencidos`) abre e vem para a tela, na chegada e quando o endereço muda
+  useEffect(() => {
+    function openFromHash() {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      if (!(target instanceof HTMLDetailsElement)) return
+      target.open = true
+      target.scrollIntoView({ block: "start" })
+      target.querySelector("summary")?.focus({ preventScroll: true })
+    }
+    openFromHash()
+    window.addEventListener("hashchange", openFromHash)
+    return () => window.removeEventListener("hashchange", openFromHash)
+  }, [])
 
   return (
     <div className="flex flex-col gap-6">
@@ -121,7 +150,7 @@ export function HelpCenter() {
               </h2>
               <Card className="p-0 md:p-0">
                 {HELP_QUESTIONS.filter((q) => q.topic === topic.id).map((item) => (
-                  <Question key={item.id} item={item} />
+                  <Question key={item.id} item={item} anchor />
                 ))}
               </Card>
             </section>

@@ -20,6 +20,8 @@ export type ApiArea =
   | "notifications"
   | "imports"
   | "reports"
+  /** rede de farmácias (issue 079, contrato v33) */
+  | "network"
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ?? ""

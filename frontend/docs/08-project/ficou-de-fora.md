@@ -34,23 +34,30 @@ O código do protótipo é maquete. Cada issue abaixo implementa de verdade (est
 | 074 | Entrada geral | 81, 83, 84, 94 | Só front (94 traz uma biblioteca de leitura, carregada só ao abrir a câmera). **Feita (13/10)**: ZXing de 124 KB compactado, só ao abrir a câmera |
 | 075 | Importar | 25, 26, 35, 37, 38, 106, 107, 108, 109 | 26: decisão da equipe. 25 e 107-109: Pedro (contrato v29). **Feita (13/10)** sem o 26, que ficou pendente (Marcus, 13/10) |
 | 076 | Pastas | 64, 65, 66, 110 | 65 e 110: Pedro (contrato v30). **Feita (13/10)** |
-| 077 | Pessoas | 71, 72, 111 | Pedro (71 usa o mesmo envio de imagem da 28) |
-| 078 | Entrar | 29, 44, 45 | 29: Pedro (junto da B24). 45: regra 14.9 |
-| 079 | Configurações | 28, 40, 41, 113, 115, 116 | 28, 113 e 115: Pedro. 116 muda o modelo: Pedro e Antônio |
-| 080 | Notificações | 57, 90, 91, 93 | Pedro e Antônio (onde guardar a preferência) |
-| 081 | Calendário | 95, 96 | Só front |
-| 082 | Perdas | 50, 51, 53, 54, 55 | 53, 55 e o fornecedor da 51: Pedro. 54: regra 1 |
-| 083 | Avisos | 56, 60, 114 | 114 (voltar a não lido): Pedro |
-| 084 | Ajuda e página 404 | 85, 62 | 85: o canal de suporte. 62: regra 14.9 |
+| 077 | Início: linha do tempo de vencimentos | (pedido do Marcus em 14/10, fora da lista) | Valor em reais por semana no `GET /dashboard` (Pedro, contrato v31). **Feita (14/10)** |
+| 078 | Pessoas | 71, 72, 111 | Pedro (contrato v32). **Feita (14/10)**: 72 só com telefone (LGPD); 111 pelo WhatsApp ou copiando, sem servidor |
+| 079 | Rede de farmácias: vender o lote antes de vencer | (ideia da equipe em 14/10, fora da lista) | Contrato v33 (Pedro); tabelas de anúncio e pedido (Antônio); regra sanitária em aberto. **Feita (14/10)**: protótipo com dado simulado, PRD e SPEC próprios; o cartão do Início troca o descarte por pôr à venda |
+| 080 | Rede com cara de loja: imagem do produto, página da oferta, carrinho | (pedido do Marcus em 14/10, depois da 079) | Contrato v34 (Pedro). **Feita (14/10)**: o cartão do Início troca a foto pela prévia dos lotes à venda |
+| 081 | Rede: foto de verdade de cada produto da vitrine | (pedido do Marcus em 14/10) | Nenhuma: o `photoUrl` da v34 já previa. **Feita (14/10)**: fotos baixadas de lojas para a demonstração; numa versão real, cada farmácia envia a sua |
+| 082 | Lide, o assistente do Valide | (ideia da equipe em 14/10) | Nada agora; v35 proposta para quando houver IA (Pedro). **Feita (15/10)**: respostas prontas com os dados do estoque, sem IA |
+| 083 | O lote certo na bipagem | (pedido do Marcus em 15/10) | Contrato v36 (Pedro). **Feita (15/10)**: entrada escolhe o lote e soma; saída marca o primeiro que não venceu e recusa venda de vencido; código 2D da caixa |
+| 084 | Fotos dos produtos em todo o estoque | (pedido do Marcus em 15/10) | Contrato v37 (Pedro): a foto também nos lotes. **Feita (15/10)**: 84 fotos de embalagem escolhidas uma a uma, miniatura no estoque, Início, calendário, entrada, saída, rede e Lide |
+| 085 | Entrar | 29, 44, 45 (e o pedido do Marcus de 15/10: refazer a tela pelas melhores do nicho) | Contrato v38 (Pedro). **Feita (15/10)**: tela refeita pelo Maise Dashboard UI Kit; "Esqueci a senha" avisa quem administra; tela simples a partir do exemplo do Marcus (marca com frase grande e um cartão; o carrossel, a foto e a prateleira saíram a pedido dele) |
+| 086 | Configurações | 28, 40, 41, 113, 115, 116 | 28, 113 e 115: Pedro. 116 muda o modelo: Pedro e Antônio |
+| 087 | Notificações | 57, 90, 91, 93 | Pedro e Antônio (onde guardar a preferência) |
+| 088 | Calendário | 95, 96 | Só front |
+| 089 | Perdas | 50, 51, 53, 54, 55 | 53, 55 e o fornecedor da 51: Pedro. 54: regra 1 |
+| 090 | Avisos | 56, 60, 114 | 114 (voltar a não lido): Pedro |
+| 091 | Ajuda e página 404 | 85, 62 | 85: o canal de suporte. 62: regra 14.9 |
 | — | Teste dos dois segundos | 6 | Preparo o roteiro e as capturas; o Marcus aplica com três pessoas |
 
 **Falta decidir antes da issue que usa:**
 - ~~11 (068)~~: decidido em 12/10, no fim nas duas ordens
 - ~~18 (070)~~: decidido em 12/10, Administrador e Farmacêutico editam
-- 55 (082): quais cargos veem Perdas. Recomendo administrador e farmacêutico; o balconista não
+- 55 (089): quais cargos veem Perdas. Recomendo administrador e farmacêutico; o balconista não
 - 26 (075): limite de linhas, duplicata e reimportação (pauta 2.1 a 2.3). É da equipe
-- 3 e 45 (067 e 078): de onde vêm as fotos (da farmácia parceira ou de banco gratuito)
-- 85 (084): qual e-mail, telefone ou WhatsApp de suporte
+- 3 e 45 (067 e 085): de onde vêm as fotos (da farmácia parceira ou de banco gratuito)
+- 85 (091): qual e-mail, telefone ou WhatsApp de suporte
 
 ---
 
@@ -151,8 +158,8 @@ O código do protótipo é maquete. Cada issue abaixo implementa de verdade (est
 | # | O que ficou de fora | De onde veio | Por quê | Detalhe | Decisão |
 | --- | --- | --- | --- | --- | --- |
 | 70 | Convite por e-mail, em vez de senha inicial | User Page, HR Management (Behance) | Dado | O banco não guarda e-mail de usuário (contrato v6). Quem administra cria a pessoa e passa a senha | não entra (Marcus, 11/10) |
-| 71 | Foto da pessoa | User Page, HR Management | Dado | Não há upload (item 28). A lista usa as iniciais | entra (Marcus, 11/10) |
-| 72 | Telefone, endereço e dados pessoais da pessoa | User Page, HR Management | Dado e Escolha | O banco tem só nome, usuário, cargo e ativo. E o Valide não é sistema de RH | entra (Marcus, 11/10) |
+| 71 | Foto da pessoa | User Page, HR Management | Dado | Não há upload (item 28). A lista usa as iniciais | entra (Marcus, 11/10); feito na 078 |
+| 72 | Telefone, endereço e dados pessoais da pessoa | User Page, HR Management | Dado e Escolha | O banco tem só nome, usuário, cargo e ativo. E o Valide não é sistema de RH | entra (Marcus, 11/10); feito na 078 |
 | 73 | Obrigar a trocar a senha no primeiro acesso | | Dado | Precisaria de um campo no banco ("senha provisória"). Hoje a janela diz para passar a senha à pessoa | não entra (Marcus, 11/10) |
 | 74 | Gravar adicionar, editar e bloquear | | Lógica | Muda só na tela, até recarregar. `POST /users` e `PATCH /users/:id` estão no contrato; os erros pedidos ao Pedro estão na v14 || feito na 058 (fase de lógica, 10/10) |
 
@@ -251,7 +258,7 @@ O código do protótipo é maquete. Cada issue abaixo implementa de verdade (est
 
 | # | O que ficou de fora | De onde veio | Por quê | Detalhe | Decisão |
 | --- | --- | --- | --- | --- | --- |
-| 111 | Avisar a pessoa da senha inicial ou da senha nova | | Dado | O banco não guarda e-mail nem telefone; quem administra passa a senha pessoalmente, como a janela já diz | entra (Marcus, 11/10) |
+| 111 | Avisar a pessoa da senha inicial ou da senha nova | | Dado | O banco não guarda e-mail nem telefone; quem administra passa a senha pessoalmente, como a janela já diz | entra (Marcus, 11/10); feito na 078 |
 
 ## Configurações gravam (issue 059)
 

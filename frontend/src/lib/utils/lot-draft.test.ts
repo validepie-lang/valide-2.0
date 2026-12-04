@@ -11,6 +11,7 @@ import {
   validateEntryOrigin,
   validateLot,
   validateQueueLot,
+  validateRestock,
   type LotDraftFields,
   type QueueLotDraft,
 } from "./lot-draft.ts"
@@ -130,5 +131,15 @@ describe("validateEntryOrigin", () => {
       },
     )
     assert.ok(validateEntryOrigin({ supplier: "", invoice: "NF 12" }).errors.invoice)
+  })
+})
+
+describe("validateRestock (issue 083)", () => {
+  it("quantidade com vírgula passa", () => {
+    assert.deepEqual(validateRestock("2,5"), { error: null, quantity: 2.5 })
+  })
+  it("vazio, zero e texto não passam", () => {
+    assert.equal(validateRestock(" ").error, "Informe quanto chegou deste lote.")
+    for (const typed of ["0", "-3", "dez"]) assert.ok(validateRestock(typed).error, typed)
   })
 })

@@ -24,6 +24,8 @@
   --bg-surface: #ffffff;
   --bg-surface-raised: #ffffff;
   --bg-sunken: #ecebe5;
+  /* fundo da foto de produto (issue 081): as fotos de loja vêm com fundo branco, então é branco nos dois temas */
+  --bg-photo: #ffffff;
   --line: #e2dfd7;
   --line-strong: #cbc6ba;
 
@@ -213,6 +215,7 @@
   --color-surface: var(--bg-surface);
   --color-raised: var(--bg-surface-raised);
   --color-sunken: var(--bg-sunken);
+  --color-photo: var(--bg-photo);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
 

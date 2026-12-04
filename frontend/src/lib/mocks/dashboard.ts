@@ -64,22 +64,45 @@ function buildValueAtStake(products: Product[]): number {
 /**
  * Oito semanas à frente, contando lotes que vencem em cada uma. Começa amanhã:
  * o lote que vence hoje já é Vencido e não "vence nas próximas semanas".
+ * Desde a issue 077 (v31), cada semana diz também quantos dos lotes já estão
+ * na janela de A vencer e quanto custam; lote sem quantidade não conta.
  */
-function buildExpiryByWeek(products: Product[]): ExpiryWeekPoint[] {
+function buildExpiryByWeek(products: Product[], threshold: number): ExpiryWeekPoint[] {
   const weeks: ExpiryWeekPoint[] = []
   for (let w = 0; w < 8; w++) {
     const start = w * 7 + 1
     const end = start + 7
-    let lotCount = 0
+    const point: ExpiryWeekPoint = { weekStart: isoInDays(start), lotCount: 0, soonLotCount: 0, value: 0, soonValue: 0 }
     for (const p of products) {
       for (const lot of p.lots) {
+        if (lot.quantity <= 0) continue
         const d = daysUntil(new Date(lot.expiresAt), mockToday())
-        if (d >= start && d < end) lotCount += 1
+        if (d < start || d >= end) continue
+        const cost = lot.quantity * p.acquisitionCost
+        point.lotCount += 1
+        point.value += cost
+        if (d <= threshold) {
+          point.soonLotCount += 1
+          point.soonValue += cost
+        }
       }
     }
-    weeks.push({ weekStart: isoInDays(start), lotCount })
+    weeks.push(point)
   }
   return weeks
+}
+
+/** Vencidos e A vencer em lotes e custo (v31), pelo status de cada lote */
+function buildLotTotals(products: Product[]): DashboardData["lotTotals"] {
+  const totals = { expired: { lotCount: 0, value: 0 }, soon: { lotCount: 0, value: 0 } }
+  for (const p of products) {
+    for (const lot of p.lots) {
+      if (lot.quantity <= 0 || (lot.status !== "expired" && lot.status !== "soon")) continue
+      totals[lot.status].lotCount += 1
+      totals[lot.status].value += lot.quantity * p.acquisitionCost
+    }
+  }
+  return totals
 }
 
 function buildByFolder(products: Product[]): FolderRiskPoint[] {
@@ -117,6 +140,7 @@ function buildExpiringSoon(products: Product[]): ExpiringSoonItem[] {
         status: lot.status,
         quantity: lot.quantity,
         unit: p.unit,
+        photoUrl: p.photoUrl,
       })
     }
   }
@@ -138,7 +162,8 @@ export function buildDashboard(products: Product[], movements: Movement[]): Dash
       productCount: products.filter((p) => p.nearestExpiryStatus === "unknown").length,
       valueAtStake: buildValueAtStake(products),
     },
-    expiryByWeek: buildExpiryByWeek(products),
+    expiryByWeek: buildExpiryByWeek(products, DEFAULT_SOON_THRESHOLD_DAYS),
+    lotTotals: buildLotTotals(products),
     byFolder: buildByFolder(products),
     expiringSoon: buildExpiringSoon(products),
     recentMovements: movements.slice(0, 6),

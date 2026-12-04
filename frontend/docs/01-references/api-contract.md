@@ -80,7 +80,8 @@ interface User {
   login: string        // usuarios.login, único. O banco não guarda e-mail de usuário. v6
   role: UserRole
   active: boolean      // usuarios.ativo. false bloqueia sem apagar histórico. v6
-  avatarUrl: string | null
+  avatarUrl: string | null  // v32: enviada por POST /users/:id/photo
+  phone: string | null      // v32: só dígitos com DDD, opcional
 }
 
 interface Folder {
@@ -223,6 +224,7 @@ O cookie precisa de `HttpOnly`, `Secure`, `SameSite` e um prazo de validade. O n
 
 - `PATCH /companies/current` com `{ cnpj, tradeName, legalName, stateRegistration, cityRegistration, taxRegime, address: { zipCode, street, number, district, city }, phone, email, website, soonThresholdDays, timezone }` (`cityRegistration` e `website` desde a v22, os dois opcionais e `null` quando em branco; `website` chega completo, com `https://`). Só `admin`; os outros cargos recebem `403`. O `address` vem parcial (complemento e estado não estão na tela): o servidor junta com o que já tem. Mudar `soonThresholdDays` muda o `status` de todos os lotes
 - `PATCH /users/me` com `{ name }`: o próprio nome, para qualquer cargo, sem o front mandar id
+- `POST /auth/password-requests` com `{ login }` (v38, issue 085): "Esqueci a senha". Responde `202` sempre, exista ou não o usuário (não revela quem está cadastrado); `429 TOO_MANY_REQUESTS` para pedidos repetidos. Pessoa ativa encontrada: aviso `user_change` para os administradores ("<nome> pediu uma senha nova", link para Pessoas) e `User.passwordRequestedAt` preenchido; o `PATCH /users/:id` com `password` limpa. Sem e-mail: o banco não guarda e-mail de usuário (v6)
 - `POST /auth/password` com `{ currentPassword, newPassword }` (ponto aberto 10): senha atual errada devolve `422` com `WRONG_PASSWORD`; deu certo, `204`
 - `PUT /users/me/notification-preferences` (v16) a cada interruptor tocado, com as quatro chaves
 
@@ -231,8 +233,10 @@ O cookie precisa de `HttpOnly`, `Secure`, `SameSite` e um prazo de validade. O n
 | Método | Rota | Entrada | Saída |
 | --- | --- | --- | --- |
 | GET | `/users` | vazio | `{ data: User[] }` |
-| POST | `/users` | `{ name, login, password, role }` | `User` |
-| PATCH | `/users/:id` | `{ name?, role?, active? }` | `User` |
+| POST | `/users` | `{ name, login, password, role, phone }` (`phone` na v32) | `User` |
+| PATCH | `/users/:id` | `{ name?, role?, active?, password?, phone? }` (`phone` na v32) | `User` |
+| POST | `/users/:id/photo` | multipart, campo `foto` (v32) | `{ avatarUrl }` |
+| DELETE | `/users/:id/photo` | vazio (v32) | `204` |
 
 v6: sem e-mail no banco, não há convite. Quem administra cria a pessoa com uma senha inicial. Usuário não é apagado: `PATCH` com `active: false` bloqueia o acesso e preserva o histórico, que aponta para ele. `DELETE /users/:id` saiu.
 
@@ -241,6 +245,12 @@ v6: sem e-mail no banco, não há convite. Quem administra cria a pessoa com uma
 - `POST /users` com `login` que já existe devolve `409 LOGIN_TAKEN`. O `login` é único no banco inteiro (`uk_usuarios_login`), não só na farmácia: o front só confere a lista da própria conta
 - `PATCH /users/:id` recusa, com `403`, que a pessoa mude o próprio `role` ou mande `active: false` para si mesma. A tela já esconde as duas coisas; o servidor precisa bloquear, senão a farmácia pode ficar sem administrador
 - A edição tem "Nova senha", opcional: é o `password` no `PATCH /users/:id`, só para `admin`, do ponto aberto 10
+
+**Telefone e foto da pessoa (v32, proposto pelo frontend em 14/10, issue 078).**
+
+- `phone`: opcional, só dígitos com DDD (10 ou 11; celular de 11 começa com 9), ou `null` para apagar. Inválido: `422` com `INVALID_PHONE`. Precisa de uma coluna em `usuarios` (Antônio). É o único dado pessoal novo: endereço e nascimento ficaram de fora pelo princípio da necessidade da LGPD (art. 6º, III); o telefone só serve para quem administra mandar o acesso pelo WhatsApp
+- Foto: `POST /users/:id/photo` (multipart, `foto`, JPG, PNG ou WebP até 2 MB, `422 PHOTO_NOT_ACCEPTED`) e `DELETE /users/:id/photo`, iguais às do produto (v26). Só `admin`, e a própria pessoa pela tela de perfil quando o item 28 entrar
+- A mensagem de acesso (usuário, senha e onde entrar) é montada no navegador e enviada por quem administra, pelo WhatsApp ou copiando. **Nada disso passa pelo servidor**, e a senha continua sem voltar em resposta nenhuma
 - Desde 10/10 (issue 058) o front chama de fato. Na edição manda só o que pode mudar: `name`, `role` (nunca o da própria pessoa) e `password` só se foi digitada. Bloquear e liberar mandam só `active`
 
 ### Pastas
@@ -344,7 +354,7 @@ v6: sem e-mail no banco, não há convite. Quem administra cria a pessoa com uma
 
 | Método | Rota | Entrada | Saída |
 | --- | --- | --- | --- |
-| GET | `/lots` | `expiresFrom`, `expiresTo` (datas, inclusive) | `{ data: CalendarLot[] }` |
+| GET | `/lots` | `expiresFrom` (opcional desde a v31), `expiresTo` (datas, inclusive) | `{ data: CalendarLot[] }`, com `value` (v31) |
 
 `CalendarLot` é o `ExpiringSoonItem` do dashboard mais o `lotId`: produto, lote, validade, `status`, quantidade e unidade. Do que vence primeiro ao último, só produto ativo e lote com quantidade. Um mês com os dias de fora da grade cabe numa chamada (até 42 dias), sem paginação.
 
@@ -377,6 +387,20 @@ Desde 10/10 (issue 054) o front chama de fato o `POST /movements/out` (tela Regi
 **Descarte só de Farmacêutico ou Administrador** (regra do banco, v6). `reason` igual a `expiry` ou `damage` é descarte. Vindo de `clerk`, o servidor responde `403` com `FORBIDDEN`. O frontend esconde esses motivos do Balconista, mas isso é interface, não proteção.
 
 `note` corresponde a `historico_movimentacao.justificativa`, e a tela já chama o campo de Justificativa.
+
+**Entrada num lote que já existe (v36, proposto pelo frontend em 15/10, issue 083).** Chegou mais caixa de um lote que o produto já tem: em vez de recusar o código repetido, a tela deixa escolher o lote e manda só a quantidade.
+
+| Método | Rota | Entrada | Saída |
+| --- | --- | --- | --- |
+| POST | `/products/:id/lots/:lotId/entries` | `{ quantity, supplier?, invoiceNumber? }` | `201 { lot: Lot, movement: Movement }`. Soma a quantidade, grava a ENTRADA (fornecedor e nota na observação, como na v27). `404 LOT_NOT_FOUND` |
+
+O `POST /products/:id/lots` continua recusando código repetido (`409 LOT_CODE_TAKEN`): número e validade do lote não mudam por esta rota.
+
+**Lote vencido não se vende (v36).** `POST /movements/out` recusa `reason` `sale` ou `internal` num lote vencido: `422 EXPIRED_LOT_EXIT`. Avaria, roubo e vencimento passam. A tela avisa antes; quem decide é o servidor.
+
+**Foto do produto nos lotes (v37, proposto em 15/10, issue 084).** Cada item de `GET /lots`, do `expiringSoon` do `GET /dashboard` e de `GET /network/listable-lots` leva `photoUrl: string | null`, a mesma foto do produto (v26), para a miniatura das listas sem uma chamada por produto.
+
+**Código 2D da caixa (v36, nada novo na API).** O front lê o GS1 DataMatrix do remédio (GTIN, lote, validade) e busca o produto com `GET /products?search=<EAN-13>`, o GTIN-14 sem o zero da frente. Se o cadastro guardar o GTIN-14, a busca precisa achar pelos dois.
 
 **Descarte em lote (v11, decidido pelo Marcus em 10/10, falta o aceite do Pedro).** `POST /movements/out/batch` grava várias saídas numa transação só: ou todas entram, ou nenhuma. É o que a tela Retirar vencidos usa.
 
@@ -425,9 +449,13 @@ GET /dashboard
   "counts": { "expired": 12, "soon": 37, "ok": 284, "unknown": 412 },
   "pendingExpiry": { "productCount": 412, "valueAtStake": 1840000 },
   "expiryByWeek": [
-    { "weekStart": "2026-09-21T00:00:00Z", "lotCount": 8 },
-    { "weekStart": "2026-09-28T00:00:00Z", "lotCount": 14 }
+    { "weekStart": "2026-09-21T00:00:00Z", "lotCount": 8, "soonLotCount": 8, "value": 124050, "soonValue": 124050 },
+    { "weekStart": "2026-09-28T00:00:00Z", "lotCount": 14, "soonLotCount": 9, "value": 301280, "soonValue": 196200 }
   ],
+  "lotTotals": {
+    "expired": { "lotCount": 6, "value": 56027 },
+    "soon": { "lotCount": 23, "value": 812810 }
+  },
   "byFolder": [
     { "folderId": "f1", "folderName": "Medicamentos", "atRiskCount": 22 }
   ],
@@ -455,6 +483,16 @@ GET /dashboard
 `expiringSoon` (v9): só lotes com `status = soon`, os **cinco** que vencem primeiro, cada um com a `unit` do produto. Os vencidos não entram: já têm a contagem em `counts.expired` e um caminho próprio na tela.
 
 `expiryByWeek` (v9): oito semanas, a primeira começando **amanhã**. O lote que vence hoje já é `expired` e não entra.
+
+**Linha do tempo do Início (v31, proposto pelo frontend em 14/10, issue 077).** O Início juntou o gráfico por semana, os vencidos e a tabela dos 30 dias num cartão só, numa unidade só (lotes), com o custo em reais:
+
+- `expiryByWeek[].soonLotCount`: quantos lotes da semana já estão dentro da janela de A vencer da conta (`soonThresholdDays`). A semana que atravessa o fim da janela tem parte dentro e parte fora; as anteriores têm todos, as seguintes nenhum
+- `expiryByWeek[].value`: custo dos lotes da semana, em centavos (quantidade vezes o custo de aquisição do produto, como o `valueAtRisk`)
+- `expiryByWeek[].soonValue`: o custo só dos lotes da semana que já estão na janela. Cada coluna do Início mostra o seu valor, e a semana que atravessa a janela diz quanto dela entra no valor em risco (pedido do Marcus em 14/10: os números da tela precisam fechar entre si)
+- `lotTotals.expired` e `lotTotals.soon`: lotes com estado `expired` e `soon` e o custo deles. `expired.value + soon.value` é o `valueAtRisk`, e o Início mostra os dois lado a lado, então precisam fechar
+- Só entra lote com quantidade maior que zero, nas semanas, nos totais e no `GET /lots`
+- `GET /lots` sem `expiresFrom` devolve tudo até `expiresTo`: é a lista dos vencidos (`expiresTo` = hoje). Cada lote vem com `value` (centavos). Uma farmácia pode acumular muito vencido; o Início mostra seis e leva o resto para Retirar vencidos, então um `limit` ajudaria
+- `expiringSoon` deixa de ser usado no Início (fica até você confirmar que pode sair, como o `recentMovements`)
 
 `valueAtRiskLastWeek` (v23, proposto em 12/10): o `valueAtRisk` de sete dias atrás, em centavos, para a variação "+12% desde a semana passada" do Início. O jeito mais simples é guardar o número do dia uma vez por dia; recalcular do histórico também serve. `null` quando a conta tem menos de uma semana: aí o front não mostra variação.
 
@@ -527,6 +565,72 @@ O rascunho fica registrado aqui para quando voltar, junto com a regra de seguran
 **Nota de segurança, para quando isso voltar:** as credenciais do sistema da farmácia nunca ficam no frontend nem no navegador. O formulário envia uma vez e o backend guarda. A tela depois mostra apenas o estado da conexão, nunca o valor da credencial.
 
 O tipo `Integration` foi removido do frontend. `ImportSource` mantém o valor `integration`, porque faz parte do contrato já acordado e um produto vindo dela precisa ter como se identificar quando ela existir.
+
+### Rede de farmácias (v33, proposto pelo frontend em 14/10, issue 079)
+
+**Protótipo:** o Marcus pediu algo visual para a apresentação; o front roda com dado simulado. Regras em `business-rules.md` seção 10. É a primeira leitura entre contas (regra 4): a vitrine mostra o anúncio de outra farmácia, nunca o estoque dela.
+
+```ts
+interface NetworkPharmacy { id: string; tradeName: string; district: string; city: string; state: string
+  phone: string          // só dígitos com DDD: o contato é pelo WhatsApp
+  distanceKm: number }   // até a farmácia de quem vê, calculada pelo servidor
+
+interface NetworkOffer {  // lote que outra farmácia pôs à venda
+  id: string; pharmacy: NetworkPharmacy; productName: string; brand: string | null; unit: ProductUnit
+  lotCode: string; expiresAt: string; expiryStatus: ExpiryStatus
+  available: number      // quanto ainda dá para pedir
+  unitPrice: number      // centavos, por unidade
+  referencePrice: number // custo de aquisição de quem vende, por unidade: a base do desconto
+  createdAt: string }
+
+interface NetworkListing extends Omit<NetworkOffer, "pharmacy"> {  // meu anúncio
+  productId: string; lotId: string
+  quantity: number       // posto à venda
+  reserved: number       // em pedido aceito
+  sold: number }         // entregue
+
+type NetworkOrderStatus = "pending" | "accepted" | "declined" | "delivered"
+interface NetworkOrder {
+  id: string; number: string; side: "received" | "placed"
+  pharmacy: NetworkPharmacy  // a outra farmácia
+  listingId: string; productName: string; unit: ProductUnit; lotCode: string; expiresAt: string
+  expiryStatus: ExpiryStatus; quantity: number; unitPrice: number; status: NetworkOrderStatus
+  createdAt: string; updatedAt: string }
+
+interface ListableLot {  // lote meu que pode ir à venda
+  productId: string; productName: string; unit: ProductUnit; lotId: string; lotCode: string
+  expiresAt: string; expiryStatus: ExpiryStatus
+  quantity: number       // no lote, menos o que já está à venda
+  cost: number }         // custo de aquisição por unidade
+```
+
+| Método | Rota | Entrada | Saída |
+| --- | --- | --- | --- |
+| GET | `/network/offers?search=&sort=expiry\|discount\|distance` | vazio | `{ data: NetworkOffer[] }`, só com `available > 0` e lote ainda válido, sem os da própria farmácia |
+| GET | `/network/listings` | vazio | `{ data: NetworkListing[] }` |
+| GET | `/network/listable-lots?productId=` | vazio | `{ data: ListableLot[] }`, do que vence antes |
+| POST | `/network/listings` | `{ lotId, quantity, unitPrice }` | `201`. `422 LOT_EXPIRED`, `422 LISTING_QUANTITY_EXCEEDED` |
+| DELETE | `/network/listings/:id` | vazio | `204`. `409 LISTING_HAS_ORDERS` com pedido esperando ou aceito |
+| GET | `/network/orders?side=received\|placed` | vazio | `{ data: NetworkOrder[] }`, do mais novo ao mais antigo |
+| POST | `/network/orders` | `{ offerId, quantity }` | `{ id }`. `409 OFFER_UNAVAILABLE` |
+| DELETE | `/network/orders/:id` | vazio | `204`, quem comprou, só enquanto `pending` (`409 ORDER_NOT_PENDING`) |
+| POST | `/network/orders/:id/accept` | vazio | `204`, reserva a quantidade. `409 ORDER_NOT_PENDING`, `409 LISTING_QUANTITY_EXCEEDED` |
+| POST | `/network/orders/:id/decline` | vazio | `204`. `409 ORDER_NOT_PENDING` |
+| POST | `/network/orders/:id/deliver` | vazio | `204`. Só `accepted`. Lança a SAÍDA do lote com motivo `sale` e a nota "Venda pela rede para <farmácia>, pedido <número>" |
+
+**Loja (v34, proposto pelo frontend em 14/10, issue 080):** `NetworkOffer.photoUrl: string | null`, a foto do produto de quem vende (a mesma da v26), e `GET /network/offers/:id` → `NetworkOffer` (também esgotada, para a página da oferta; `404` se não existe ou é da própria farmácia). O carrinho é do navegador (um cookie com oferta e quantidade) e não precisa de rota: ao enviar, o front faz um `POST /network/orders` por lote, e cada farmácia recebe os seus.
+
+Anunciar, pedir, cancelar, aceitar, recusar e entregar: Farmacêutico e Administrador (`403` para o Balconista). Precisa de tabelas novas (anúncio e pedido) e de decidir como as farmácias entram na rede (Antônio).
+
+### Assistente Lide (v35, proposto pelo frontend em 15/10, issue 082; só quando houver IA)
+
+Hoje o Lide não precisa de rota nova: a resposta sai de `GET /dashboard`, `GET /lots`, `GET /products` e `GET /network/listable-lots`, montada no servidor do Next por palavras-chave. Quando a equipe quiser uma IA de verdade, a proposta é:
+
+| Método | Rota | Entrada | Saída |
+| --- | --- | --- | --- |
+| POST | `/assistant/messages` | `{ text: string, history?: { from: "me" \| "lide", text: string }[] }` | `LideAnswer`: `{ text, blocks, suggestions }`, os mesmos blocos de hoje (`lots`, `risk`, `prices`, `report`, `steps`) |
+
+A chave do modelo fica no servidor; a IA só lê o que a conta pode ler (regra 4) e não responde sobre saúde (dose, indicação, efeito).
 
 ### Notificações
 
@@ -621,6 +725,14 @@ Levar para a próxima reunião:
 | v26 | 12/10/2026 | Notas, alterações do cadastro e foto do produto (`photoUrl`); 403 do Balconista ao editar produto | **proposto pelo frontend; falta levar ao Pedro** |
 | v28 | 13/10/2026 | `GET /movements`: `to`, `type=adjust`, `meta.countsByType`; `Movement` com `adjust`, `corrects` e `correctedAt`; `POST /movements/:id/adjust` (correção por AJUSTE) | **proposto pelo frontend; falta levar ao Pedro** |
 | v29 | 13/10/2026 | Importação: várias planilhas, envio em partes de 1 MB até 20 MB, `read`, `columns`, desmarcar linha, filtro da prévia, rascunhos por `status`, `cancel`; status `uploading` e `canceled` | **proposto pelo frontend; falta levar ao Pedro** |
+| v32 | 14/10/2026 | Usuários: `phone` no `User`, no `POST` e no `PATCH`, `422 INVALID_PHONE`; `POST` e `DELETE /users/:id/photo` | **proposto pelo frontend; falta levar ao Pedro** |
+| v33 | 14/10/2026 | Rede de farmácias: vitrine (`GET /network/offers`), anúncios (`/network/listings`, `/network/listable-lots`), pedidos (`/network/orders` com `accept`, `decline`, `deliver`); entregar lança SAÍDA com motivo `sale` | **proposto pelo frontend; falta levar ao Pedro** |
+| v34 | 14/10/2026 | Rede como loja: `photoUrl` na oferta, `GET /network/offers/:id`; carrinho só no front, enviado como um `POST /network/orders` por lote | **proposto pelo frontend; falta levar ao Pedro** |
+| v35 | 15/10/2026 | Assistente Lide: nada novo agora; `POST /assistant/messages` proposto para quando houver IA | **proposto pelo frontend; sem pressa** |
+| v36 | 15/10/2026 | `POST /products/:id/lots/:lotId/entries` (entrada num lote que já existe); `POST /movements/out` recusa venda e consumo interno de lote vencido (`422 EXPIRED_LOT_EXIT`); busca pelo EAN-13 tirado do código 2D | **proposto pelo frontend; falta levar ao Pedro** |
+| v37 | 15/10/2026 | `photoUrl` (a foto do produto, v26) nos itens de `GET /lots`, `expiringSoon` do `GET /dashboard` e `GET /network/listable-lots` | **proposto pelo frontend; falta levar ao Pedro** |
+| v38 | 15/10/2026 | `POST /auth/password-requests` ("Esqueci a senha", `202` sempre, `429`); aviso `user_change` para os administradores; `User.passwordRequestedAt`, limpo pelo `PATCH /users/:id` com `password` | **proposto pelo frontend; falta levar ao Pedro** |
+| v31 | 14/10/2026 | `GET /dashboard`: `expiryByWeek[].soonLotCount`, `value` e `soonValue`, `lotTotals`; `GET /lots`: `expiresFrom` opcional, `value` por lote, só lote com quantidade; `expiringSoon` sem uso no Início | **proposto pelo frontend; falta levar ao Pedro** |
 | v30 | 13/10/2026 | Pastas: `active` (`PATCH /folders/:id { active }`, `422 FOLDER_INACTIVE` sugerido), `DELETE /folders/:id?moveTo=` com `422 FOLDER_TARGET_INVALID` | **proposto pelo frontend; falta levar ao Pedro** |
 | v27 | 13/10/2026 | `POST /products/:id/lots` aceita `supplier` e `invoiceNumber`; `DELETE /products/:id/lots/:lotId` (`LOT_NOT_REMOVABLE`); `POST /movements/:id/reverse` (`MOVEMENT_NOT_REVERSIBLE`); `sku` único (`409 SKU_TAKEN`) | **proposto pelo frontend; falta levar ao Pedro** |
 | v40 | 28/11/2026 | Auditoria de segurança (comportamento que o backend já tem): `POST /auth/login` responde `429 TOO_MANY_ATTEMPTS` com `Retry-After` e `details.retryAfterSeconds`; trocar a senha (`POST /auth/password`, ou `PATCH /users/:id` com `password`) derruba as outras sessões, e `POST /auth/password` devolve cookie novo para quem trocou (`signOutOthers` deixa de existir como escolha); `413 PAYLOAD_TOO_LARGE` acima de 3 MB; `PATCH /companies/current` valida tipo e tamanho (`422`), `soonThresholdDays` de 1 a 365; `POST /products/:id/photo` confere o conteúdo da imagem; usuário só aceita letras sem acento, números, ponto, hífen e sublinhado; código de barras único por empresa | **implementado no backend em 28/11; falta o Pedro conferir** |

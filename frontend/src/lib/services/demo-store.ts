@@ -2,6 +2,7 @@ import { cookies } from "next/headers"
 import { FOLDERS, mockProducts, mockToday } from "@/lib/mocks/catalog"
 import { mockMovements } from "@/lib/mocks/movements"
 import { CURRENT_COMPANY, CURRENT_USER } from "@/lib/mocks/session"
+import { DEMO_IMAGE_COOKIES } from "@/lib/services/demo-images"
 import {
   JOURNAL_COOKIE,
   applyFolders,
@@ -50,8 +51,11 @@ export async function unrecord(id: string): Promise<boolean> {
   return true
 }
 
+/** Apaga o registro e também a foto e o logotipo da demonstração (issue 086) */
 export async function clearJournal(): Promise<void> {
-  ;(await cookies()).delete(JOURNAL_COOKIE)
+  const jar = await cookies()
+  jar.delete(JOURNAL_COOKIE)
+  for (const name of Object.values(DEMO_IMAGE_COOKIES)) jar.delete(name)
 }
 
 /** As pastas de exemplo com o que a pessoa criou, renomeou, desativou e excluiu (issue 076), sem contagem */

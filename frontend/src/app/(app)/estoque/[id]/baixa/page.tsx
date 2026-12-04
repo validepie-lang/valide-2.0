@@ -9,6 +9,7 @@ import { RegisteredBanner, UndoneBanner, parseRegistered } from "@/components/pr
 import { getProduct } from "@/lib/services/products"
 import { getSession } from "@/lib/services/session"
 import { demoRole } from "@/lib/utils/permissions"
+import { HOME_BACK, isFromHome } from "@/lib/utils/origin"
 
 export const metadata = { title: "Registrar saída" }
 
@@ -24,10 +25,15 @@ export default async function BaixaPage({
     qtd?: string
     mov?: string
     desfeito?: string
+    /** o lote lido no código 2D da caixa (issue 083) */
+    lotelido?: string
+    /** veio do "Registrar saída" do Início: sair leva de volta a ele */
+    origem?: string
   }>
 }) {
   const [{ id }, query, { user }] = await Promise.all([params, searchParams, getSession()])
   const { cargo } = query
+  const fromHome = isFromHome(query.origem)
   // "Registrar e fazer outra" (issue 072, item 101): a confirmação fica aqui mesmo
   const registered = parseRegistered(query)
   const product = await getProduct(id)
@@ -43,7 +49,7 @@ export default async function BaixaPage({
             <span className="whitespace-nowrap">{product.sku}</span>
           </>
         }
-        back={{ href: `/estoque/${product.id}`, label: "Voltar ao produto" }}
+        back={fromHome ? HOME_BACK : { href: `/estoque/${product.id}`, label: "Voltar ao produto" }}
       />
 
       {registered ? (
@@ -53,7 +59,13 @@ export default async function BaixaPage({
 
       {product.lots.length > 0 ? (
         // A chave limpa o formulário depois de cada saída gravada
-        <ExitForm key={query.mov ?? "nova"} product={product} role={demoRole(cargo, user.role)} />
+        <ExitForm
+          key={query.mov ?? "nova"}
+          product={product}
+          role={demoRole(cargo, user.role)}
+          readLotCode={query.mov ? null : (query.lotelido ?? null)}
+          fromHome={fromHome}
+        />
       ) : (
         <Card className="mx-auto max-w-2xl">
           <EmptyState

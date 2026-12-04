@@ -20,6 +20,7 @@ import { addProduct, editProduct } from "@/lib/actions/products"
 import { UNREACHABLE } from "@/lib/actions/result"
 import { sellsBelowCost, validateProduct, type ProductDraftErrors } from "@/lib/utils/product-draft"
 import type { Folder, Product } from "@/lib/types"
+import { keepOrigin } from "@/lib/utils/origin"
 
 /**
  * Cadastro e edição de produto, no mesmo formulário (issue 026).
@@ -39,6 +40,7 @@ export function ProductForm({
   soonThresholdDays,
   product,
   initialBarcode,
+  fromHome = false,
 }: {
   folders: Folder[]
   soonThresholdDays: number
@@ -46,6 +48,8 @@ export function ProductForm({
   product?: Product
   /** o código que veio da entrada geral, quando o produto não existia (issue 049) */
   initialBarcode?: string
+  /** veio do Início: Cancelar volta a ele, e a origem segue até o produto cadastrado */
+  fromHome?: boolean
 }) {
   const router = useRouter()
   const [initial] = useState(() => initialProductDraft(product, initialBarcode))
@@ -114,7 +118,7 @@ export function ProductForm({
         ? `/estoque/${product.id}?salvo=produto`
         : initialBarcode
           ? `/estoque/entrada?registrado=cadastro&de=${created}`
-          : `/estoque/${created}?salvo=novo`,
+          : keepOrigin(`/estoque/${created}?salvo=novo`, fromHome),
     )
   }
 
@@ -167,7 +171,11 @@ export function ProductForm({
 
         {failure ? <FormFailure message={failure} /> : null}
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <LinkButton data-discard href={product ? `/estoque/${product.id}` : "/estoque"} variant="ghost">
+          <LinkButton
+            data-discard
+            href={product ? `/estoque/${product.id}` : fromHome ? "/" : "/estoque"}
+            variant="ghost"
+          >
             {product ? "Cancelar" : "Voltar sem salvar"}
           </LinkButton>
           <Button type="submit" size="lg" aria-busy={saving}>

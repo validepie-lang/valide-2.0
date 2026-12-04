@@ -1,7 +1,7 @@
 # Para o Pedro: o que mudou depois da página de 10/10
 
 **De:** Marcus (frontend) · **Para:** Pedro (backend) · **Escrito em:** 10/10/2026
-**Situação:** anotado, ainda não enviado. A página do pedido (https://claude.ai/artifact/9YLKBoyBfCQHFF31zxGnaN) está na versão 6, com o contrato até a v17. Este documento é o que vem depois: as versões v18 a v30 e o que o front passou a chamar de verdade. Quando for enviado, atualizar também a página e `pedido-backend-b24-b27-b28-b30.md`, juntos.
+**Situação:** anotado, ainda não enviado. A página do pedido (https://claude.ai/artifact/9YLKBoyBfCQHFF31zxGnaN) está na versão 6, com o contrato até a v17. Este documento é o que vem depois: as versões v18 a v38 e o que o front passou a chamar de verdade. Quando for enviado, atualizar também a página e `pedido-backend-b24-b27-b28-b30.md`, juntos.
 
 A fonte da verdade continua sendo `docs/01-references/api-contract.md`.
 
@@ -32,8 +32,9 @@ Uma área por vez: dá para ligar o login antes de produtos, por exemplo.
 | `reports` | `GET /reports/losses?period=` | Perdas |
 | `imports` | `POST /imports` (arquivo), `PATCH /imports/:id/mapping`, `GET /imports/:id/preview`, `POST /imports/:id/confirm`, `GET /imports/:id`, `GET /imports` | Importar |
 | `notifications` | `GET /notifications`, `PATCH /notifications/:id/read`, `GET` e `PUT /users/me/notification-preferences` | sino, Avisos, Notificações |
+| `network` | `GET /network/offers`, `GET`, `POST` e `DELETE /network/listings`, `GET /network/listable-lots`, `GET`, `POST` e `DELETE /network/orders`, `POST /network/orders/:id/accept`, `/decline`, `/deliver` (v33), `GET /network/offers/:id` (v34) | Rede: Comprar, página da oferta, carrinho, Meus anúncios, Pedidos recebidos, Minhas compras |
 
-## 3. O que é novo desde a página de 10/10 (v18 a v30)
+## 3. O que é novo desde a página de 10/10 (v18 a v38)
 
 Tudo proposto pelo front, esperando o seu aceite.
 
@@ -131,6 +132,54 @@ O contrato dizia só "corpo do produto mais lotes iniciais". Fica assim:
 - **Ativa e desativada:** `Folder.active`, mudado por `PATCH /folders/:id` com `{ active }`, só Administrador. Precisa de uma coluna na tabela de pastas (Antônio). Desativar não mexe nos produtos: continuam na pasta e aparecem em todo lugar. O front só tira a pasta das escolhas. Sugestão de proteção: `422 FOLDER_INACTIVE` ao cadastrar ou mover produto para pasta desativada (editar um produto que já está nela continua valendo)
 - **Excluir com destino:** `DELETE /folders/:id?moveTo=<id>` move os produtos e exclui, numa transação só; `?moveTo=none` os deixa sem pasta. Sem `moveTo`, continua o `409 FOLDER_NOT_EMPTY` da v20. Destino inválido: `422 FOLDER_TARGET_INVALID`
 - **Excluir várias:** um `DELETE` por pasta vazia; busca, ordem e páginas da lista ficam no front (`GET /folders` devolve todas)
+
+### v31: linha do tempo de vencimentos no Início (14/10)
+
+- **`GET /dashboard`:** cada semana de `expiryByWeek` ganha `soonLotCount` (quantos lotes dela já estão na janela de A vencer; a semana que atravessa o fim da janela tem parte dentro e parte fora) e `value` (custo em centavos), e `soonValue` (o custo só da parte dentro da janela). Novo `lotTotals` com `expired` e `soon` (`lotCount` e `value`), que somados dão o `valueAtRisk`. Só lote com quantidade
+- **`GET /lots`:** `expiresFrom` passa a ser opcional (sem ele, tudo até `expiresTo`: os vencidos) e cada lote vem com `value`. Um `limit` ajudaria, porque o Início mostra só seis
+- **`expiringSoon`** deixa de ser usado no Início
+
+### v32: telefone e foto da pessoa (14/10)
+
+- **Telefone:** `phone` opcional no `User`, no `POST /users` e no `PATCH /users/:id`, só dígitos com DDD ou `null` (`422 INVALID_PHONE`). Precisa de uma coluna em `usuarios` (Antônio). Só o telefone, nada de endereço ou nascimento (LGPD, princípio da necessidade)
+- **Foto:** `POST /users/:id/photo` (multipart, `foto`) e `DELETE /users/:id/photo`, como a do produto. Devolve `avatarUrl`
+- **Aviso da senha (item 111):** não precisa de nada seu. A mensagem com usuário e senha é montada no navegador e quem administra manda pelo WhatsApp ou copia; nada passa pelo servidor
+
+### v33: rede de farmácias (14/10)
+
+Ideia nova da equipe: a farmácia põe à venda, para outras farmácias da rede, o lote que vai vencer, em vez de descartar. No front já é um protótipo navegável com dado simulado; rotas e tipos completos em `api-contract.md`, seção "Rede de farmácias".
+
+- **Vitrine:** `GET /network/offers` com busca e ordem (vence antes, maior desconto, mais perto). Mostra o anúncio de outra farmácia (produto, lote, validade, quantidade, preço, nome, bairro, distância), nunca o estoque dela. É a primeira leitura entre contas: como fica o isolamento da regra 4?
+- **Anúncio:** `POST` e `DELETE /network/listings`, `GET /network/listings` e `GET /network/listable-lots`. Só lote ainda válido; quantidade até o que sobra no lote. O preço sugerido é conta do front (desconto sobre o custo pela proximidade do vencimento); quem anuncia pode mudar, e você só confere que é maior que zero
+- **Pedido:** `POST /network/orders`; o vendedor `accept`, `decline` e `deliver`; quem comprou cancela enquanto espera. **Entregar lança a SAÍDA** com motivo `sale`. Pagamento e frete ficam fora do sistema (combinados pelo WhatsApp)
+- **Cargo:** Farmacêutico e Administrador; Balconista vê
+- **Com o Antônio:** tabelas de anúncio e pedido, e como uma farmácia entra na rede
+- **Em aberto, antes de qualquer versão real:** a regra sanitária da venda entre farmácias (controlados, por exemplo)
+
+### v34: a rede com cara de loja (14/10)
+
+- `photoUrl` na oferta (a foto do produto de quem vende, a mesma da v26) e `GET /network/offers/:id` para a página da oferta, que mostra também a esgotada
+- O carrinho não precisa de nada seu: mora no navegador, e o envio é um `POST /network/orders` por lote, o mesmo da v33
+
+### v35: assistente Lide (15/10), sem pressa
+
+O Lide (botão no canto da tela) responde com os dados que você já entrega: dashboard, lotes, produtos e lotes que podem ir à venda. Não precisa de nada seu agora. Se a equipe quiser IA de verdade depois, a proposta é `POST /assistant/messages`, devolvendo o mesmo formato de resposta (texto, cartões e sugestões), com a chave no servidor e sem responder sobre saúde.
+
+### v36: o lote certo na bipagem (15/10)
+
+- `POST /products/:id/lots/:lotId/entries` `{ quantity, supplier?, invoiceNumber? }`: mais caixas de um lote que já existe. Soma a quantidade e grava a ENTRADA, com fornecedor e nota na observação. `404 LOT_NOT_FOUND`. O `POST /products/:id/lots` continua recusando código repetido
+- `POST /movements/out`: venda ou consumo interno de lote vencido recusados com `422 EXPIRED_LOT_EXIT`
+- O front lê o código 2D da caixa de remédio (GTIN, lote, validade) e busca o produto pelo EAN-13 (o GTIN-14 sem o zero da frente). Se você guardar o GTIN-14, a busca precisa achar pelos dois
+
+### v37: a foto do produto nas listas de lotes (15/10)
+
+- `photoUrl` (a foto do produto, a mesma da v26) em cada lote de `GET /lots`, do `expiringSoon` do `GET /dashboard` e de `GET /network/listable-lots`. Sem foto, `null`: a tela desenha a forma do produto
+
+### v38: "Esqueci a senha" (15/10)
+
+- `POST /auth/password-requests` `{ login }` → `202` sempre, exista ou não o usuário; `429` para pedidos repetidos
+- Pessoa ativa encontrada: aviso `user_change` para os administradores ("<nome> pediu uma senha nova") e `User.passwordRequestedAt`; o `PATCH /users/:id` com `password` limpa
+- Sem e-mail no banco, quem cria a senha nova é quem administra, em Pessoas (v14 e v32)
 
 ### Também ficou registrado
 

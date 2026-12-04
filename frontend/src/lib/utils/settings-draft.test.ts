@@ -9,6 +9,7 @@ import {
   companyIdentityErrors,
   isValidCnpj,
   normalizeWebsite,
+  companyToDraft,
   validateCompany,
   validatePasswordChange,
   type CompanyDraft,
@@ -58,6 +59,7 @@ const company: CompanyDraft = {
   district: "Barra",
   city: "Salvador",
   phone: "(71) 3334-8890",
+  secondaryPhone: "",
   email: "contato@drogaria.com.br",
   website: "",
   soonThresholdDays: "30",
@@ -94,6 +96,17 @@ describe("validateCompany", () => {
     )
   })
 
+  it("segundo telefone é opcional; preenchido, precisa do DDD", () => {
+    assert.equal(validateCompany(company).input?.secondaryPhone, null)
+    assert.deepEqual(Object.keys(validateCompany({ ...company, secondaryPhone: "9812-4471" }).errors), [
+      "secondaryPhone",
+    ])
+    assert.equal(
+      validateCompany({ ...company, secondaryPhone: " (71) 99812-4471 " }).input?.secondaryPhone,
+      "(71) 99812-4471",
+    )
+  })
+
   it("aceita a janela de 7 dias", () => {
     assert.equal(validateCompany({ ...company, soonThresholdDays: "7" }).input?.soonThresholdDays, 7)
   })
@@ -125,5 +138,14 @@ describe("companyIdentityErrors (cadastro da empresa)", () => {
       /não confere/,
     )
     assert.deepEqual(companyIdentityErrors({ cnpj: "18.472.905/0001-20", legalName: "x", tradeName: "y" }), {})
+  })
+})
+
+describe("companyToDraft", () => {
+  it("o salvo vira rascunho que passa na conferência sem mudar nada", () => {
+    const saved = validateCompany({ ...company, website: "www.drogaria.com.br", secondaryPhone: "(71) 99812-4471" })
+    assert.ok(saved.input)
+    const again = validateCompany(companyToDraft(saved.input))
+    assert.deepEqual(again.input, saved.input)
   })
 })

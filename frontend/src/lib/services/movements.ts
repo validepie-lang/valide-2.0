@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/errors"
 import { demoMovements, demoProducts, record, unrecord } from "@/lib/services/demo-store"
 import { CURRENT_USER } from "@/lib/mocks/session"
 import { eventDayKey, formatQuantity } from "@/lib/utils/format"
-import type { ExitInput } from "@/lib/utils/exit-draft"
+import { BLOCKED_FOR_EXPIRED, type ExitInput } from "@/lib/utils/exit-draft"
 import { fixDelta, shortEventTime, validateFix, type FixInput } from "@/lib/utils/movement-fix"
 import { canAdjustStock } from "@/lib/utils/permissions"
 import type {
@@ -161,6 +161,15 @@ export async function registerExit(input: ExitInput): Promise<Movement> {
       422,
       `O lote ${lot.code} tem ${formatQuantity(lot.quantity, product.unit)}. Confira a quantidade.`,
       "LOT_QUANTITY_EXCEEDED",
+    )
+  }
+  // Issue 083 (v36): lote vencido não se vende nem se usa
+  if (lot.status === "expired" && BLOCKED_FOR_EXPIRED.includes(input.reason)) {
+    throw new ApiError(
+      "invalid",
+      422,
+      `O lote ${lot.code} está vencido: não pode ser vendido nem usado. Registre como Vencimento.`,
+      "EXPIRED_LOT_EXIT",
     )
   }
   const movement = exitMovement(

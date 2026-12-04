@@ -1,15 +1,16 @@
 import { NoPermission } from "@/components/ui/no-permission"
-import { CompanyForm } from "@/components/settings/company-form"
+import { CompanySections } from "@/components/settings/company-section-form"
+import { ImageField } from "@/components/settings/image-field"
+import { SettingRow } from "@/components/settings/setting-row"
 import { getSession } from "@/lib/services/session"
 import { demoRole } from "@/lib/utils/permissions"
 
 export const metadata = { title: "Empresa" }
 
 /**
- * Um formulário em uma coluna, com um "Salvar alterações" no fim (SPEC 5.6).
- * Até 08/10 eram cinco cards em duas colunas e um único "Salvar" no meio da
- * página, que não deixava claro se salvava também a coluna do lado. O envio de
- * logotipo saiu: não existe no contrato. Desde a issue 059 grava (`CompanyForm`).
+ * Empresa (SPEC 5.6; issue 086). Desde a 086, cada seção grava sozinha, com
+ * Cancelar e Salvar no cabeçalho, e as linhas têm o rótulo à esquerda (itens
+ * 41 e 40). O logotipo (item 28) grava na hora, no alto de Dados cadastrais.
  */
 export default async function EmpresaPage({ searchParams }: { searchParams: Promise<{ cargo?: string }> }) {
   const [{ user, company }, { cargo }] = await Promise.all([getSession(), searchParams])
@@ -17,5 +18,14 @@ export default async function EmpresaPage({ searchParams }: { searchParams: Prom
   // A interface esconde. O servidor bloqueia de qualquer forma.
   if (demoRole(cargo, user.role) !== "admin") return <NoPermission what="Editar os dados da empresa" />
 
-  return <CompanyForm company={company} />
+  return (
+    <CompanySections
+      company={company}
+      logo={
+        <SettingRow label="Logotipo" description="Aparece no Início e na folha de retirada impressa.">
+          <ImageField kind="logo" name={company.tradeName} url={company.logoUrl} />
+        </SettingRow>
+      }
+    />
+  )
 }

@@ -52,6 +52,7 @@ export default async function RetirarVencidosPage({
           quantity: lot.quantity,
           unit: p.unit,
           unitCost: p.acquisitionCost,
+          photoUrl: p.photoUrl,
         })),
     )
     .sort((a, b) => a.expiresAt.localeCompare(b.expiresAt))
@@ -92,6 +93,7 @@ export default async function RetirarVencidosPage({
           <DiscardPrintSheet
             rows={rows}
             pharmacy={company.tradeName}
+            logoUrl={company.logoUrl}
             today={formatDate(calendarToday().toISOString())}
           />
         </>

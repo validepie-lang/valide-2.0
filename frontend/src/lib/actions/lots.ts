@@ -1,8 +1,8 @@
 "use server"
 
-import { createLot, deleteLot } from "@/lib/services/lots"
+import { createLot, deleteLot, restockLot } from "@/lib/services/lots"
 import { actionFailure, type ActionResult } from "@/lib/actions/result"
-import type { LotInput } from "@/lib/utils/lot-draft"
+import type { LotInput, RestockInput } from "@/lib/utils/lot-draft"
 import type { Lot } from "@/lib/types"
 
 /**
@@ -14,6 +14,19 @@ import type { Lot } from "@/lib/types"
 export async function addLot(productId: string, input: LotInput): Promise<ActionResult<Lot>> {
   try {
     return { ok: true, data: await createLot(productId, input) }
+  } catch (cause) {
+    return actionFailure(cause)
+  }
+}
+
+/** Mais caixas de um lote que o produto já tem (issue 083, contrato v36) */
+export async function addToLot(
+  productId: string,
+  lotId: string,
+  input: RestockInput,
+): Promise<ActionResult<Lot>> {
+  try {
+    return { ok: true, data: await restockLot(productId, lotId, input) }
   } catch (cause) {
     return actionFailure(cause)
   }

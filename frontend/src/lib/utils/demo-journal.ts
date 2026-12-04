@@ -19,6 +19,18 @@ export type JournalEntry =
   | { t: "product"; at: string; id: string; input: ProductInput; lots: LotInput[] }
   | { t: "edit"; at: string; id: string; input: ProductInput }
   | { t: "lot"; at: string; id: string; productId: string; lot: LotInput }
+  /** mais caixas de um lote que o produto já tem (issue 083): soma e vira ENTRADA */
+  | {
+      t: "restock"
+      at: string
+      id: string
+      productId: string
+      lotId: string
+      lotCode: string
+      quantity: number
+      supplier?: string | null
+      invoiceNumber?: string | null
+    }
   | {
       t: "exit"
       at: string
@@ -52,8 +64,42 @@ export type JournalEntry =
   | { t: "folderOp"; at: string; id: string; op: "create" | "rename"; name: string }
   | { t: "folderOp"; at: string; id: string; op: "active"; active: boolean }
   | { t: "folderOp"; at: string; id: string; op: "delete"; moveTo: string | null }
+  /**
+   * Rede de farmácias (issue 079): pôr um lote à venda, pedir numa oferta, e o
+   * que acontece depois com o anúncio ou o pedido recebido (`ref`). Cancelar o
+   * próprio pedido tira a entrada `order` do registro
+   */
+  | {
+      t: "listing"
+      at: string
+      id: string
+      productId: string
+      lotId: string
+      lotCode: string
+      expiresAt: string
+      quantity: number
+      unitPrice: number
+    }
+  | { t: "order"; at: string; id: string; offerId: string; quantity: number }
+  | { t: "netOp"; at: string; ref: string; op: "unlist" | "accept" | "decline" | "deliver" }
+  /** "Esqueci a senha" (issue 085): o pedido fica até quem administra criar a senha nova */
+  | { t: "pwreq"; at: string; id: string; login: string }
 
-const KINDS = new Set(["product", "edit", "lot", "exit", "folder", "note", "fix", "folderOp"])
+const KINDS = new Set([
+  "product",
+  "edit",
+  "lot",
+  "restock",
+  "exit",
+  "folder",
+  "note",
+  "fix",
+  "folderOp",
+  "listing",
+  "order",
+  "netOp",
+  "pwreq",
+])
 
 /** Cookie ausente, adulterado ou de outra versão vira registro vazio, nunca erro */
 export function parseJournal(raw: string | undefined | null): JournalEntry[] {
@@ -173,6 +219,13 @@ export function applyToProducts(products: Product[], journal: JournalEntry[], ct
       }))
     } else if (entry.t === "lot") {
       change(entry.productId, (p) => ({ ...p, lots: [...p.lots, lotFrom(entry.id, p.id, entry.lot, ctx)] }))
+    } else if (entry.t === "restock") {
+      change(entry.productId, (p) => ({
+        ...p,
+        lots: p.lots.map((lot) =>
+          lot.id === entry.lotId ? { ...lot, quantity: lot.quantity + entry.quantity } : lot,
+        ),
+      }))
     } else if (entry.t === "exit") {
       change(entry.productId, (p) => ({
         ...p,
@@ -220,7 +273,7 @@ export function entryOriginNote(lot: {
   return parts.length ? parts.join(" · ") : null
 }
 
-/** Entradas (lote informado ou cadastrado com o produto) e saídas, da mais recente para a mais antiga */
+/** Entradas (lote informado, somado ou cadastrado com o produto) e saídas, da mais recente para a mais antiga */
 export function journalMovements(journal: JournalEntry[], products: Product[], user: Who): Movement[] {
   const byId = new Map(products.map((p) => [p.id, p]))
   const out: Movement[] = []
@@ -260,6 +313,18 @@ export function journalMovements(journal: JournalEntry[], products: Product[], u
         quantity: entry.lot.quantity,
         createdAt: entry.at,
         note: entryOriginNote(entry.lot),
+      })
+    } else if (entry.t === "restock") {
+      out.push({
+        ...base(entry.productId),
+        id: entry.id,
+        lotId: entry.lotId,
+        lotCode: entry.lotCode,
+        type: "in",
+        reason: null,
+        quantity: entry.quantity,
+        createdAt: entry.at,
+        note: entryOriginNote(entry),
       })
     } else if (entry.t === "exit") {
       out.push({

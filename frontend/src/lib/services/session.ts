@@ -1,6 +1,8 @@
 import { apiGet } from "@/lib/api/client"
 import { isLive } from "@/lib/api/config"
 import { CURRENT_COMPANY, CURRENT_USER, TEAM } from "@/lib/mocks/session"
+import { readDemoImages } from "@/lib/services/demo-images"
+import { demoPasswordRequests } from "@/lib/services/password-requests"
 import type { Company, User } from "@/lib/types"
 
 /**
@@ -14,7 +16,12 @@ export async function getSession(): Promise<{ user: User; company: Company }> {
   if (isLive("auth")) {
     return apiGet<{ user: User; company: Company }>("/auth/me")
   }
-  return { user: CURRENT_USER, company: CURRENT_COMPANY }
+  // A foto e o logotipo enviados na demonstração (issue 086); na API vêm no próprio `User` e `Company`
+  const images = await readDemoImages()
+  return {
+    user: { ...CURRENT_USER, avatarUrl: images.photo ?? CURRENT_USER.avatarUrl },
+    company: { ...CURRENT_COMPANY, logoUrl: images.logo ?? CURRENT_COMPANY.logoUrl },
+  }
 }
 
 /** GET /users */
@@ -23,5 +30,11 @@ export async function getUsers(): Promise<User[]> {
     const { data } = await apiGet<{ data: User[] }>("/users")
     return data
   }
-  return TEAM
+  // Quem pediu uma senha nova pelo "Esqueci a senha" (issue 085): na API vem no próprio `User` (v38)
+  const [requests, images] = await Promise.all([demoPasswordRequests(), readDemoImages()])
+  return TEAM.map((u) => ({
+    ...u,
+    avatarUrl: u.id === CURRENT_USER.id ? (images.photo ?? u.avatarUrl) : u.avatarUrl,
+    passwordRequestedAt: requests.find((r) => r.user.id === u.id)?.at ?? null,
+  }))
 }

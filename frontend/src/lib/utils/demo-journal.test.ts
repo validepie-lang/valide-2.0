@@ -163,6 +163,51 @@ describe("applyToProducts", () => {
   })
 })
 
+describe("entrada num lote que já existe (issue 083)", () => {
+  const journal: JournalEntry[] = [
+    {
+      t: "restock",
+      at: "2026-10-15T13:00:00.000Z",
+      id: "e1",
+      productId: "p1",
+      lotId: "l1",
+      lotCode: "A1",
+      quantity: 6,
+      supplier: "Servimed",
+      invoiceNumber: "418233",
+    },
+  ]
+
+  it("soma ao lote e ao total, sem criar outro lote", () => {
+    const [p] = applyToProducts([base], journal, ctx)
+    assert.equal(p.lots.length, 1)
+    assert.equal(p.lots[0].quantity, 16)
+    assert.equal(p.totalQuantity, 16)
+  })
+
+  it("vira ENTRADA no histórico, com fornecedor e nota", () => {
+    const [m] = journalMovements(journal, [base], { id: "u1", name: "Ana" })
+    assert.equal(m.type, "in")
+    assert.equal(m.quantity, 6)
+    assert.equal(m.lotCode, "A1")
+    assert.equal(m.note, "Servimed · NF 418233")
+  })
+
+  it("o cookie aceita a entrada", () => {
+    assert.equal(parseJournal(serializeJournal(journal)).length, 1)
+  })
+})
+
+describe("pedido de senha nova (issue 085)", () => {
+  it("o cookie aceita o pedido e não mexe nos produtos", () => {
+    const journal: JournalEntry[] = [
+      { t: "pwreq", at: "2026-10-15T20:16:00.000Z", id: "pwreq-ana", login: "ana" },
+    ]
+    assert.equal(parseJournal(serializeJournal(journal)).length, 1)
+    assert.deepEqual(applyToProducts([base], journal, ctx), [base])
+  })
+})
+
 describe("movimentações e notas", () => {
   it("entradas e saídas do registro, da mais recente para a mais antiga", () => {
     const journal: JournalEntry[] = [

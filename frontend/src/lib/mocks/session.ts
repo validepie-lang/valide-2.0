@@ -15,6 +15,7 @@ export const CURRENT_USER: User = {
   role: "admin",
   active: true,
   avatarUrl: null,
+  phone: "71991234401",
 }
 
 /**
@@ -30,6 +31,7 @@ export const TEAM: User[] = [
     role: "pharmacist",
     active: true,
     avatarUrl: null,
+    phone: "71987654312",
   },
   {
     id: "u2",
@@ -38,6 +40,7 @@ export const TEAM: User[] = [
     role: "clerk",
     active: true,
     avatarUrl: null,
+    phone: "71996120458",
   },
   {
     id: "u4",
@@ -46,6 +49,7 @@ export const TEAM: User[] = [
     role: "clerk",
     active: true,
     avatarUrl: null,
+    phone: null,
   },
   {
     id: "u5",
@@ -54,6 +58,7 @@ export const TEAM: User[] = [
     role: "clerk",
     active: false,
     avatarUrl: null,
+    phone: null,
   },
 ]
 
@@ -75,6 +80,7 @@ export const CURRENT_COMPANY: Company = {
     state: "BA",
   },
   phone: "(71) 3334-8890",
+  secondaryPhone: "(71) 99812-4471",
   email: "contato@precopopular.com.br",
   website: null,
   logoUrl: null,

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Lock, UserPlus } from "lucide-react"
+import { UserPlus } from "lucide-react"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardSubtitle, CardTitle } from "@/components/ui/card"
@@ -11,6 +11,8 @@ import { addUser, saveUser } from "@/lib/actions/users"
 import { UNREACHABLE } from "@/lib/actions/result"
 import type { UserDraft } from "@/lib/utils/user-draft"
 import { cn } from "@/lib/utils/cn"
+import { formatPhone, phoneDigits } from "@/lib/utils/user-contact"
+import { AccessBadge, PasswordRequestBadge } from "@/components/users/user-badges"
 import { ROLE_LABEL, type User } from "@/lib/types"
 
 type Open = { kind: "form"; user?: User } | { kind: "access"; user: User } | null
@@ -25,7 +27,7 @@ const people = (n: number) => `${n} ${n === 1 ? "pessoa" : "pessoas"}`
  * a resposta do servidor, e o leitor de tela ouve o que mudou: a confirmação é
  * a própria lista (Primer, Saving).
  */
-export function UserManager({ initial, meId }: { initial: User[]; meId: string }) {
+export function UserManager({ initial, meId, company }: { initial: User[]; meId: string; company: string }) {
   const [users, setUsers] = useState(initial)
   const [open, setOpen] = useState<Open>(null)
   // Uma janela nova a cada abertura, para o formulário começar limpo
@@ -45,28 +47,36 @@ export function UserManager({ initial, meId }: { initial: User[]; meId: string }
   }
 
   async function save(draft: UserDraft): Promise<SaveOutcome> {
+    const phone = phoneDigits(draft.phone) || null
     if (formUser) {
       const isSelf = formUser.id === meId
       // Só o que pode mudar: o próprio cargo nunca vai, e senha só se foi digitada
       const result = await saveUser(formUser.id, {
         name: draft.name,
+        phone,
         ...(isSelf ? {} : { role: draft.role }),
         ...(draft.password ? { password: draft.password } : {}),
       }).catch(() => UNREACHABLE)
       if (!result.ok) return result
+      // Senha nova atende o "Esqueci a senha" (issue 085)
+      const done = draft.password ? { passwordRequestedAt: null } : {}
       setUsers((all) =>
         all.map((u) =>
-          u.id === formUser.id ? { ...u, name: draft.name, role: isSelf ? u.role : draft.role } : u,
+          u.id === formUser.id
+            ? { ...u, name: draft.name, phone, role: isSelf ? u.role : draft.role, ...done }
+            : u,
         ),
       )
       setAnnounce(`Alterações de ${draft.name} salvas.`)
     } else {
-      const result = await addUser(draft).catch(() => UNREACHABLE)
+      const { name, login, password, role } = draft
+      const result = await addUser({ name, login, password, role, phone }).catch(() => UNREACHABLE)
       if (!result.ok) return result
       setUsers((all) => [...all, result.data])
       setAnnounce(`${draft.name} entrou na lista com o cargo ${ROLE_LABEL[draft.role]}.`)
     }
-    setOpen(null)
+    // Com senha, a janela continua aberta com a mensagem de acesso (issue 078); sem, fecha
+    if (!draft.password) setOpen(null)
     return { ok: true }
   }
 
@@ -108,7 +118,7 @@ export function UserManager({ initial, meId }: { initial: User[]; meId: string }
             key={user.id}
             className="flex items-center gap-4 border-b border-line px-4 py-4 last:border-b-0 md:px-6"
           >
-            <Avatar name={user.name} />
+            <Avatar name={user.name} src={user.avatarUrl} />
             <div className="min-w-0 flex-1">
               <p className={cn("truncate text-body font-medium", user.active ? "text-fg" : "text-fg-muted")}>
                 {user.name}
@@ -116,7 +126,11 @@ export function UserManager({ initial, meId }: { initial: User[]; meId: string }
                   <span className="ml-2 text-label font-normal text-fg-muted">você</span>
                 ) : null}
               </p>
-              <p className="truncate text-label text-fg-muted">{user.login}</p>
+              <p className="truncate text-label text-fg-muted">
+                {user.login}
+                {user.phone ? <span className="tnum"> · {formatPhone(user.phone)}</span> : null}
+              </p>
+              <PasswordRequestBadge at={user.passwordRequestedAt} />
               {/* No celular o cargo desce para baixo do nome, para o nome caber inteiro */}
               <AccessBadge user={user} className="mt-2 sm:hidden" />
             </div>
@@ -138,6 +152,10 @@ export function UserManager({ initial, meId }: { initial: User[]; meId: string }
         user={formUser}
         isSelf={formUser?.id === meId}
         takenLogins={users.map((u) => u.login)}
+        company={company}
+        onPhoto={(target, url) =>
+          setUsers((all) => all.map((u) => (u.id === target.id ? { ...u, avatarUrl: url } : u)))
+        }
         onClose={() => setOpen(null)}
         onSave={save}
         onToggleAccess={(user) => {
@@ -153,32 +171,5 @@ export function UserManager({ initial, meId }: { initial: User[]; meId: string }
         onConfirm={(user) => void toggleAccess(user)}
       />
     </Card>
-  )
-}
-
-/** Selo neutro: cargo é informação, não destaque. Até 08/10 usava fundo de acento */
-function AccessBadge({ user, className }: { user: User; className?: string }) {
-  if (!user.active) {
-    return (
-      <span
-        className={cn(
-          "inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-1 text-label font-medium whitespace-nowrap text-fg-muted",
-          className,
-        )}
-      >
-        <Lock className="size-3.5" aria-hidden />
-        Acesso bloqueado
-      </span>
-    )
-  }
-  return (
-    <span
-      className={cn(
-        "inline-flex rounded-pill bg-sunken px-3 py-1 text-label font-medium whitespace-nowrap text-fg",
-        className,
-      )}
-    >
-      {ROLE_LABEL[user.role]}
-    </span>
   )
 }

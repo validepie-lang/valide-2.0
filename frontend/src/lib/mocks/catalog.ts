@@ -16,6 +16,7 @@ import {
 } from "@/lib/utils/expiry"
 import { calendarToday } from "@/lib/utils/calendar"
 import { daily } from "@/lib/utils/daily"
+import { PRODUCT_PHOTOS } from "@/lib/mocks/product-photos"
 import type { Folder, ImportSource, Lot, Product, ProductUnit } from "@/lib/types"
 
 /**
@@ -193,7 +194,7 @@ const SEEDS: Seed[] = [
   { n: "Multivitamínico A-Z, 60 comprimidos", f: "f6", b: "Vitgold", min: 10, c: 2734, p: 4390 },
   { n: "Suplemento de Ferro Quelato, 60 cápsulas", f: "f6", b: "Vitafor", min: 10, c: 3156, p: 4990, lots: [["FQ8873", 19, 13, 380]] },
   // Sem pasta (issue 068): o que veio da planilha e ninguém classificou ainda
-  { n: "Soro Fisiológico 0,9% 500ml", f: null, b: "Equiplex", min: 10, c: 412, p: 790, lots: [["SF2207", 24, 18, 200]] },
+  { n: "Soro Fisiológico 0,9% 500ml", f: null, b: "Farmax", min: 10, c: 412, p: 790, lots: [["SF2207", 24, 18, 200]] },
   { n: "Álcool 70% Líquido 1L", f: null, b: "Tupi", min: 12, c: 860, p: 1490, lots: [["AL5530", 160, 30, 60]] },
   { n: "Termômetro Clínico Digital", f: null, b: "G-Tech", min: 4, c: 1890, p: 3490 },
   { n: "Esparadrapo Impermeável 10cm x 4,5m", f: null, b: "Cremer", min: 8, c: 690, p: 1290, lots: [["ES1182", -4, 6, 700], ["ES1240", 210, 4, 30]] },
@@ -257,7 +258,7 @@ function buildProduct(seed: Seed, index: number): Product {
     minStock: seed.min,
     maxStock: seed.min * 6,
     acquisitionCost: seed.c,
-    photoUrl: null,
+    photoUrl: PRODUCT_PHOTOS[seed.n] ?? null,
     operationalCost: Math.round(seed.c * 0.08),
     salePrice: seed.p,
     totalQuantity: lots.length

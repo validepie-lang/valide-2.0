@@ -75,7 +75,7 @@ export function UserMenu({ user, company }: { user: User; company: string }) {
           "transition-opacity hover:opacity-80",
         )}
       >
-        <Avatar name={user.name} />
+        <Avatar name={user.name} src={user.avatarUrl} />
       </button>
 
       {open ? (
@@ -105,13 +105,13 @@ export function UserMenu({ user, company }: { user: User; company: string }) {
             Ajuda
           </MenuLink>
           <hr className="my-1 border-line" />
+          {/* Sai no backend (POST /auth/logout, valide-2.0) e relê a rota já sem a sessão */}
           <button
             type="button"
             role="menuitem"
             onClick={async () => {
               close()
               await signOut()
-              // Revalida para o servidor reler a requisição já sem a sessão
               router.push("/login")
               router.refresh()
             }}
