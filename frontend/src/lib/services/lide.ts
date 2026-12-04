@@ -6,7 +6,8 @@ import { getSession } from "@/lib/services/session"
 import { calendarToday } from "@/lib/utils/calendar"
 import { formatExpiryDistance, formatMoneyWhole, formatNumber, formatQuantity } from "@/lib/utils/format"
 import { daysUntil } from "@/lib/utils/expiry"
-import { LIDE_SUGGESTIONS, detectIntent, expiryReportCsv, plain } from "@/lib/utils/lide-intents"
+import { LIDE_SUGGESTIONS, detectIntent, expiryReportCsv, plain, rankKnowledge } from "@/lib/utils/lide-intents"
+import { KNOWLEDGE_BY_ID } from "@/lib/utils/lide-knowledge"
 import { daysLeft, suggestedDiscount, suggestedPrice } from "@/lib/utils/network"
 import type { CalendarLot, LideAnswer } from "@/lib/types"
 
@@ -33,10 +34,8 @@ function except(...asked: string[]): string[] {
 
 export async function answerLide(question: string): Promise<LideAnswer> {
   const { data: products } = await getProducts({ perPage: 100 })
-  const intent = detectIntent(
-    question,
-    products.map((p) => p.name),
-  )
+  const names = products.map((p) => p.name)
+  const intent = detectIntent(question, names)
 
   switch (intent.kind) {
     case "health":
@@ -142,23 +141,70 @@ export async function answerLide(question: string): Promise<LideAnswer> {
       }
     }
 
-    case "network":
+    case "howto": {
+      const topic = KNOWLEDGE_BY_ID.get(intent.id)
+      if (!topic) return unknown(question, names)
       return {
-        text: "Vender pela rede é pôr o lote que vai vencer na vitrine das outras farmácias. Em quatro passos:",
+        text: topic.text,
+        blocks: [
+          topic.steps
+            ? { kind: "steps", steps: topic.steps, link: topic.link }
+            : { kind: "points", items: topic.points ?? [], link: topic.link },
+        ],
+        suggestions: topic.next,
+      }
+    }
+
+    case "summary": {
+      const { counts, valueAtRisk, pendingExpiry } = await getDashboard()
+      const total = counts.expired + counts.soon + counts.ok + counts.unknown
+      const parts = [
+        `${plural(counts.expired, "vencido", "vencidos")}`,
+        `${formatNumber(counts.soon)} a vencer`,
+        `${formatNumber(counts.ok)} no prazo`,
+        `${formatNumber(counts.unknown)} sem validade`,
+      ]
+      return {
+        text:
+          `Hoje a farmácia tem ${plural(total, "produto", "produtos")}: ${parts.join(", ")}. ` +
+          `O valor em risco é ${formatMoneyWhole(valueAtRisk)}, a preço de custo.` +
+          (pendingExpiry.productCount > 0
+            ? ` Faltam ${plural(pendingExpiry.productCount, "produto", "produtos")} sem a validade informada.`
+            : ""),
+        blocks: [],
+        suggestions: ["Por onde eu começo?", "Quanto tenho em risco?", "O que vence esta semana?"],
+      }
+    }
+
+    case "top": {
+      const lots = (await getLotsExpiring({ to: dayFromToday(30) })).sort((a, b) => b.value - a.value)
+      if (lots.length === 0) {
+        return {
+          text: "Nenhum lote vencido nem vencendo em 30 dias. Não há nada urgente agora.",
+          blocks: [],
+          suggestions: except(),
+        }
+      }
+      const expired = lots.filter((l) => l.status === "expired").length
+      return {
+        text:
+          (lots.length === 1
+            ? `O lote que mais pesa no bolso custa ${formatMoneyWhole(lots[0].value)}.`
+            : `Os ${Math.min(5, lots.length)} lotes que mais pesam no bolso somam ${formatMoneyWhole(sum(lots.slice(0, 5)))}, a preço de custo.`) +
+          (expired > 0
+            ? ` Atenção: ${plural(expired, "lote já venceu", "lotes já venceram")}. Eles saem da prateleira primeiro, em Retirar vencidos.`
+            : ""),
         blocks: [
           {
-            kind: "steps",
-            steps: [
-              "Em Rede, Meus anúncios, escolha um lote. O preço já vem sugerido",
-              "Confira quantidade e preço e toque em Pôr à venda",
-              "Quando chegar um pedido, aceite e combine a entrega pelo WhatsApp",
-              "Depois de entregar, marque como entregue: o lote sai do estoque como venda",
-            ],
-            link: { href: "/rede/anuncios", label: "Abrir Meus anúncios" },
+            kind: "lots",
+            lots: lots.slice(0, 5),
+            total: lots.length,
+            link: { href: "/estoque?status=expired,soon", label: "Ver produtos em risco" },
           },
         ],
-        suggestions: ["Que preço você sugere para vender?", "O que vence esta semana?"],
+        suggestions: ["Como tiro os vencidos da prateleira?", "Que preço você sugere para vender?"],
       }
+    }
 
     case "product": {
       const found = products.filter((p) => plain(p.name).split(/[^a-z0-9]+/)[0] === intent.product)
@@ -179,7 +225,7 @@ export async function answerLide(question: string): Promise<LideAnswer> {
           })),
       )
       const first = found[0]
-      if (!first) return unknown()
+      if (!first) return unknown(question, names)
       if (lots.length === 0) {
         return {
           text: `${first.name}: ${formatQuantity(first.totalQuantity, first.unit)} no estoque, sem lote informado. Sem a validade, não sei dizer quando vence.`,
@@ -212,22 +258,37 @@ export async function answerLide(question: string): Promise<LideAnswer> {
 
     case "greeting":
       return {
-        text: "Oi! Pergunte sobre o seu estoque: o que vence, quanto está em risco, por quanto vender ou peça um relatório.",
+        text: "Oi! Pergunte sobre o seu estoque (o que vence, quanto está em risco, por onde começar) ou como usar o Valide.",
+        blocks: [],
+        suggestions: LIDE_SUGGESTIONS.slice(0, 3),
+      }
+
+    case "thanks":
+      return {
+        text: "Por nada! Se precisar de mais alguma coisa do estoque, é só perguntar.",
         blocks: [],
         suggestions: LIDE_SUGGESTIONS.slice(0, 3),
       }
 
     default:
-      return unknown()
+      return unknown(question, names)
   }
 }
 
-function unknown(): LideAnswer {
+/** Não entendeu: diz o que sabe e, se a pergunta lembra algum assunto, oferece os dois mais próximos */
+function unknown(question: string, names: string[]): LideAnswer {
+  const near = rankKnowledge(question, names)
+    .filter((r) => r.score >= 1.5)
+    .slice(0, 2)
+    .map((r) => r.entry)
   return {
     text:
-      "Ainda não sei responder isso. Eu sei falar do seu estoque: o que vence, quanto está em risco, " +
-      "por quanto vender pela rede e o relatório de vencimentos. Também dá para perguntar pelo nome de um produto.",
+      near.length > 0
+        ? "Não tenho certeza do que você quer saber. Algum destes ajuda?"
+        : "Ainda não sei responder isso. Eu sei falar do seu estoque (o que vence, quanto está em risco, " +
+          "por onde começar), explicar como usar o Valide e gerar o relatório de vencimentos. " +
+          "Também dá para perguntar pelo nome de um produto.",
     blocks: [],
-    suggestions: LIDE_SUGGESTIONS.slice(0, 3),
+    suggestions: near.length > 0 ? near.map((e) => e.title) : LIDE_SUGGESTIONS.slice(0, 3),
   }
 }

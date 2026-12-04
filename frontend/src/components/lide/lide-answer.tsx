@@ -150,6 +150,16 @@ function Block({ block }: { block: LideBlock }) {
     )
   }
 
+  if (block.kind === "points") {
+    return (
+      <ul className="flex list-disc flex-col gap-1.5 pl-4 text-label text-fg marker:text-fg-muted">
+        {block.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+
   return (
     <ol className="flex list-decimal flex-col gap-1.5 pl-4 text-label text-fg marker:font-semibold">
       {block.steps.map((step) => (

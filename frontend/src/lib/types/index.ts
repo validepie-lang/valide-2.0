@@ -547,6 +547,7 @@ export type LideBlock =
       fileName: string
     }
   | { kind: "steps"; steps: string[]; link?: LideLink }
+  | { kind: "points"; items: string[]; link?: LideLink }
 
 export interface LideAnswer {
   text: string
