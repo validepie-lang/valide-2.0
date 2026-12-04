@@ -35,7 +35,7 @@ export default async function RetirarVencidosPage({
   )
   const [{ user, company }, { data: found }] = await Promise.all([
     getSession(),
-    getProducts({ ...stockFilter(params), status: "expired", sort: "expiry_asc", perPage: 200 }),
+    getProducts({ ...stockFilter(params), status: "expired", sort: "expiry_asc", perPage: 100 }),
   ])
   const products = only ? found.filter((p) => only.has(p.id)) : found
 

@@ -168,8 +168,13 @@ export function formatExpiryDistance(days: number): string {
   return `venceu há ${Math.abs(days)} dias`
 }
 
+/** As iniciais: primeiro e último nome, sem o que vem entre parênteses ("(Gerente)") nem o tratamento ("Dra.") */
 export function initials(name: string): string {
-  const parts = name.trim().split(/\s+/)
+  const parts = name
+    .replace(/\(.*?\)/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter((part, i, all) => !(i === 0 && all.length > 2 && /^(dra?|sra?)\.?$/i.test(part)))
   const first = parts[0]?.[0] ?? ""
   const last = parts.length > 1 ? parts[parts.length - 1][0] : ""
   return (first + last).toUpperCase()

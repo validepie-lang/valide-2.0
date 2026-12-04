@@ -23,6 +23,7 @@ import {
   formatMoney,
   formatMoneyWhole,
   formatQuantity,
+  initials,
 } from "./format.ts"
 
 const nbsp = " "
@@ -149,5 +150,15 @@ describe("dia e hora do evento (issue 041)", () => {
   it("antes disso, o dia da semana sem \"-feira\" e a data", () => {
     assert.equal(formatEventDay("2026-10-07", { now, timeZone: "America/Sao_Paulo" }), "quarta, 07/10")
     assert.equal(formatEventDay("2026-10-04", { now, timeZone: "America/Sao_Paulo" }), "domingo, 04/10")
+  })
+})
+
+describe("iniciais", () => {
+  it("ignora o cargo entre parênteses e o tratamento", () => {
+    assert.equal(initials("Dra. Juliana Silva (Farmacêutica)"), "JS")
+    assert.equal(initials("Antonio Bezerra (Gerente)"), "AB")
+    assert.equal(initials("Carlos Mendes (Balconista)"), "CM")
+    assert.equal(initials("Marcus"), "M")
+    assert.equal(initials("Maria da Silva"), "MS")
   })
 })
