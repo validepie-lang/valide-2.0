@@ -10,7 +10,7 @@ import { getLotsExpiring } from "@/lib/services/lots"
 import { getListableLots } from "@/lib/services/network"
 import { getSession } from "@/lib/services/session"
 import { DEFAULT_TIME_ZONE, calendarToday } from "@/lib/utils/calendar"
-import { EXPIRED_KEY, pickColumn, timelineColumns } from "@/lib/utils/expiry-timeline"
+import { EXPIRED_KEY, pickColumn, plusDays, timelineColumns } from "@/lib/utils/expiry-timeline"
 
 /**
  * Home reconstruída a partir de painéis bem avaliados do Behance (issue 027):
@@ -40,23 +40,35 @@ const today = () => {
 }
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ prazo?: string }> }) {
-  const [dashboard, { company }, { prazo }, listable] = await Promise.all([
+  // O endereço resolve na hora (não é chamada de rede). Lendo aqui, a busca dos
+  // lotes já sabe qual coluna pedir e parte junto com o resto, em vez de esperar
+  // o dashboard inteiro para só então fazer o GET /lots (uma espera a menos).
+  const { prazo } = await searchParams
+  const hoje = calendarToday().toISOString().slice(0, 10)
+
+  // A coluna pedida pelo endereço, quando é uma semana (aaaa-mm-dd); qualquer
+  // outra coisa cai no padrão de `pickColumn`, que é Vencidos. A faixa de datas
+  // sai só do calendário (a semana é data..data+6, igual a `timelineColumns`),
+  // então dá para pedi-la sem conhecer ainda as contagens do dashboard.
+  const pedida = /^\d{4}-\d{2}-\d{2}$/.test(prazo ?? "") ? (prazo as string) : EXPIRED_KEY
+  const faixa = pedida === EXPIRED_KEY ? { to: hoje } : { from: pedida, to: plusDays(pedida, 6) }
+
+  const [dashboard, { company }, listable, lotsDaPedida] = await Promise.all([
     getDashboard(),
     getSession(),
-    searchParams,
     // A prévia da rede no cartão escuro (issue 080)
     getListableLots(),
+    // Os lotes da coluna pedida (o caso comum), adiantados junto com o resto
+    getLotsExpiring(faixa),
   ])
   const threshold = company.soonThresholdDays
 
   // A coluna escolhida na linha do tempo (issue 077) vem do endereço; os lotes dela, do GET /lots
-  const columns = timelineColumns(
-    dashboard.lotTotals.expired,
-    dashboard.expiryByWeek,
-    calendarToday().toISOString(),
-  )
+  const columns = timelineColumns(dashboard.lotTotals.expired, dashboard.expiryByWeek, hoje)
   const selected = pickColumn(columns, prazo)
-  const lots = await getLotsExpiring({ from: selected.from, to: selected.to })
+  // Já vieram quando a coluna escolhida é a pedida. Só volta ao servidor quando o
+  // padrão caiu noutra coluna — quando não há vencido e a escolhida é uma semana.
+  const lots = selected.key === pedida ? lotsDaPedida : await getLotsExpiring({ from: selected.from, to: selected.to })
 
   return (
     <div className="flex flex-col gap-5 md:gap-6">
