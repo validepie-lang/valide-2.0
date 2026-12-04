@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
   // Não conta ao mundo qual framework (e versão) responde
   poweredByHeader: false,
   /**
+   * Foto do produto: a embalagem é gerada no serviço de imagem do Trae, e a URL
+   * fica gravada em `foto_url`. O next/image recusa host que não esteja aqui.
+   */
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "coresg-normal.trae.ai" }],
+  },
+  /**
    * Cabeçalhos de segurança que valem para toda resposta, inclusive arquivo
    * estático (auditoria de 28/11/2026). A política de conteúdo (CSP) muda a cada
    * requisição por causa do nonce e fica em `src/proxy.ts`.

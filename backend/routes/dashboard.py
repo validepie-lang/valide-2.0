@@ -103,6 +103,7 @@ def _expirando(produtos: list[dict]) -> list[dict]:
         {
             "productId": produto["id"],
             "productName": produto["name"],
+            "photoUrl": produto["photoUrl"],
             "lotCode": lote["code"],
             "expiresAt": lote["expiresAt"],
             "status": lote["status"],

@@ -353,7 +353,7 @@ def lotes_expirando(conn, id_empresa: int, de: str, ate: str, hoje: date, janela
     linhas = conn_exec(
         conn,
         f"""
-        SELECT l.*, p.nome_comercial, p.unidade
+        SELECT l.*, p.nome_comercial, p.unidade, p.foto_url
           FROM lotes_estoque l
           JOIN produtos p ON p.id_produto = l.id_produto
          WHERE p.id_empresa = %(empresa)s
@@ -379,6 +379,7 @@ def lotes_expirando(conn, id_empresa: int, de: str, ate: str, hoje: date, janela
                 "status": item["status"],
                 "quantity": item["quantity"],
                 "unit": linha["unidade"] or "un",
+                "photoUrl": texto_ou_nulo(linha.get("foto_url")),
             }
         )
     return itens

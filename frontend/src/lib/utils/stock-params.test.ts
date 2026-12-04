@@ -30,9 +30,11 @@ describe("stock-params", () => {
         supplier: undefined,
         brand: undefined,
         search: "dipirona",
+        belowMin: undefined,
       },
     )
     assert.deepEqual(stockFilter({ status: "expired,soon" }).status, ["expired", "soon"])
+    assert.equal(stockFilter({ abaixoMinimo: "true" }).belowMin, true)
   })
 
   it("retirar vencidos leva o recorte, menos o estado", () => {

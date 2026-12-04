@@ -28,8 +28,9 @@ export function contentSecurityPolicy(
     "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(development ? ["'unsafe-eval'"] : [])],
     // Estilo em linha (atributo style de gráficos e barras) não vira script
     "style-src": ["'self'", "'unsafe-inline'"],
-    // Foto do produto (API), miniatura da demonstração (data:) e a leitura da câmera (blob:)
-    "img-src": ["'self'", "data:", "blob:", ...(api ? [api] : [])],
+    // Foto do produto (API), miniatura da demonstração (data:), a leitura da
+    // câmera (blob:) e a embalagem gerada no serviço de imagem do Trae
+    "img-src": ["'self'", "data:", "blob:", "https://coresg-normal.trae.ai", ...(api ? [api] : [])],
     "font-src": ["'self'", "data:"],
     // ViaCEP é a única chamada do navegador para fora da API (services/cep.ts)
     "connect-src": ["'self'", "https://viacep.com.br", ...(api ? [api] : []), ...(development ? ["ws:", "wss:"] : [])],
