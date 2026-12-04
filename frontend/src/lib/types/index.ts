@@ -361,6 +361,50 @@ export interface ExpiringSoonItem {
   unit: ProductUnit
   /** a foto do produto (v26), para a miniatura da lista (issue 084, v37) */
   photoUrl?: string | null
+  /** v40: pasta onde o produto está, para contextualizar a lista do Início */
+  folderName?: string | null
+  /** v40: marca do produto */
+  brand?: string | null
+  /** v40: fornecedor do produto */
+  supplier?: string | null
+  /** v40, centavos: custo de aquisição por unidade */
+  acquisitionCost?: number
+  /** v40, centavos: preço de venda por unidade */
+  salePrice?: number
+}
+
+/** Produto com saldo abaixo do estoque mínimo cadastrado (v40, Início) */
+export interface LowStockItem {
+  productId: string
+  productName: string
+  /** saldo atual em estoque (soma dos lotes ativos) */
+  quantity: number
+  /** estoque mínimo definido no cadastro */
+  minStock: number
+  unit: ProductUnit
+  folderName: string | null
+  /** centavos: custo de aquisição por unidade */
+  acquisitionCost: number
+  /** centavos: preço de venda por unidade */
+  salePrice: number
+  /** quanto falta para chegar no mínimo, em unidades */
+  deficit: number
+}
+
+/** Produto com mais dinheiro parado em vencido/a vencer (v40, Início) */
+export interface TopAtRiskItem {
+  productId: string
+  productName: string
+  /** centavos: valor total em risco (vencido + a vencer), a custo */
+  atRiskValue: number
+  /** centavos: só o que já venceu */
+  expiredValue: number
+  /** centavos: só o que está a vencer */
+  soonValue: number
+  folderName: string | null
+  /** quantidade total dos lotes em risco */
+  quantity: number
+  unit: ProductUnit
 }
 
 /** Um lote no calendário de vencimentos (issue 052, contrato v17, proposto) */
@@ -390,6 +434,12 @@ export interface DashboardData {
   byFolder: FolderRiskPoint[]
   expiringSoon: ExpiringSoonItem[]
   recentMovements: Movement[]
+  /** v40, centavos: custo total do estoque ativo (todos os lotes com saldo) */
+  stockValue: number
+  /** v40: produtos com saldo abaixo do estoque mínimo, os mais críticos primeiro */
+  lowStock: LowStockItem[]
+  /** v40: produtos com mais valor parado em vencido/a vencer, para priorizar ação */
+  topAtRisk: TopAtRiskItem[]
 }
 
 /* --------------------------------------------------------------------------

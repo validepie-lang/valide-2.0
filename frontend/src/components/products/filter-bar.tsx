@@ -14,6 +14,8 @@ export type StockSearchParams = {
   fornecedor?: string
   marca?: string
   busca?: string
+  /** "true" para mostrar só os que estão abaixo do estoque mínimo (v40) */
+  abaixoMinimo?: string
   /** ordem da tabela, pelo cabeçalho (issue 029) */
   ordem?: string
   /** página, a partir de 1 */

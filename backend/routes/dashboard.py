@@ -31,6 +31,8 @@ SEMANAS = 8
 EXPIRANDO_SOON = 5
 MOVIMENTOS_RECENTES = 6
 DIAS_DA_CONTA = 7
+ESTOQUE_BAIXO = 6
+TOP_RISCO = 5
 
 
 # --------------------------------------------------------------------------
@@ -106,6 +108,11 @@ def _expirando(produtos: list[dict]) -> list[dict]:
             "status": lote["status"],
             "quantity": lote["quantity"],
             "unit": produto["unit"],
+            "folderName": produto["folderName"],
+            "brand": produto["brand"],
+            "supplier": produto["supplier"],
+            "acquisitionCost": produto["acquisitionCost"],
+            "salePrice": produto["salePrice"],
         }
         for produto in produtos
         for lote in produto["lots"]
@@ -113,6 +120,86 @@ def _expirando(produtos: list[dict]) -> list[dict]:
     ]
     itens.sort(key=lambda item: item["expiresAt"])
     return itens[:EXPIRANDO_SOON]
+
+
+def _valor_estoque(produtos: list[dict]) -> int:
+    """Custo total do estoque ativo: quantidade de cada lote vezes o custo."""
+    return sum(
+        lote["quantity"] * produto["acquisitionCost"]
+        for produto in produtos
+        for lote in produto["lots"]
+    )
+
+
+def _estoque_baixo(produtos: list[dict]) -> list[dict]:
+    """
+    Produtos com saldo abaixo do mínimo cadastrado (e mínimo maior que zero).
+    Ordena pelo que falta mais em relação ao mínimo, para o mais crítico vir
+    primeiro. Produto sem mínimo definido (0) não entra: não há meta para
+    comparar.
+    """
+    itens = []
+    for produto in produtos:
+        minimo = produto["minStock"]
+        if not minimo or minimo <= 0:
+            continue
+        saldo = produto["totalQuantity"]
+        if saldo >= minimo:
+            continue
+        itens.append(
+            {
+                "productId": produto["id"],
+                "productName": produto["name"],
+                "quantity": saldo,
+                "minStock": minimo,
+                "unit": produto["unit"],
+                "folderName": produto["folderName"],
+                "acquisitionCost": produto["acquisitionCost"],
+                "salePrice": produto["salePrice"],
+                # quanto falta para chegar no mínimo, em unidades
+                "deficit": minimo - saldo,
+            }
+        )
+    itens.sort(key=lambda item: (-item["deficit"], item["productName"]))
+    return itens[:ESTOQUE_BAIXO]
+
+
+def _top_risco(produtos: list[dict]) -> list[dict]:
+    """
+    Os produtos com mais dinheiro parado em vencido e a vencer, para a equipe
+    saber por onde começar. O valor é por produto: soma dos lotes expired/soon
+    vezes o custo de aquisição, igual ao `valueAtRisk` geral.
+    """
+    itens = []
+    for produto in produtos:
+        vencido = a_vencer = 0
+        for lote in produto["lots"]:
+            valor = lote["quantity"] * produto["acquisitionCost"]
+            if lote["status"] == "expired":
+                vencido += valor
+            elif lote["status"] == "soon":
+                a_vencer += valor
+        total = vencido + a_vencer
+        if total == 0:
+            continue
+        itens.append(
+            {
+                "productId": produto["id"],
+                "productName": produto["name"],
+                "atRiskValue": total,
+                "expiredValue": vencido,
+                "soonValue": a_vencer,
+                "folderName": produto["folderName"],
+                "quantity": sum(
+                    l["quantity"]
+                    for l in produto["lots"]
+                    if l["status"] in ("expired", "soon")
+                ),
+                "unit": produto["unit"],
+            }
+        )
+    itens.sort(key=lambda item: (-item["atRiskValue"], item["productName"]))
+    return itens[:TOP_RISCO]
 
 
 # --------------------------------------------------------------------------
@@ -154,4 +241,7 @@ def painel(sessao: Sessao = Depends(sessao_atual)):
         "byFolder": _por_pasta(produtos),
         "expiringSoon": _expirando(produtos),
         "recentMovements": movimentos_recentes,
+        "stockValue": _valor_estoque(produtos),
+        "lowStock": _estoque_baixo(produtos),
+        "topAtRisk": _top_risco(produtos),
     }
