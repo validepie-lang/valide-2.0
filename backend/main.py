@@ -248,3 +248,21 @@ for modulo in (
     dashboard,
 ):
     app.include_router(modulo.router, prefix=API_PREFIX)
+
+
+# --------------------------------------------------------------------------
+# Sinal de vida
+# --------------------------------------------------------------------------
+# O cron de keep-alive bate aqui a cada 10 minutos para o Render não hibernar.
+# Duas escolhas conscientes:
+#
+#   - não pede sessão, porque um ping não faz login e precisa de um 200 limpo
+#     (401 obrigaria o serviço de cron a tratar erro como sucesso);
+#   - não toca no banco. Cada consulta prenderia uma conexão à thread do
+#     uvicorn até o processo morrer (ver `database.py`), e um ping a cada 10
+#     minutos iria empilhando conexões paradas até estourar o limite do
+#     Postgres. Aqui só interessa que o processo está de pé.
+@app.get(f"{API_PREFIX}/health", tags=["health"])
+async def sinal_de_vida() -> dict[str, str]:
+    """200 seco para o monitoramento externo."""
+    return {"status": "ok"}
