@@ -1,6 +1,10 @@
 # Dependências do backend (backend/). O acesso ao banco fica em database.py.
-fastapi>=0.116
-uvicorn[standard]>=0.30
+# Versoes com teto: sem ele, um redeploy puxa a ultima major e pode quebrar
+# (foi o que aconteceu em 04/12/2026: fastapi>=0.116 instalou uma versao com
+# telemetria nativa OpenTelemetry incompativel com o opentelemetry-api do
+# ambiente, dando 500 em toda rota). Fixar abaixo de 0.115 evita esse codigo.
+fastapi>=0.114,<0.115
+uvicorn[standard]>=0.30,<0.31
 python-dotenv>=1.0
 # Necessário para o upload da foto do produto (multipart/form-data).
 python-multipart>=0.0.9
