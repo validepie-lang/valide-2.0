@@ -12,8 +12,10 @@ import type {
   ExpiringSoonItem,
   ExpiryWeekPoint,
   FolderRiskPoint,
+  LowStockItem,
   Movement,
   Product,
+  TopAtRiskItem,
 } from "@/lib/types"
 
 function buildCounts(products: Product[]): DashboardCounts {
@@ -141,12 +143,79 @@ function buildExpiringSoon(products: Product[]): ExpiringSoonItem[] {
         quantity: lot.quantity,
         unit: p.unit,
         photoUrl: p.photoUrl,
+        folderName: p.folderName,
+        brand: p.brand,
+        supplier: p.supplier,
+        acquisitionCost: p.acquisitionCost,
+        salePrice: p.salePrice,
       })
     }
   }
   return items
     .sort((a, b) => new Date(a.expiresAt).getTime() - new Date(b.expiresAt).getTime())
     .slice(0, 5)
+}
+
+/** Custo total do estoque ativo: soma de quantidade de cada lote vezes o custo. */
+function buildStockValue(products: Product[]): number {
+  return products.reduce(
+    (sum, p) => sum + p.lots.reduce((s, lot) => s + lot.quantity * p.acquisitionCost, 0),
+    0,
+  )
+}
+
+/** Produtos com saldo abaixo do mínimo, os mais críticos (maior deficit) primeiro. */
+function buildLowStock(products: Product[]): LowStockItem[] {
+  const items: LowStockItem[] = []
+  for (const p of products) {
+    if (!p.minStock || p.minStock <= 0) continue
+    if (p.totalQuantity >= p.minStock) continue
+    items.push({
+      productId: p.id,
+      productName: p.name,
+      quantity: p.totalQuantity,
+      minStock: p.minStock,
+      unit: p.unit,
+      folderName: p.folderName,
+      acquisitionCost: p.acquisitionCost,
+      salePrice: p.salePrice,
+      deficit: p.minStock - p.totalQuantity,
+    })
+  }
+  return items.sort((a, b) => b.deficit - a.deficit).slice(0, 6)
+}
+
+/** Produtos com mais valor parado em vencido/a vencer, para priorizar ação. */
+function buildTopAtRisk(products: Product[]): TopAtRiskItem[] {
+  const items: TopAtRiskItem[] = []
+  for (const p of products) {
+    let expired = 0
+    let soon = 0
+    let quantity = 0
+    for (const lot of p.lots) {
+      const value = lot.quantity * p.acquisitionCost
+      if (lot.status === "expired") {
+        expired += value
+        quantity += lot.quantity
+      } else if (lot.status === "soon") {
+        soon += value
+        quantity += lot.quantity
+      }
+    }
+    const atRiskValue = expired + soon
+    if (atRiskValue === 0) continue
+    items.push({
+      productId: p.id,
+      productName: p.name,
+      atRiskValue,
+      expiredValue: expired,
+      soonValue: soon,
+      folderName: p.folderName,
+      quantity,
+      unit: p.unit,
+    })
+  }
+  return items.sort((a, b) => b.atRiskValue - a.atRiskValue).slice(0, 5)
 }
 
 /**
@@ -167,6 +236,9 @@ export function buildDashboard(products: Product[], movements: Movement[]): Dash
     byFolder: buildByFolder(products),
     expiringSoon: buildExpiringSoon(products),
     recentMovements: movements.slice(0, 6),
+    stockValue: buildStockValue(products),
+    lowStock: buildLowStock(products),
+    topAtRisk: buildTopAtRisk(products),
   }
 }
 

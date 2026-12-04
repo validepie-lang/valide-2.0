@@ -38,16 +38,25 @@ function pricedLots(products: Product[]) {
   )
 }
 
-type RawDashboard = Omit<DashboardData, "lotTotals" | "expiryByWeek"> & {
+type RawDashboard = Omit<DashboardData, "lotTotals" | "expiryByWeek" | "stockValue" | "lowStock" | "topAtRisk"> & {
   lotTotals?: DashboardData["lotTotals"]
   expiryByWeek: (Pick<ExpiryWeekPoint, "weekStart" | "lotCount"> & Partial<ExpiryWeekPoint>)[]
+  /** v40: pode faltar em servidor anterior à v40 */
+  stockValue?: number
+  /** v40: pode faltar em servidor anterior à v40 */
+  lowStock?: DashboardData["lowStock"]
+  /** v40: pode faltar em servidor anterior à v40 */
+  topAtRisk?: DashboardData["topAtRisk"]
 }
 
 export async function completeDashboard(raw: RawDashboard): Promise<DashboardData> {
   const weeksDone = raw.expiryByWeek.every((w) => w.soonLotCount !== undefined && w.value !== undefined)
-  if (raw.lotTotals && weeksDone) return raw as DashboardData
+  if (raw.lotTotals && weeksDone && raw.stockValue !== undefined && raw.lowStock && raw.topAtRisk) {
+    return raw as DashboardData
+  }
 
-  const lots = pricedLots(await allProducts())
+  const products = await allProducts()
+  const lots = pricedLots(products)
   const total = (status: string): LotTotal => {
     const of = lots.filter((l) => l.status === status)
     return { lotCount: of.length, value: of.reduce((sum, l) => sum + l.value, 0) }
@@ -69,10 +78,66 @@ export async function completeDashboard(raw: RawDashboard): Promise<DashboardDat
     }
   })
 
+  // Fallbacks para o que o servidor anterior à v40 ainda não entrega.
+  const stockValue =
+    raw.stockValue ??
+    products.reduce((sum, p) => sum + p.totalQuantity * p.acquisitionCost, 0)
+  const lowStock =
+    raw.lowStock ??
+    products
+      .filter((p) => p.minStock > 0 && p.totalQuantity < p.minStock)
+      .map((p) => ({
+        productId: p.id,
+        productName: p.name,
+        quantity: p.totalQuantity,
+        minStock: p.minStock,
+        unit: p.unit,
+        folderName: p.folderName,
+        acquisitionCost: p.acquisitionCost,
+        salePrice: p.salePrice,
+        deficit: p.minStock - p.totalQuantity,
+      }))
+      .sort((a, b) => b.deficit - a.deficit)
+      .slice(0, 6)
+  const topAtRisk =
+    raw.topAtRisk ??
+    products
+      .map((p) => {
+        let expiredValue = 0
+        let soonValue = 0
+        let quantity = 0
+        for (const lot of p.lots) {
+          const value = lot.quantity * p.acquisitionCost
+          if (lot.status === "expired") {
+            expiredValue += value
+            quantity += lot.quantity
+          } else if (lot.status === "soon") {
+            soonValue += value
+            quantity += lot.quantity
+          }
+        }
+        return {
+          productId: p.id,
+          productName: p.name,
+          atRiskValue: expiredValue + soonValue,
+          expiredValue,
+          soonValue,
+          folderName: p.folderName,
+          quantity,
+          unit: p.unit,
+        }
+      })
+      .filter((p) => p.atRiskValue > 0)
+      .sort((a, b) => b.atRiskValue - a.atRiskValue)
+      .slice(0, 5)
+
   return {
     ...raw,
     lotTotals: raw.lotTotals ?? { expired: total("expired"), soon: total("soon") },
     expiryByWeek,
+    stockValue,
+    lowStock,
+    topAtRisk,
   }
 }
 

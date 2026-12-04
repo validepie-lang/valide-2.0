@@ -2,6 +2,9 @@ import { ArrowDownToLine, Plus } from "lucide-react"
 import { LinkButton } from "@/components/ui/button"
 import { StatusSummary } from "@/components/dashboard/status-summary"
 import { ValueAtRiskCard } from "@/components/dashboard/value-at-risk-card"
+import { StockValueCard } from "@/components/dashboard/stock-value-card"
+import { LowStockCard } from "@/components/dashboard/low-stock-card"
+import { TopAtRiskCard } from "@/components/dashboard/top-at-risk-card"
 import { FolderRiskCard } from "@/components/dashboard/folder-risk-card"
 import { ShelfTipCard } from "@/components/dashboard/shelf-tip-card"
 import { ExpiryTimeline } from "@/components/dashboard/expiry-timeline"
@@ -106,7 +109,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
         <ValueAtRiskCard dashboard={dashboard} threshold={threshold} />
 
-        <div className="min-w-0 lg:col-span-8">
+        <StockValueCard
+          stockValue={dashboard.stockValue}
+          valueAtRisk={dashboard.valueAtRisk}
+          className="lg:col-span-4"
+        />
+
+        <div className="min-w-0 lg:col-span-4">
           <StatusSummary
             counts={dashboard.counts}
             pendingValue={dashboard.pendingExpiry.valueAtStake}
@@ -123,6 +132,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         threshold={threshold}
         hrefFor={(key) => (key === EXPIRED_KEY ? "/?prazo=vencidos" : `/?prazo=${key}`)}
       />
+
+      {/* Prioridade de ação: o que mais custa em risco e o que está abaixo do mínimo */}
+      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+        <TopAtRiskCard items={dashboard.topAtRisk} className="lg:col-span-7" />
+        <LowStockCard items={dashboard.lowStock} className="lg:col-span-5" />
+      </div>
 
       {/* Rosca do Gyle (issue 067) e a prévia da rede (080): o que menos pede ação fica por último */}
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">

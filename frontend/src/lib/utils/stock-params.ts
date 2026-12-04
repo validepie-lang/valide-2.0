@@ -16,11 +16,13 @@ export type StockQuery = {
   fornecedor?: string
   marca?: string
   busca?: string
+  /** "true" para mostrar só os que estão abaixo do estoque mínimo (v40) */
+  abaixoMinimo?: string
 }
 
 export type StockFilter = Pick<
   ProductFilters,
-  "status" | "source" | "folderId" | "supplier" | "brand" | "search"
+  "status" | "source" | "folderId" | "supplier" | "brand" | "search" | "belowMin"
 >
 
 const SOURCES = new Set<string>(["file", "integration", "manual"])
@@ -53,6 +55,7 @@ export function stockFilter(params: StockQuery): StockFilter {
     supplier: params.fornecedor || undefined,
     brand: params.marca || undefined,
     search: params.busca || undefined,
+    belowMin: params.abaixoMinimo === "true" ? true : undefined,
   }
 }
 
