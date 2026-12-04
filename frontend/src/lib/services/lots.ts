@@ -1,6 +1,7 @@
 import { apiDelete, apiGet, apiPost } from "@/lib/api/client"
 import { isLive } from "@/lib/api/config"
 import { ApiError } from "@/lib/api/errors"
+import { OPEN_PERIOD_START, completeLots } from "@/lib/services/contract-compat"
 import { demoProducts, record, unrecord } from "@/lib/services/demo-store"
 import { CURRENT_COMPANY } from "@/lib/mocks/session"
 import { getExpiryStatus } from "@/lib/utils/expiry"
@@ -118,10 +119,11 @@ export async function deleteLot(productId: string, lotId: string): Promise<void>
  */
 export async function getLotsExpiring({ from, to }: { from?: string; to: string }): Promise<CalendarLot[]> {
   if (isLive("products")) {
-    // v31: sem `expiresFrom`, todos até `expiresTo` (os vencidos do Início)
-    const query = from ? { expiresFrom: from, expiresTo: to } : { expiresTo: to }
+    // v31: sem `expiresFrom`, todos até `expiresTo` (os vencidos do Início). O servidor
+    // que ainda exige os dois recebe um início bem antigo: o mesmo resultado
+    const query = { expiresFrom: from ?? OPEN_PERIOD_START, expiresTo: to }
     const { data } = await apiGet<{ data: CalendarLot[] }>("/lots", query)
-    return data
+    return completeLots(data)
   }
   return (await demoProducts())
     .filter((p) => p.active)
