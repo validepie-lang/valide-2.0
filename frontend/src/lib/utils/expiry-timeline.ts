@@ -26,7 +26,7 @@ export type TimelineColumn = {
 
 const day = (iso: string) => iso.slice(0, 10)
 
-function plusDays(isoDay: string, days: number): string {
+export function plusDays(isoDay: string, days: number): string {
   const d = new Date(`${isoDay}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + days)
   return d.toISOString().slice(0, 10)
