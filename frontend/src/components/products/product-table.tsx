@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ProductArt } from "@/components/network/product-art"
 import { ArrowDownToLine, ArrowLeftRight } from "lucide-react"
 import { StatusChip } from "@/components/ui/status-chip"
 import { formatMoney, formatQuantity } from "@/lib/utils/format"
@@ -105,6 +106,8 @@ export function ProductTable({
                       {/* Só aparece dentro de StockSelection (issue 069) */}
                       <RowCheckbox id={p.id} name={p.name} />
                       <span aria-hidden className={cn("w-1 shrink-0 rounded-pill", BAR[p.nearestExpiryStatus])} />
+                      {/* A miniatura do Inventar (Behance, issue 084): a embalagem antes do nome */}
+                      <ProductArt name={p.name} photoUrl={p.photoUrl} size="row" className="self-center" />
                       <Link
                         href={`/estoque/${p.id}`}
                         className="block w-36 self-center py-2.5 text-body font-semibold text-fg hover:underline sm:w-56 md:py-1 lg:w-auto lg:max-w-sm"

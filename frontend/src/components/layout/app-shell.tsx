@@ -1,10 +1,11 @@
-import { Suspense } from "react"
+import { Suspense, cache } from "react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { Logo } from "@/components/layout/logo"
 import { BottomNav, SideRail } from "@/components/layout/side-rail"
 import { HeaderSearch, ThemeToggle, UserMenu } from "@/components/layout/header-actions"
 import { NotificationsMenu } from "@/components/layout/notifications-menu"
+import { LideLauncher } from "@/components/lide/lide-launcher"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ApiError } from "@/lib/api/errors"
 import { optional } from "@/lib/api/safe"
@@ -19,7 +20,7 @@ import type { Company, Notification, User } from "@/lib/types"
  * fazer. Qualquer outra falha devolve null: o cabeçalho perde o menu da conta,
  * mas a navegação continua de pé e a tela abaixo mostra o próprio erro.
  */
-async function loadSession(): Promise<{ user: User; company: Company } | null> {
+const loadSession = cache(async (): Promise<{ user: User; company: Company } | null> => {
   try {
     return await getSession()
   } catch (cause) {
@@ -28,7 +29,7 @@ async function loadSession(): Promise<{ user: User; company: Company } | null> {
     }
     return null
   }
-}
+})
 
 /**
  * Conta e avisos do topo, buscados **dentro** do próprio `<Suspense>`.
@@ -64,6 +65,16 @@ function HeaderActionsSkeleton() {
       <Skeleton className="size-11 rounded-pill md:size-10" />
     </>
   )
+}
+
+/**
+ * O assistente (issue 082) precisa do primeiro nome, então espera a sessão no
+ * próprio `<Suspense>`. `loadSession` é memoizada por requisição: não repete a chamada.
+ * Fica fora do cabeçalho porque o `backdrop-blur` dele prenderia o botão fixo.
+ */
+async function Assistant() {
+  const session = await loadSession()
+  return session ? <LideLauncher firstName={session.user.name.split(" ")[0]} /> : null
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -108,13 +119,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main
           id="conteudo"
           tabIndex={-1}
-          className="mx-auto max-w-[1440px] px-4 pt-2 pb-28 focus:outline-none md:px-6 md:pb-12 lg:px-8 print:p-0"
+          className="mx-auto max-w-[1440px] px-4 pt-2 pb-40 focus:outline-none md:px-6 md:pb-24 lg:px-8 print:p-0"
         >
           {children}
         </main>
       </div>
 
       <BottomNav />
+      {/* O assistente (issue 082). O fim da página tem folga para o botão não cobrir conteúdo */}
+      <Suspense fallback={null}>
+        <Assistant />
+      </Suspense>
     </div>
   )
 }

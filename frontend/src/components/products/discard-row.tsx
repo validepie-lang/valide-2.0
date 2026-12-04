@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { ProductArt } from "@/components/network/product-art"
 import { CheckCircle2 } from "lucide-react"
 import { QuantityStepper } from "@/components/ui/quantity-stepper"
 import { daysUntil } from "@/lib/utils/expiry"
@@ -11,6 +12,7 @@ function Content({ row }: { row: ExpiredLotRow }) {
   return (
     <>
       <span aria-hidden className="w-1 shrink-0 self-stretch rounded-pill bg-status-expired" />
+      <ProductArt name={row.productName} photoUrl={row.photoUrl} size="xs" className="self-center" />
       <span className="min-w-0 flex-1">
         <span className="block text-body font-semibold text-fg sm:truncate">{row.productName}</span>
         <span className="mt-0.5 block text-label text-fg-muted">

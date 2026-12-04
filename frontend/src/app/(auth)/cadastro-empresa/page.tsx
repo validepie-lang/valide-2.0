@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react"
-import { Logo } from "@/components/layout/logo"
 import { LinkButton } from "@/components/ui/button"
 import { WizardProgress } from "@/components/layout/wizard-progress"
+import { AuthTabs } from "@/components/auth/auth-tabs"
 import { StepProducts, StepStructure } from "@/components/auth/signup-steps"
 import { SignupCompanyForm } from "@/components/auth/signup-company-form"
 import { StepAddress } from "@/components/auth/signup-address"
@@ -20,9 +20,8 @@ export default async function CadastroEmpresaPage({
 
   return (
     <div className="mx-auto w-full max-w-2xl">
-      {/* Sem card, direto no fundo, como o login (issue 034) */}
-      <Logo />
-
+      {/* Sem card, direto no fundo, como o login (issue 034); entrar ou cadastrar lado a lado (issue 085) */}
+      <AuthTabs current="signup" />
       <div className="mt-8">
         <WizardProgress steps={STEPS} current={step} className="mb-7" />
 

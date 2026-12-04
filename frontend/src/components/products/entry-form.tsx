@@ -1,23 +1,15 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
 import { UnsavedGuard } from "@/components/ui/unsaved-guard"
 import { PackagePlus } from "lucide-react"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Card, CardSubtitle, CardTitle } from "@/components/ui/card"
-import { FormFailure, SubmitLabel, focusFirstError } from "@/components/ui/form-status"
-import { LotFields, emptyLot, type LotDraft } from "@/components/products/lot-fields"
+import { FormFailure, SubmitLabel } from "@/components/ui/form-status"
+import { LotFields } from "@/components/products/lot-fields"
+import { EntryLotChoice, RestockFields, SameLotNotice } from "@/components/products/entry-lot-choice"
 import { EntrySummary } from "@/components/products/entry-summary"
-import { EntryOriginFields, ORIGIN_IDS } from "@/components/products/entry-origin-fields"
-import { addLot } from "@/lib/actions/lots"
-import { UNREACHABLE } from "@/lib/actions/result"
-import {
-  validateEntryOrigin,
-  validateLot,
-  type EntryOriginDraft,
-  type LotDraftErrors,
-} from "@/lib/utils/lot-draft"
+import { EntryOriginFields } from "@/components/products/entry-origin-fields"
+import { useEntryForm } from "@/components/products/use-entry-form"
 import type { Product } from "@/lib/types"
 
 /**
@@ -33,6 +25,12 @@ import type { Product } from "@/lib/types"
  * action e, gravado, volta para onde o resultado aparece com a confirmação no
  * topo (Primer, Saving): o produto, ou a busca da entrada geral, para o
  * próximo da caixa que chegou.
+ *
+ * Issue 083: com lotes no produto, "Para qual lote?" vem antes dos campos.
+ * Lote que já existe pede só a quantidade e soma a ele (`POST
+ * /products/:id/lots/:lotId/entries`, v36); número repetido em "Lote novo"
+ * oferece somar, em vez de só recusar. O lote lido no código 2D da caixa já
+ * vem escolhido, ou, se ainda não existe, preenchido como lote novo.
  */
 export function EntryForm({
   product,
@@ -41,6 +39,7 @@ export function EntryForm({
   focusLot = false,
   returnTo = "product",
   suppliers = [],
+  read = null,
 }: {
   product: Product
   soonThresholdDays: number
@@ -52,61 +51,11 @@ export function EntryForm({
   returnTo?: "product" | "entry"
   /** fornecedores que já existem na conta, para sugerir (issue 072, item 22) */
   suppliers?: string[]
+  /** lote e validade ("AAAA-MM-DD") lidos no código 2D da caixa (issue 083) */
+  read?: { code: string; expiresAt: string | null } | null
 }) {
-  const router = useRouter()
-  const [lot, setLot] = useState<LotDraft>({ ...emptyLot(), key: 1 })
-  const [attempted, setAttempted] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [rejected, setRejected] = useState<{ code: string; message: string } | null>(null)
-  const [failure, setFailure] = useState<string | null>(null)
-  const [origin, setOrigin] = useState<EntryOriginDraft>({ supplier: product.supplier ?? "", invoice: "" })
-  const originErrors = attempted ? validateEntryOrigin(origin).errors : {}
-  const takenCodes = product.lots.map((existing) => existing.code)
-  const errors: LotDraftErrors = {
-    ...(attempted ? validateLot(lot, { takenCodes }).errors : {}),
-    ...(rejected && rejected.code === lot.code.trim() ? { code: rejected.message } : {}),
-  }
-  useEffect(() => {
-    if (focusLot) document.getElementById(`lote-${lot.key}`)?.focus()
-    // Só ao abrir: depois, o foco é de quem está digitando
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  const ids = {
-    code: `lote-${lot.key}`,
-    madeAt: `fab-${lot.key}`,
-    expiresAt: `val-${lot.key}`,
-    quantity: `qtd-${lot.key}`,
-  }
-
-  async function save() {
-    if (saving) return
-    const { errors: invalid, input } = validateLot(lot, { takenCodes })
-    const from = validateEntryOrigin(origin)
-    setAttempted(true)
-    setFailure(null)
-    if (!input) return focusFirstError(ids, invalid)
-    if (Object.keys(from.errors).length > 0) return focusFirstError(ORIGIN_IDS, from.errors)
-
-    setSaving(true)
-    const result = await addLot(product.id, { ...input, ...from.value }).catch(() => UNREACHABLE)
-    if (!result.ok) {
-      setSaving(false)
-      if (result.code === "LOT_CODE_TAKEN") {
-        setRejected({ code: input.code, message: result.message })
-        document.getElementById(ids.code)?.focus()
-      } else {
-        setFailure(result.message)
-      }
-      return
-    }
-    const done = new URLSearchParams({ registrado: "entrada", lote: input.code, qtd: String(input.quantity) })
-    if (returnTo === "entry") {
-      done.set("de", product.id)
-      router.push(`/estoque/entrada?${done}`)
-    } else {
-      router.push(`/estoque/${product.id}?${done}`)
-    }
-  }
+  const form = useEntryForm({ product, focusLot, returnTo, read })
+  const { lots, target, lot, setLot, saving, existing, same, errors, ids } = form
 
   return (
     <UnsavedGuard>
@@ -114,43 +63,72 @@ export function EntryForm({
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
-          void save()
+          void form.save()
         }}
         className="grid gap-4 lg:grid-cols-3"
       >
         <Card className="lg:col-span-2 lg:self-start">
           <CardTitle>O lote que está chegando</CardTitle>
           <CardSubtitle>
-            O número do lote e a validade vêm impressos na caixa, perto do código de barras.
+            {lots.length > 0
+              ? "Chegou mais de um lote que já está aqui? Escolha o lote e informe só a quantidade."
+              : "O número do lote e a validade vêm impressos na caixa, perto do código de barras."}
           </CardSubtitle>
-          <div className="mt-5">
-            <LotFields
-              lot={lot}
-              index={0}
-              heading={null}
-              removable={false}
-              takenCodes={takenCodes}
-              errors={errors}
-              readOnly={saving}
-              soonThresholdDays={soonThresholdDays}
-              onChange={(patch) => setLot((current) => ({ ...current, ...patch }))}
-              onRemove={() => undefined}
+          {lots.length > 0 ? (
+            <EntryLotChoice
+              lots={lots}
+              value={target}
+              onChange={form.setTarget}
+              unit={product.unit}
+              readCode={read?.code}
             />
+          ) : null}
+          <div className="mt-5">
+            {existing ? (
+              <RestockFields
+                lot={existing}
+                unit={product.unit}
+                id={ids.quantity}
+                value={lot.quantity}
+                error={errors.quantity}
+                readOnly={saving}
+                onChange={(quantity) => setLot((current) => ({ ...current, quantity }))}
+                readExpiresAt={
+                  read?.code.toLowerCase() === existing.code.toLowerCase() ? read.expiresAt : null
+                }
+              />
+            ) : (
+              <>
+                {/* Sem `takenCodes`: o número repetido vira "Somar ao lote", logo abaixo */}
+                <LotFields
+                  lot={lot}
+                  index={0}
+                  heading={null}
+                  removable={false}
+                  errors={errors}
+                  readOnly={saving}
+                  soonThresholdDays={soonThresholdDays}
+                  onChange={(patch) => setLot((current) => ({ ...current, ...patch }))}
+                  onRemove={() => undefined}
+                />
+                {same ? <SameLotNotice lot={same} onUse={() => form.sumToLot(same.id)} /> : null}
+              </>
+            )}
           </div>
           <EntryOriginFields
-            value={origin}
-            errors={originErrors}
+            value={form.origin}
+            errors={form.originErrors}
             suppliers={suppliers}
             readOnly={saving}
-            onChange={(patch) => setOrigin((current) => ({ ...current, ...patch }))}
+            onChange={(patch) => form.setOrigin((current) => ({ ...current, ...patch }))}
           />
         </Card>
 
         <aside aria-label="Resumo" className="flex flex-col gap-4">
-          <EntrySummary product={product} quantity={lot.quantity} />
+          <EntrySummary product={product} quantity={lot.quantity} lot={existing} />
 
           <div className="flex flex-col gap-2">
-            {failure ? <FormFailure message={failure} /> : null}
+            {form.failure ? <FormFailure message={form.failure} /> : null}
             <Button type="submit" size="lg" aria-busy={saving}>
               <SubmitLabel saving={saving} icon={PackagePlus}>
                 Registrar entrada

@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -45,10 +44,8 @@ export function SignupCompanyForm() {
       }}
     >
       <StepCompany errors={errors} />
-      <div className="mt-7 flex items-center justify-between gap-3 border-t border-line pt-6">
-        <Link href="/login" className="text-label font-medium text-fg-muted transition-colors hover:text-fg">
-          Já tenho conta
-        </Link>
+      {/* "Já tenho conta" saiu: as abas Entrar e Cadastrar farmácia estão no alto (issue 085) */}
+      <div className="mt-7 flex items-center justify-end gap-3 border-t border-line pt-6">
         <Button type="submit" size="lg">
           Continuar
           <ArrowRight className="size-4" aria-hidden />

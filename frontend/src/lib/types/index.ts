@@ -62,8 +62,11 @@ export interface Company {
   taxRegime: string
   address: Address
   phone: string
+  /** v39, issue 086 (item 115): opcional, ex.: o WhatsApp da loja */
+  secondaryPhone: string | null
   email: string
   website: string | null
+  /** v39: enviado por POST /companies/current/logo */
   logoUrl: string | null
   timezone: string
   currency: string
@@ -81,6 +84,10 @@ export interface User {
   /** false bloqueia o acesso sem apagar o que a pessoa registrou. */
   active: boolean
   avatarUrl: string | null
+  /** v32, só dígitos com DDD, opcional: o único uso é mandar o acesso (issue 078) */
+  phone: string | null
+  /** quando pediu uma senha nova pelo "Esqueci a senha" (issue 085, v38); null sem pedido */
+  passwordRequestedAt?: string | null
 }
 
 export interface Folder {
@@ -322,6 +329,19 @@ export interface DashboardCounts {
 export interface ExpiryWeekPoint {
   weekStart: string
   lotCount: number
+  /** v31: quantos lotes da semana já estão dentro da janela de A vencer (a semana que atravessa a janela tem os dois) */
+  soonLotCount: number
+  /** v31, centavos: custo dos lotes da semana */
+  value: number
+  /** v31, centavos: custo só dos lotes que já estão na janela de A vencer */
+  soonValue: number
+}
+
+/** v31: lotes e custo, para o topo da linha do tempo do Início */
+export interface LotTotal {
+  lotCount: number
+  /** centavos */
+  value: number
 }
 
 export interface FolderRiskPoint {
@@ -339,11 +359,15 @@ export interface ExpiringSoonItem {
   quantity: number
   /** unidade do produto, para a quantidade nunca aparecer sem ela */
   unit: ProductUnit
+  /** a foto do produto (v26), para a miniatura da lista (issue 084, v37) */
+  photoUrl?: string | null
 }
 
 /** Um lote no calendário de vencimentos (issue 052, contrato v17, proposto) */
 export interface CalendarLot extends ExpiringSoonItem {
   lotId: string
+  /** v31, centavos: quantidade vezes o custo do produto */
+  value: number
 }
 
 export interface DashboardData {
@@ -361,6 +385,8 @@ export interface DashboardData {
     valueAtStake: number
   }
   expiryByWeek: ExpiryWeekPoint[]
+  /** v31: os lotes vencidos e os que vencem na janela de A vencer, com o custo */
+  lotTotals: { expired: LotTotal; soon: LotTotal }
   byFolder: FolderRiskPoint[]
   expiringSoon: ExpiringSoonItem[]
   recentMovements: Movement[]
@@ -398,6 +424,138 @@ export interface LossReport {
   }[]
 }
 
+/* --------------------------------------------------------------------------
+   Rede de farmácias (issue 079, contrato v33, proposto). Dinheiro em centavos
+   -------------------------------------------------------------------------- */
+
+export interface NetworkPharmacy {
+  id: string
+  tradeName: string
+  district: string
+  city: string
+  state: string
+  /** só dígitos, com DDD: o contato entre as farmácias é pelo WhatsApp */
+  phone: string
+  /** distância até a farmácia de quem vê, em km, calculada pelo servidor */
+  distanceKm: number
+}
+
+/** Lote que outra farmácia pôs à venda (a vitrine) */
+export interface NetworkOffer {
+  id: string
+  pharmacy: NetworkPharmacy
+  productName: string
+  brand: string | null
+  unit: ProductUnit
+  lotCode: string
+  expiresAt: string
+  expiryStatus: ExpiryStatus
+  /** quanto ainda dá para pedir */
+  available: number
+  /** por unidade */
+  unitPrice: number
+  /** custo de aquisição de quem vende, por unidade: a base do desconto */
+  referencePrice: number
+  createdAt: string
+  /** foto do produto de quem vende (v34; a mesma da issue 070); null sem foto */
+  photoUrl: string | null
+}
+
+/** Lote que a minha farmácia pôs à venda */
+export interface NetworkListing extends Omit<NetworkOffer, "pharmacy"> {
+  productId: string
+  lotId: string
+  /** quanto foi posto à venda */
+  quantity: number
+  /** reservado em pedido aceito */
+  reserved: number
+  /** já entregue */
+  sold: number
+}
+
+export type NetworkOrderStatus = "pending" | "accepted" | "declined" | "delivered"
+
+export interface NetworkOrder {
+  id: string
+  /** número curto, para a conversa entre as farmácias */
+  number: string
+  side: "received" | "placed"
+  /** a outra farmácia: quem compra (recebido) ou quem vende (feito) */
+  pharmacy: NetworkPharmacy
+  /** o meu anúncio (recebido) ou a oferta (feito) */
+  listingId: string
+  productName: string
+  unit: ProductUnit
+  lotCode: string
+  expiresAt: string
+  expiryStatus: ExpiryStatus
+  quantity: number
+  unitPrice: number
+  status: NetworkOrderStatus
+  createdAt: string
+  updatedAt: string
+}
+
+/** Lote do meu estoque que pode ir à venda */
+export interface ListableLot {
+  productId: string
+  productName: string
+  unit: ProductUnit
+  lotId: string
+  lotCode: string
+  expiresAt: string
+  expiryStatus: ExpiryStatus
+  /** quantidade no lote menos o que já está à venda */
+  quantity: number
+  /** custo de aquisição por unidade */
+  cost: number
+  /** a foto do produto (issue 084, v37) */
+  photoUrl?: string | null
+}
+
+export type OfferSort = "expiry" | "discount" | "distance"
+
+/** Item do carrinho da rede (issue 080): mora num cookie do navegador, não no servidor */
+export interface CartItem {
+  offerId: string
+  quantity: number
+}
+
+/* --------------------------------------------------------------------------
+   Lide, o assistente (issue 082). Respostas montadas com os dados de sempre;
+   quando houver IA, o mesmo formato vem do servidor (v35, proposto)
+   -------------------------------------------------------------------------- */
+
+export interface LideLink {
+  href: string
+  label: string
+}
+
+export type LideBlock =
+  | { kind: "lots"; lots: CalendarLot[]; total: number; link?: LideLink }
+  | { kind: "risk"; total: number; expired: LotTotal; soon: LotTotal; link?: LideLink }
+  | {
+      kind: "prices"
+      lots: (ListableLot & { price: number; discount: number })[]
+      link?: LideLink
+    }
+  | {
+      kind: "report"
+      title: string
+      rows: { label: string; lotCount: number; value: number }[]
+      csv: string
+      fileName: string
+    }
+  | { kind: "steps"; steps: string[]; link?: LideLink }
+  | { kind: "points"; items: string[]; link?: LideLink }
+
+export interface LideAnswer {
+  text: string
+  blocks: LideBlock[]
+  /** o que mostrar como próximas perguntas */
+  suggestions: string[]
+}
+
 export const EXIT_REASON_LABEL: Record<ExitReason, string> = {
   sale: "Venda",
   damage: "Avaria",
@@ -422,4 +580,11 @@ export const UNIT_LABEL: Record<ProductUnit, string> = {
   un: "Unidade",
   kg: "Quilo",
   cx: "Caixa",
+}
+
+export const ORDER_STATUS_LABEL: Record<NetworkOrderStatus, string> = {
+  pending: "Esperando resposta",
+  accepted: "Aceito",
+  declined: "Recusado",
+  delivered: "Entregue",
 }

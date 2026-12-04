@@ -504,6 +504,8 @@ Data de validade fica em números porque é assim que vem impressa na embalagem,
 
 ### 14.5 Padrão de gráfico
 
+> **Mudou em 14/10/2026 (issue 077, pedido do Marcus):** os vencimentos do Início viraram a **linha do tempo**, um cartão só: no topo o custo do que vence na janela de A vencer e em quantos lotes; embaixo, "Vencidos" e as 8 semanas, cada coluna num trilho da altura toda (`bg-sunken`), com a parte já dentro da janela em âmbar (`--chart-soon`; vermelho `--status-expired` nos vencidos) e o resto na base; a coluna é um link que escolhe a lista embaixo (`?prazo=`), e a escolhida ganha a coluna em `bg-primary-soft` e o número numa pílula `bg-primary`. Feita em HTML e CSS, sem Recharts. O pico em `--chart-soon-focus` saiu: dois tons de âmbar pareciam duas categorias. Referências: Holo AI, MediLab, Ctrl Panel e Inventra (Behance).
+
 > **Mudou em 09/10/2026 (direção A):** no gráfico de vencimentos por semana, as semanas dentro da janela de A vencer são âmbar (`--chart-soon`), e o pico dentro dela, `--chart-soon-focus`. Fora da janela, a base neutra. É a linha "Cor de status só quando a barra representa aquele status" aplicada: os lotes dessas semanas são A vencer. E o gráfico passou a ficar em card, com título e legenda. Gráfico que não fala de validade continua como na tabela abaixo.
 
 | Regra | Valor |
@@ -559,6 +561,8 @@ Vermelho significa **problema que exige ação**: lote Vencido, ou erro que impe
 ### 14.9 Sinais de interface gerada
 
 > **Foto, desde 12/10/2026 (issue 067, decisão do Marcus):** uma foto por tela, num cartão de conteúdo que leva a algum lugar (no Início, a dica da Ajuda), com o texto numa faixa sólida da cor do trilho por cima. Nunca degradê sobre a foto, nunca foto só de enfeite ao lado de número. A variação semanal do valor em risco fica em pílula neutra; vermelho e verde continuam só de validade.
+
+> **Painel de entrar, desde 15/10/2026 (issue 085):** fixo e simples, a partir do exemplo que o Marcus mandou: a marca numa metade inteira, frase grande (`text-hero`), uma linha de apoio e um cartão só com dois valores e as barras das semanas, em cor sólida. Carrossel e prateleira de produtos foram tentados e tirados. Não voltam.
 
 > **Placar, desde 13/10/2026 (issue 072, decisão do Marcus em 12/10):** na fila de validades pendentes, "N seguidas" numa pílula `bg-primary-soft` com texto `accent-strong`, ao lado de "Produto X de Y"; a linha do salvo em `bg-primary-soft` com o ícone em `accent`; a cada 10 seguidas, troféu em `accent` e "Muito bem!". Cor da marca, nunca verde ou vermelho (são de validade), e sem animação: a fila é trabalho repetido. É a única tela com comemoração.
 
@@ -675,6 +679,7 @@ O petróleo da seção 16 durou um dia: o Marcus preferiu azul. Quatro azuis for
 | `--bg-page` | `#f5f4f0` papel | `#0f1220` | |
 | `--bg-surface` | `#ffffff` | `#171b2c` | |
 | `--bg-sunken` | `#ecebe5` | `#0b0e19` | |
+| `--bg-photo` | `#ffffff` | `#ffffff` | Fundo da foto de produto (issue 081): foto de loja vem com fundo branco, e o quadro fica branco nos dois temas |
 | `--fg` | `#16181f` | `#eceef6` | 16,1:1 / 16,1:1 |
 | `--fg-muted` | `#5a5e6b` | `#a3a9c2` | 5,9:1 no fundo, 5,4:1 no afundado / 7,3:1 no card |
 | `--primary` | `#1a3a8f`, texto branco | `#c3d0ff`, texto `#121c3d` | 10,3:1 / 11,0:1 |

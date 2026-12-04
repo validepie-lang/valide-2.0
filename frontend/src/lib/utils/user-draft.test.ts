@@ -9,7 +9,13 @@ import { describe, it } from "node:test"
 
 import { validateUserDraft, type UserDraft } from "./user-draft.ts"
 
-const valid: UserDraft = { name: "Ana Lima", login: "ana.lima", password: "12345678", role: "clerk" }
+const valid: UserDraft = {
+  name: "Ana Lima",
+  login: "ana.lima",
+  password: "12345678",
+  role: "clerk",
+  phone: "",
+}
 const create = { editing: false, takenLogins: ["juliana.ferreira"] }
 const edit = { editing: true, takenLogins: ["juliana.ferreira"] }
 
@@ -46,5 +52,13 @@ describe("validateUserDraft", () => {
 
   it("na edição, o usuário de acesso não é conferido", () => {
     assert.deepEqual(validateUserDraft({ ...valid, login: "juliana.ferreira" }, edit), {})
+  })
+})
+
+describe("telefone (issue 078)", () => {
+  it("vazio passa; incompleto não", () => {
+    assert.deepEqual(validateUserDraft(valid, create), {})
+    assert.deepEqual(validateUserDraft({ ...valid, phone: "(71) 99123-4456" }, create), {})
+    assert.match(validateUserDraft({ ...valid, phone: "71 9912" }, create).phone ?? "", /DDD/)
   })
 })

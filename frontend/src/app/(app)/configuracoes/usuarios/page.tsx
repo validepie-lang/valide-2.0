@@ -29,7 +29,11 @@ const PERMISSIONS: { action: string; allowed: UserRole[] }[] = [
 ]
 
 export default async function UsuariosPage({ searchParams }: { searchParams: Promise<{ cargo?: string }> }) {
-  const [users, { user: me }, { cargo }] = await Promise.all([getUsers(), getSession(), searchParams])
+  const [users, { user: me, company }, { cargo }] = await Promise.all([
+    getUsers(),
+    getSession(),
+    searchParams,
+  ])
 
   if (demoRole(cargo, me.role) !== "admin") {
     return <NoPermission what="Gerenciar quem tem acesso" />
@@ -40,7 +44,7 @@ export default async function UsuariosPage({ searchParams }: { searchParams: Pro
   return (
     <div className="flex max-w-[720px] flex-col gap-5 md:gap-6">
       {/* Adicionar, editar e bloquear (issue 040) */}
-      <UserManager initial={users} meId={me.id} />
+      <UserManager initial={users} meId={me.id} company={company.tradeName} />
 
       <Card className="p-0 md:p-0">
         <div className="p-4 md:px-6 md:pt-6 md:pb-4">

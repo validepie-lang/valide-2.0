@@ -8,18 +8,26 @@ import type { ExpiredLotRow } from "@/components/products/discard-batch"
  *
  * Só existe na impressão (`hidden print:block`); a tela some (`print:hidden`).
  * Preto no branco, sem cor de status: a impressora do balcão é de uma cor só.
+ * Com o logotipo da farmácia no alto, quando ela enviou um (issue 086, item 28).
  */
 export function DiscardPrintSheet({
   rows,
   pharmacy,
+  logoUrl,
   today,
 }: {
   rows: ExpiredLotRow[]
   pharmacy: string
+  logoUrl?: string | null
   today: string
 }) {
   return (
     <div className="hidden text-[11pt] text-black print:block">
+      {logoUrl ? (
+        // Do servidor do Pedro ou a miniatura da demonstração: o otimizador do Next não alcança
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={logoUrl} alt={`Logotipo de ${pharmacy}`} className="mb-3 h-12 w-auto object-contain" />
+      ) : null}
       <h1 className="text-[16pt] font-bold">Retirar vencidos da prateleira</h1>
       <p className="mt-1">
         {pharmacy} · {today} · {rows.length} {rows.length === 1 ? "lote" : "lotes"}

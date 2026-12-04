@@ -1,41 +1,25 @@
-import Link from "next/link"
-import { Logo } from "@/components/layout/logo"
+import { AuthTabs } from "@/components/auth/auth-tabs"
 import { LoginForm } from "@/components/auth/login-form"
 
 export const metadata = { title: "Entrar" }
 
+/**
+ * Entrar (issues 034 e 085). Pouca coisa, como no exemplo que o Marcus mandou
+ * em 15/10: uma saudação, entrar ou cadastrar lado a lado, os dois campos,
+ * "Esqueci a senha" embaixo da senha e o botão. Desde 09/11 o botão entra de
+ * verdade no backend do Antônio (`LoginForm`), quando a área `auth` está ligada.
+ */
 export default function LoginPage() {
   return (
-    <div className="mx-auto w-full max-w-sm">
-      {/* Logo acima do título, alinhado à esquerda, e o formulário direto no fundo,
-          sem card, como nas referências de login do Behance (issue 034). No
-          desktop a marca tem a outra metade da tela; aqui fica só o logo */}
-      <Logo />
+    <div className="mx-auto w-full max-w-[420px]">
+      <h1 className="font-display text-display font-bold text-fg">Que bom te ver</h1>
+      <p className="mt-2 text-body text-fg-muted">Entre para ver o que vence na sua farmácia.</p>
 
-      <div className="mt-10">
-        <h1 className="font-display text-display-sm font-bold text-fg">Entrar na sua conta</h1>
-        <p className="mt-1.5 text-label text-fg-muted">
-          Use o usuário que o administrador da farmácia criou para você.
-        </p>
-
-        {/* A mensagem de erro mora dentro do formulário, que é quem conversa com
-            a API. Usuário inexistente e senha errada recebem a mesma mensagem,
-            de propósito: mensagem diferente permite descobrir quais usuários
-            estão cadastrados */}
-        <LoginForm />
-
-        {/* "Don't have an account? Create an account", numa linha, como nas referências */}
-        <p className="mt-8 border-t border-line pt-5 text-center text-label text-fg-muted">
-          Sua empresa ainda não usa o Valide?{" "}
-          <Link href="/cadastro-empresa" className="font-semibold text-fg underline-offset-4 hover:underline">
-            Cadastrar empresa
-          </Link>
-        </p>
+      <div className="mt-8">
+        <AuthTabs current="login" />
       </div>
 
-      <p className="mt-6 text-center text-micro text-fg-muted">
-        Ao entrar você concorda com os termos de uso da plataforma.
-      </p>
+      <LoginForm />
     </div>
   )
 }

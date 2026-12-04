@@ -286,6 +286,32 @@ Formato: uma seção por decisão, mais recente no topo.
 
 ---
 
+## 2026-10-15: Lote repetido na entrada vira soma; lote vencido não se vende
+
+**Decisão:** na entrada, o produto mostra os lotes que já tem e a pessoa escolhe para qual vai a mercadoria: escolhido um que existe, só a quantidade, que soma a ele (`POST /products/:id/lots/:lotId/entries`, v36). Na saída, a sugestão é o primeiro lote que não venceu, e venda ou consumo interno de lote vencido são recusados (`422 EXPIRED_LOT_EXIT`). O código 2D da caixa (GS1 DataMatrix) é lido para marcar o lote certo. Aprovado pelo Marcus em 15/10 ("pode seguir").
+
+**Por quê:** chegar mais caixa de um lote já cadastrado é comum, e a recusa de 10/10 deixava o operador parado no balcão. Na saída, o lote que vence primeiro podia ser um vencido, marcado para venda com um clique (a Dipirona do exemplo).
+
+**Revê:** a recusa de código repetido de 10/10 (v11) continua valendo para lote novo; o caminho de quem chegou mais do mesmo lote passa a ser a soma.
+
+**Consequência:** a função pura `gs1.ts` lê o código 2D; a busca da entrada e da saída geral resolve o GTIN em `services/scan.ts`. Leitor 2D precisa mandar o separador GS (o padrão) para lote no meio do código.
+
+---
+
+## 2026-11-09: O backend do Antônio (valide-2.0) entra no repositório; o login de verdade fica pronto, desligado
+
+**Decisão:** o repositório recebe o backend em FastAPI (`backend/`), as migrations (`supabase/`) e o acesso ao banco (`database.py`) do repositório `valide-2.0` do Antônio, no lugar da pasta `Banco/` de 07/10. O frontend recebe o login e o sair que ele ligou ao backend (`services/auth.ts`, `POST /auth/login` e `POST /auth/logout`), no desenho aprovado da issue 085. O site continua publicado com dados de demonstração: a área `auth` só liga com `NEXT_PUBLIC_API_URL` e `NEXT_PUBLIC_API_LIVE`. Pedido do Marcus em 09/11; ele escolheu publicar só o repositório e o site.
+
+**Por quê:** o `frontend/` do `valide-2.0` é uma cópia do nosso de 14/10 (commit `b21404f`, issue 076); só 6 arquivos mudaram, o login e o sair. Trazer o resto por cima apagaria as issues 077 a 085. O banco do Supabase pode ainda não ter as migrations 003 a 005, e ligar o login sem conferir deixaria o site sem entrada.
+
+**Descartado:** publicar o backend agora (no Supabase ou com SQLite de demonstração). Fica para quando o Antônio confirmar o banco e a equipe escolher onde o backend roda.
+
+**Consequência:** `Banco/` saiu do repositório (ficou no computador de quem tinha) e entrou no `.gitignore`: ele guardava o `.env` com a senha do banco desde 07/10. O histórico do git ainda tem esse arquivo, então a senha do Supabase deve ser trocada pelo Antônio. Para ligar o login no ar, o backend precisa responder no mesmo endereço do site (reescrita `/api/v1` no Next), porque a sessão é um cookie que as telas do servidor repassam.
+
+**Revisar se:** o backend for publicado; aí `auth` liga primeiro, como manda o `config.ts`.
+
+---
+
 ## Template para nova decisão
 
 ```

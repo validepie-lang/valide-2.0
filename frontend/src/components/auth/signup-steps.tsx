@@ -34,7 +34,13 @@ export function StepCompany({ errors = {} }: { errors?: StepCompanyErrors }) {
         <Field label="CNPJ" htmlFor="cnpj" required error={errors.cnpj} className="sm:col-span-2">
           <Input {...f("cnpj")} placeholder="00.000.000/0000-00" inputMode="numeric" />
         </Field>
-        <Field label="Razão social" htmlFor="razao" required error={errors.legalName} className="sm:col-span-2">
+        <Field
+          label="Razão social"
+          htmlFor="razao"
+          required
+          error={errors.legalName}
+          className="sm:col-span-2"
+        >
           <Input {...f("legalName")} />
         </Field>
         <Field

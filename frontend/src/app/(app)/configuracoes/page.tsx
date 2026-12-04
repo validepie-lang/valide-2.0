@@ -1,8 +1,9 @@
 import { ThemeChoice } from "@/components/layout/theme-choice"
-import { ReadOnlyRows, SettingsSection } from "@/components/layout/settings-section"
-import { Avatar } from "@/components/ui/avatar"
-import { PasswordForm } from "@/components/settings/password-form"
-import { ProfileNameForm } from "@/components/settings/profile-name-form"
+import { SettingsSection } from "@/components/layout/settings-section"
+import { PasswordSection } from "@/components/settings/password-form"
+import { ProfileDataSection } from "@/components/settings/profile-name-form"
+import { SettingRow } from "@/components/settings/setting-row"
+import { readDemoImages } from "@/lib/services/demo-images"
 import { getSession } from "@/lib/services/session"
 import { readJournal } from "@/lib/services/demo-store"
 import { DemoReset } from "@/components/settings/demo-reset"
@@ -12,55 +13,39 @@ import { ROLE_LABEL } from "@/lib/types"
 export const metadata = { title: "Meu perfil" }
 
 /**
- * Uma coluna, seções sem card (SPEC 5.6). O envio de foto saiu em 08/10: o
- * botão não fazia nada e o contrato não tem endpoint de envio. O avatar usa as
- * iniciais até o envio existir.
- *
- * Desde a issue 059 o nome e a senha gravam, cada um no seu formulário e com
- * o seu aviso de sair sem salvar.
+ * Meu perfil. Desde a issue 086: as linhas têm o rótulo à esquerda (item 40),
+ * Seus dados e Senha gravam cada uma com Cancelar e Salvar no cabeçalho (item
+ * 41), a foto grava na hora (item 28) e trocar a senha pode tirar os outros
+ * aparelhos (item 113).
  */
 export default async function PerfilPage() {
   const { user, company } = await getSession()
   // Só no modo de demonstração (issue 071): com a API ligada, quem guarda é o servidor
-  const demo = isLive("products") ? null : (await readJournal()).length
+  // A foto da demonstração (issue 086) também é apagada pelo "Apagar o que a demonstração guardou"
+  const demo = isLive("products")
+    ? null
+    : (await readJournal()).length + Object.values(await readDemoImages()).filter(Boolean).length
 
   return (
-    <div className="flex max-w-[720px] flex-col gap-5 md:gap-6">
-      <SettingsSection
-        title="Seus dados"
-        description="É o nome que aparece no histórico quando você registra uma saída."
-      >
-        <div className="flex items-center gap-4">
-          <Avatar name={user.name} size="lg" />
-          <p className="min-w-0 truncate text-body font-medium text-fg">{user.name}</p>
-        </div>
+    <div className="flex max-w-[860px] flex-col gap-5 md:gap-6">
+      <ProfileDataSection
+        name={user.name}
+        avatarUrl={user.avatarUrl}
+        rows={[
+          { label: "Usuário", value: user.login },
+          { label: "Empresa", value: company.tradeName },
+          { label: "Cargo", value: ROLE_LABEL[user.role] },
+        ]}
+      />
 
-        <ReadOnlyRows
-          className="mt-6"
-          rows={[
-            { label: "Usuário", value: user.login },
-            { label: "Empresa", value: company.tradeName },
-            { label: "Cargo", value: ROLE_LABEL[user.role] },
-          ]}
-        />
-        <p className="mt-2 text-label text-fg-muted">
-          Usuário e cargo são definidos por quem administra a conta da empresa.
-        </p>
+      <PasswordSection />
 
-        <ProfileNameForm initialName={user.name} />
-      </SettingsSection>
-
-      <SettingsSection title="Senha" description="Troque quando quiser. Ao menos 8 caracteres.">
-        <PasswordForm />
-      </SettingsSection>
-
-      <SettingsSection
-        title="Aparência"
-        description="O tema escuro ajuda em loja com pouca luz. Vale para este navegador."
-      >
-        <div className="max-w-sm">
-          <ThemeChoice />
-        </div>
+      <SettingsSection title="Aparência" description="O tema escuro ajuda em loja com pouca luz.">
+        <SettingRow label="Tema" description="Vale para este navegador.">
+          <div className="max-w-sm">
+            <ThemeChoice />
+          </div>
+        </SettingRow>
       </SettingsSection>
 
       {demo !== null ? (

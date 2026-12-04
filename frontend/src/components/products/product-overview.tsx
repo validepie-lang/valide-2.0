@@ -1,4 +1,4 @@
-import { CalendarPlus } from "lucide-react"
+import { CalendarPlus, Tag } from "lucide-react"
 import { LinkButton } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -18,11 +18,17 @@ export function ProductOverview({
   product,
   lots,
   canEdit,
+  canSell,
 }: {
   product: Product
   lots: Lot[]
   canEdit: boolean
+  /** pôr à venda na rede (issue 079): Farmacêutico e Administrador */
+  canSell: boolean
 }) {
+  const nearest = lots[0] ?? null
+  // Só lote ainda válido vai à venda (business-rules 10)
+  const sellable = canSell && nearest && (nearest.status === "soon" || nearest.status === "ok")
   return (
     // Grade explícita: no celular a ordem é situação, lotes, estoque e ficha
     // (o estoque é nível 2, a ficha nível 3); no desktop o estoque sobe para
@@ -31,7 +37,19 @@ export function ProductOverview({
     // tem a foto: sem isso a grade abria vãos entre a situação, os lotes e a ficha
     <div className="grid items-start gap-5 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-6">
       <div className="min-w-0 lg:col-span-8 lg:row-start-1">
-        <LotSituation status={product.nearestExpiryStatus} nearest={lots[0] ?? null} unit={product.unit} />
+        <LotSituation
+          status={product.nearestExpiryStatus}
+          nearest={nearest}
+          unit={product.unit}
+          action={
+            sellable ? (
+              <LinkButton href={`/rede/anuncios?produto=${product.id}`} variant="secondary" size="sm">
+                <Tag className="size-4" aria-hidden />
+                Pôr à venda na rede
+              </LinkButton>
+            ) : undefined
+          }
+        />
       </div>
       <div className="min-w-0 lg:col-span-8 lg:row-start-2">
         <section aria-labelledby="lotes">

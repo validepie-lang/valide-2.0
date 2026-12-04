@@ -1,6 +1,6 @@
-import { ReadOnlyRows, SettingsSection } from "@/components/layout/settings-section"
+import { RowValue, SettingRow } from "@/components/settings/setting-row"
 import { CepInput } from "@/components/ui/cep-input"
-import { Field, Input, Select } from "@/components/ui/field"
+import { Input, Select } from "@/components/ui/field"
 import type { CompanyDraft, CompanyDraftErrors } from "@/lib/utils/settings-draft"
 import type { Company } from "@/lib/types"
 
@@ -18,40 +18,34 @@ export const COMPANY_FIELD_IDS: Record<keyof CompanyDraft, string> = {
   district: "emp-bairro",
   city: "emp-cidade",
   phone: "emp-tel",
+  secondaryPhone: "emp-tel2",
   email: "emp-email",
   website: "emp-site",
   soonThresholdDays: "janela",
   timezone: "fuso",
 }
 
-/** Lê os campos pelo `name`, que é a chave do rascunho */
-export function readCompanyDraft(form: HTMLFormElement): CompanyDraft {
-  const data = new FormData(form)
-  const draft = {} as CompanyDraft
-  for (const key of Object.keys(COMPANY_FIELD_IDS) as (keyof CompanyDraft)[]) {
-    draft[key] = String(data.get(key) ?? "")
-  }
-  return draft
+export type CompanySection = "identity" | "contact" | "window" | "preferences"
+
+/** Os campos de cada seção: cada uma grava sozinha (issue 086, item 41) */
+export const SECTION_KEYS: Record<CompanySection, (keyof CompanyDraft)[]> = {
+  identity: ["cnpj", "tradeName", "legalName", "stateRegistration", "cityRegistration", "taxRegime"],
+  contact: ["zipCode", "street", "number", "district", "city", "phone", "secondaryPhone", "email", "website"],
+  window: ["soonThresholdDays"],
+  preferences: ["timezone"],
 }
 
-/**
- * As seções de Empresa (SPEC 5.6), tiradas da página na issue 059, quando o
- * formulário passou a gravar. Campos sem estado: o formulário lê pelo `name`.
- *
- * Campos curtos e ligados entre si dividem a linha (Logradouro e Número,
- * Bairro e Cidade), como no endereço impresso. A largura do campo segue o
- * tamanho da resposta.
- */
-export function CompanyFields({
-  company,
-  errors,
-  readOnly,
-}: {
-  company: Company
-  errors: CompanyDraftErrors
-  readOnly: boolean
-}) {
-  const f = (key: keyof CompanyDraft, defaultValue: string) => ({
+/** Lê os campos da seção pelo `name`, que é a chave do rascunho */
+export function readSectionDraft(form: HTMLFormElement, keys: (keyof CompanyDraft)[]): Partial<CompanyDraft> {
+  const data = new FormData(form)
+  return Object.fromEntries(keys.map((key) => [key, String(data.get(key) ?? "")]))
+}
+
+type Props = { company: Company; errors: CompanyDraftErrors; readOnly: boolean }
+
+/** Em linhas (issue 086, item 40); sem estado, lidos pelo `name`; a largura segue a resposta */
+function helpers({ errors, readOnly }: Props) {
+  const input = (key: keyof CompanyDraft, defaultValue: string) => ({
     id: COMPANY_FIELD_IDS[key],
     name: key,
     defaultValue,
@@ -64,123 +58,143 @@ export function CompanyFields({
     name: key,
     defaultValue,
   })
-  const label = (key: keyof CompanyDraft) => ({ htmlFor: COMPANY_FIELD_IDS[key], error: errors[key] })
+  const row = (key: keyof CompanyDraft) => ({ htmlFor: COMPANY_FIELD_IDS[key], error: errors[key] })
+  return { input, select, row }
+}
 
+export function IdentityFields(props: Props) {
+  const { company } = props
+  const { input, select, row } = helpers(props)
   return (
     <>
-      <SettingsSection title="Dados cadastrais" description="Aparecem nos relatórios que você exporta.">
-        <div className="flex flex-col gap-4">
-          <Field label="CNPJ" {...label("cnpj")} required className="sm:max-w-xs">
-            <Input {...f("cnpj", company.cnpj)} inputMode="numeric" />
-          </Field>
-          <Field label="Nome fantasia" {...label("tradeName")} required>
-            <Input {...f("tradeName", company.tradeName)} />
-          </Field>
-          <Field label="Razão social" {...label("legalName")} required>
-            <Input {...f("legalName", company.legalName)} />
-          </Field>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Inscrição estadual" {...label("stateRegistration")} hint="Opcional">
-              <Input {...f("stateRegistration", company.stateRegistration ?? "")} />
-            </Field>
-            <Field label="Inscrição municipal" {...label("cityRegistration")} hint="Opcional">
-              <Input {...f("cityRegistration", company.cityRegistration ?? "")} />
-            </Field>
-          </div>
-          <Field label="Regime tributário" {...label("taxRegime")} className="sm:max-w-xs">
-            <Select {...select("taxRegime", company.taxRegime)}>
-              <option>Simples Nacional</option>
-              <option>Lucro Presumido</option>
-              <option>Lucro Real</option>
-              <option>MEI</option>
-            </Select>
-          </Field>
+      <SettingRow label="CNPJ" {...row("cnpj")} required>
+        <Input {...input("cnpj", company.cnpj)} inputMode="numeric" className="sm:max-w-xs" />
+      </SettingRow>
+      <SettingRow label="Nome fantasia" description="O que está na fachada." {...row("tradeName")} required>
+        <Input {...input("tradeName", company.tradeName)} />
+      </SettingRow>
+      <SettingRow label="Razão social" description="Como está no CNPJ." {...row("legalName")} required>
+        <Input {...input("legalName", company.legalName)} />
+      </SettingRow>
+      <SettingRow label="Inscrição estadual" {...row("stateRegistration")} hint="Opcional">
+        <Input {...input("stateRegistration", company.stateRegistration ?? "")} className="sm:max-w-xs" />
+      </SettingRow>
+      <SettingRow label="Inscrição municipal" {...row("cityRegistration")} hint="Opcional">
+        <Input {...input("cityRegistration", company.cityRegistration ?? "")} className="sm:max-w-xs" />
+      </SettingRow>
+      <SettingRow label="Regime tributário" {...row("taxRegime")}>
+        <div className="sm:max-w-xs">
+          <Select {...select("taxRegime", company.taxRegime)}>
+            <option>Simples Nacional</option>
+            <option>Lucro Presumido</option>
+            <option>Lucro Real</option>
+            <option>MEI</option>
+          </Select>
         </div>
-      </SettingsSection>
+      </SettingRow>
+    </>
+  )
+}
 
-      <SettingsSection title="Endereço e contato">
-        <div className="flex flex-col gap-4">
-          {/* O CEP preenche logradouro, bairro e cidade (issue 063). A largura vai no campo:
-              a mensagem da busca usa a linha toda */}
-          <Field label="CEP" {...label("zipCode")}>
-            <CepInput
-              {...f("zipCode", company.address.zipCode)}
-              className="sm:max-w-48"
-              targets={{
-                street: COMPANY_FIELD_IDS.street,
-                district: COMPANY_FIELD_IDS.district,
-                city: COMPANY_FIELD_IDS.city,
-              }}
-            />
-          </Field>
-          <div className="grid gap-4 sm:grid-cols-4">
-            <Field label="Logradouro" {...label("street")} className="sm:col-span-3">
-              <Input {...f("street", company.address.street)} />
-            </Field>
-            <Field label="Número" {...label("number")}>
-              <Input {...f("number", company.address.number)} />
-            </Field>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Bairro" {...label("district")}>
-              <Input {...f("district", company.address.district)} />
-            </Field>
-            <Field label="Cidade" {...label("city")}>
-              <Input {...f("city", company.address.city)} />
-            </Field>
-          </div>
-          <Field label="Telefone" {...label("phone")} className="sm:max-w-xs">
-            <Input {...f("phone", company.phone)} type="tel" />
-          </Field>
-          <Field label="E-mail" {...label("email")}>
-            <Input {...f("email", company.email)} type="email" />
-          </Field>
-          <Field label="Site" {...label("website")} hint="Opcional">
-            <Input
-              {...f("website", company.website ?? "")}
-              type="url"
-              inputMode="url"
-              placeholder="Ex.: www.suafarmacia.com.br"
-            />
-          </Field>
-        </div>
-      </SettingsSection>
-
-      {/* Decisão fechada em 16/09: 30 dias como padrão, configurável por conta */}
-      <SettingsSection
-        title="Janela de a vencer"
-        description="Quantos dias antes do vencimento um produto passa a contar como A vencer."
+export function ContactFields(props: Props) {
+  const { company } = props
+  const { input, row } = helpers(props)
+  return (
+    <>
+      {/* O CEP preenche logradouro, bairro e cidade (issue 063) */}
+      <SettingRow label="CEP" description="Preenche o endereço." {...row("zipCode")}>
+        <CepInput
+          {...input("zipCode", company.address.zipCode)}
+          className="sm:max-w-48"
+          targets={{
+            street: COMPANY_FIELD_IDS.street,
+            district: COMPANY_FIELD_IDS.district,
+            city: COMPANY_FIELD_IDS.city,
+          }}
+        />
+      </SettingRow>
+      <SettingRow label="Logradouro" {...row("street")}>
+        <Input {...input("street", company.address.street)} />
+      </SettingRow>
+      <SettingRow label="Número" {...row("number")}>
+        <Input {...input("number", company.address.number)} className="sm:max-w-32" />
+      </SettingRow>
+      <SettingRow label="Bairro" {...row("district")}>
+        <Input {...input("district", company.address.district)} className="sm:max-w-sm" />
+      </SettingRow>
+      <SettingRow label="Cidade" {...row("city")}>
+        <Input {...input("city", company.address.city)} className="sm:max-w-sm" />
+      </SettingRow>
+      <SettingRow label="Telefone" {...row("phone")}>
+        <Input {...input("phone", company.phone)} type="tel" className="sm:max-w-xs" />
+      </SettingRow>
+      <SettingRow
+        label="Segundo telefone"
+        description="Ex.: o WhatsApp da loja."
+        {...row("secondaryPhone")}
+        hint="Opcional"
       >
-        <Field
-          label="Avisar com antecedência de"
-          {...label("soonThresholdDays")}
-          hint="Padrão de 30 dias. Loja com giro rápido costuma usar menos. Ao salvar, a contagem do painel inteiro muda."
-        >
-          {/* A largura vai no campo, não no Field: o texto de apoio quebrava em três linhas */}
-          <div className="sm:max-w-xs">
-            <Select {...select("soonThresholdDays", String(company.soonThresholdDays))}>
-              <option value="7">7 dias</option>
-              <option value="15">15 dias</option>
-              <option value="30">30 dias</option>
-              <option value="45">45 dias</option>
-              <option value="60">60 dias</option>
-              <option value="90">90 dias</option>
-            </Select>
-          </div>
-        </Field>
-      </SettingsSection>
+        <Input
+          {...input("secondaryPhone", company.secondaryPhone ?? "")}
+          type="tel"
+          className="sm:max-w-xs"
+        />
+      </SettingRow>
+      <SettingRow label="E-mail" {...row("email")}>
+        <Input {...input("email", company.email)} type="email" />
+      </SettingRow>
+      <SettingRow label="Site" {...row("website")} hint="Opcional">
+        <Input
+          {...input("website", company.website ?? "")}
+          type="url"
+          inputMode="url"
+          placeholder="Ex.: www.suafarmacia.com.br"
+        />
+      </SettingRow>
+    </>
+  )
+}
 
-      <SettingsSection title="Preferências">
-        <Field label="Fuso horário" {...label("timezone")} className="sm:max-w-sm">
-          <Select {...select("timezone", company.timezone)}>
+/* Decisão fechada em 16/09: 30 dias como padrão, configurável por conta */
+export function WindowFields(props: Props) {
+  const { select, row } = helpers(props)
+  return (
+    <SettingRow
+      label="Avisar com antecedência de"
+      {...row("soonThresholdDays")}
+      hint="Padrão de 30 dias. Loja com giro rápido costuma usar menos. Ao salvar, a contagem do painel inteiro muda."
+    >
+      <div className="sm:max-w-xs">
+        <Select {...select("soonThresholdDays", String(props.company.soonThresholdDays))}>
+          <option value="7">7 dias</option>
+          <option value="15">15 dias</option>
+          <option value="30">30 dias</option>
+          <option value="45">45 dias</option>
+          <option value="60">60 dias</option>
+          <option value="90">90 dias</option>
+        </Select>
+      </div>
+    </SettingRow>
+  )
+}
+
+export function PreferenceFields(props: Props) {
+  const { select, row } = helpers(props)
+  return (
+    <>
+      <SettingRow label="Fuso horário" {...row("timezone")}>
+        <div className="sm:max-w-sm">
+          <Select {...select("timezone", props.company.timezone)}>
             <option value="America/Bahia">Brasília, horário de Salvador</option>
             <option value="America/Sao_Paulo">Brasília, horário de São Paulo</option>
             <option value="America/Manaus">Manaus</option>
           </Select>
-        </Field>
-        {/* Uma opção só: lista de escolha com um item é ruído */}
-        <ReadOnlyRows className="mt-6" rows={[{ label: "Moeda", value: "Real brasileiro, R$" }]} />
-      </SettingsSection>
+        </div>
+      </SettingRow>
+      {/* Uma opção só: lista de escolha com um item é ruído */}
+      <SettingRow label="Moeda">
+        <RowValue>Real brasileiro, R$</RowValue>
+      </SettingRow>
     </>
   )
 }

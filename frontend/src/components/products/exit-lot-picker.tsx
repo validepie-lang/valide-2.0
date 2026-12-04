@@ -6,7 +6,7 @@ import type { ExpiryStatus } from "@/lib/utils/expiry"
 import type { Lot, ProductUnit } from "@/lib/types"
 
 /** Direção A: barra de estado à esquerda de cada lote, como no estoque e no detalhe */
-const LOT_BAR: Record<ExpiryStatus, string> = {
+export const LOT_BAR: Record<ExpiryStatus, string> = {
   expired: "border-l-status-expired",
   soon: "border-l-status-soon",
   ok: "border-l-status-ok",
@@ -17,29 +17,45 @@ const LOT_BAR: Record<ExpiryStatus, string> = {
  * De qual lote sai (saída do produto). Separado do formulário na issue 047
  * (item 31): o formulário passava de 200 linhas.
  *
- * FEFO sugere, não obriga: `lots` chega do que vence primeiro ao último, e o
- * primeiro vem marcado, mas qualquer um pode ser escolhido.
+ * FEFO sugere, não obriga: `lots` chega do que vence primeiro ao último, e
+ * qualquer um pode ser escolhido. Desde a issue 083 a sugestão é o primeiro
+ * que não venceu (`suggestedId`), e o lote lido no código 2D da caixa aparece
+ * como lido, ou, se o produto não tem esse lote, um aviso.
  */
 export function ExitLotPicker({
   lots,
   value,
   onChange,
   unit,
+  suggestedId,
+  readCode,
 }: {
   lots: Lot[]
   value: string
   onChange: (lotId: string) => void
   unit: ProductUnit
+  suggestedId?: string
+  readCode?: string | null
 }) {
+  const read = readCode?.trim().toLowerCase()
+  const readMissing = Boolean(read) && !lots.some((l) => l.code.toLowerCase() === read)
   return (
     <Card>
       <CardTitle>De qual lote vai sair</CardTitle>
-      <CardSubtitle>Sugerimos o que vence primeiro. Se precisar tirar de outro, é só escolher.</CardSubtitle>
+      <CardSubtitle>
+        Sugerimos o que vence primeiro entre os que não venceram. Se precisar tirar de outro, é só escolher.
+      </CardSubtitle>
+      {readMissing ? (
+        <p role="status" className="mt-4 rounded-md bg-sunken p-3 text-label text-fg">
+          O lote <strong className="font-semibold">{readCode}</strong>, lido na caixa, não está no estoque
+          deste produto. Confira a caixa ou escolha o lote abaixo.
+        </p>
+      ) : null}
 
       <fieldset className="mt-5">
         <legend className="sr-only">Escolha o lote</legend>
         <div className="grid gap-2">
-          {lots.map((option, i) => {
+          {lots.map((option) => {
             const checked = option.id === value
             return (
               <label
@@ -62,7 +78,11 @@ export function ExitLotPicker({
                 <span className="text-body font-medium text-fg tnum">Lote {option.code}</span>
                 {/* Texto neutro, como na tabela de lotes: a pílula cheia em cor de
                     ação competia com o botão de registrar */}
-                {i === 0 ? <span className="text-label text-fg-muted">vence primeiro</span> : null}
+                {read === option.code.toLowerCase() ? (
+                  <span className="text-label text-fg-muted">lido na caixa</span>
+                ) : option.id === suggestedId ? (
+                  <span className="text-label text-fg-muted">vence primeiro</span>
+                ) : null}
                 <span className="text-label text-fg-muted tnum">
                   {option.status === "expired" ? "venceu em" : "vence em"} {formatDate(option.expiresAt)}
                 </span>

@@ -198,6 +198,16 @@ Decisões sobre como o produto se comporta e como fala com o usuário. Mais rece
 
 ---
 
+## 2026-10-14: Avisos sai do menu lateral
+
+**Contexto:** o Marcus pediu para tirar "Avisos" do menu lateral: o sino no topo já mostra os avisos e leva à página deles.
+
+**Decisão:** o trilho do desktop volta a oito destinos, sem Avisos. A página `/avisos` continua, e se chega a ela pelo rodapé do sino (e pela página 404). A barra do celular já não tinha Avisos.
+
+**Consequência:** o estoque abaixo do mínimo, que só aparece na página de Avisos, passa a depender do sino para ser achado.
+
+---
+
 ## Template para nova decisão
 
 ```

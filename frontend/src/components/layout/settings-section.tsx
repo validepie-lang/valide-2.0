@@ -11,11 +11,17 @@ import { cn } from "@/lib/utils/cn"
 export function SettingsSection({
   title,
   description,
+  actions,
   children,
   className,
 }: {
   title: string
   description?: string
+  /**
+   * Cancelar e Salvar da seção (issue 086, item 41): no cabeçalho a partir de
+   * 640 px; no celular, no fim da seção, perto do polegar e do último campo
+   */
+  actions?: React.ReactNode
   children: React.ReactNode
   className?: string
 }) {
@@ -30,13 +36,19 @@ export function SettingsSection({
       aria-labelledby={id}
       className={cn("overflow-hidden rounded-md border border-line bg-surface shadow-card", className)}
     >
-      <div className="border-b border-line px-5 py-4 md:px-6">
-        <h2 id={id} className="font-display text-section font-bold text-fg">
-          {title}
-        </h2>
-        {description ? <p className="mt-1 text-label text-fg-muted">{description}</p> : null}
+      <div className="flex items-start justify-between gap-6 border-b border-line px-5 py-4 md:px-6">
+        <div className="min-w-0">
+          <h2 id={id} className="font-display text-section font-bold text-fg">
+            {title}
+          </h2>
+          {description ? <p className="mt-1 text-label text-fg-muted">{description}</p> : null}
+        </div>
+        {actions ? <div className="hidden min-h-9 shrink-0 items-center sm:flex">{actions}</div> : null}
       </div>
-      <div className="p-5 md:p-6">{children}</div>
+      <div className="p-5 md:p-6">
+        {children}
+        {actions ? <div className="mt-5 sm:hidden [&:has(>p:empty)]:mt-0">{actions}</div> : null}
+      </div>
     </section>
   )
 }

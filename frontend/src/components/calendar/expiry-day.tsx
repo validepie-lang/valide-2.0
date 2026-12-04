@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ProductArt } from "@/components/network/product-art"
 import { CalendarCheck } from "lucide-react"
 import { Card, CardSubtitle, CardTitle } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -38,6 +39,7 @@ export function ExpiryDay({ day, lots }: { day: string; lots: CalendarLot[] }) {
                 href={`/estoque/${lot.productId}`}
                 className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-primary-soft md:px-6"
               >
+                <ProductArt name={lot.productName} photoUrl={lot.photoUrl} size="xs" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-body font-medium text-fg">{lot.productName}</span>
                   <span className="mt-0.5 block text-label text-fg-muted">

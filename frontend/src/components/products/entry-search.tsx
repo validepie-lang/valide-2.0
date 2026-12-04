@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ProductArt } from "@/components/network/product-art"
 import { ChevronRight, PackageSearch, ScanBarcode } from "lucide-react"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Card, CardSubtitle, CardTitle } from "@/components/ui/card"
@@ -7,6 +8,7 @@ import { StatusChip } from "@/components/ui/status-chip"
 import { CameraScan } from "@/components/products/camera-scan"
 import { ScanSearchForm, ScanSignal, ScanSoundToggle } from "@/components/products/scan-signal"
 import { formatQuantity } from "@/lib/utils/format"
+import { FROM_HOME, keepOrigin } from "@/lib/utils/origin"
 import type { Product } from "@/lib/types"
 
 /**
@@ -20,6 +22,9 @@ import type { Product } from "@/lib/types"
  * Issue 074: na entrada, nome com um resultado só também abre direto, e a
  * leitura bipa (achou, um agudo; não achou, dois graves), com "Bip ao ler" para
  * desligar neste aparelho.
+ *
+ * Issue 083: o código 2D da caixa de remédio também abre o produto, com o
+ * lote lido (a página resolve, em `services/scan.ts`).
  */
 /** Só números, de 8 a 14: o tamanho dos códigos EAN-8, UPC, EAN-13 e GTIN-14 */
 const BARCODE = /^\d{8,14}$/
@@ -30,7 +35,7 @@ const MODE = {
     path: "/estoque/entrada",
     title: "Qual produto chegou?",
     subtitle:
-      "Bipe o código de barras da caixa ou escreva o nome. Com o leitor do caixa, o produto abre sozinho.",
+      "Bipe o código de barras ou o código 2D da caixa, ou escreva o nome. Pelo código 2D, o lote e a validade já vêm preenchidos.",
     pick: "Escolha o que chegou.",
     empty:
       "Confira o número impresso embaixo do código de barras, ou busque pelo nome. Se o produto chegou pela primeira vez, cadastre antes.",
@@ -40,7 +45,7 @@ const MODE = {
     path: "/estoque/saida",
     title: "Qual produto está saindo?",
     subtitle:
-      "Bipe o código de barras ou escreva o nome. Com o leitor do caixa, a saída do produto abre sozinha.",
+      "Bipe o código de barras ou o código 2D da caixa, ou escreva o nome. Pelo código 2D, o lote da caixa já vem marcado.",
     pick: "Escolha o que está saindo.",
     empty:
       "Confira o número impresso embaixo do código de barras, ou busque pelo nome. Só sai do estoque o que está cadastrado nele.",
@@ -52,10 +57,13 @@ export function EntrySearch({
   term,
   results,
   mode = "entry",
+  fromHome = false,
 }: {
   term?: string
   results: Product[] | null
   mode?: keyof typeof MODE
+  /** veio do Início: a busca e o produto escolhido levam a origem junto */
+  fromHome?: boolean
 }) {
   const m = MODE[mode]
   return (
@@ -65,6 +73,7 @@ export function EntrySearch({
         <CardSubtitle>{m.subtitle}</CardSubtitle>
 
         <ScanSearchForm action={m.path} className="mt-5 flex flex-col gap-3 sm:flex-row">
+          {fromHome ? <input type="hidden" name="origem" value={FROM_HOME} /> : null}
           <label htmlFor="entrada-busca" className="sr-only">
             Código de barras, código interno ou nome do produto
           </label>
@@ -105,9 +114,10 @@ export function EntrySearch({
             {results.map((p) => (
               <li key={p.id} className="border-b border-line last:border-b-0">
                 <Link
-                  href={m.href(p.id)}
+                  href={keepOrigin(m.href(p.id), fromHome)}
                   className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-primary-soft md:px-6"
                 >
+                  <ProductArt name={p.name} photoUrl={p.photoUrl} size="xs" />
                   <div className="min-w-0 flex-1">
                     <p className="text-body font-medium text-fg">{p.name}</p>
                     <p className="mt-0.5 text-label text-fg-muted">

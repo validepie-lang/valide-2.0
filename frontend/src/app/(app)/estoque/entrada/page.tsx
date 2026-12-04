@@ -1,17 +1,20 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { ScanQrCode } from "lucide-react"
 import { PageHeader } from "@/components/layout/page-header"
 import { Card } from "@/components/ui/card"
+import { ProductArt } from "@/components/network/product-art"
 import { EntryForm } from "@/components/products/entry-form"
 import { EntrySearch } from "@/components/products/entry-search"
 import { EntryToday } from "@/components/products/entry-today"
 import { ScanSignal } from "@/components/products/scan-signal"
 import { RegisteredBanner, parseRegistered } from "@/components/products/registered-banner"
 import { getMovements } from "@/lib/services/movements"
-import { getProduct, getProductFacets, getProducts } from "@/lib/services/products"
+import { getProduct, getProductFacets } from "@/lib/services/products"
+import { findScanned } from "@/lib/services/scan"
 import { getSession } from "@/lib/services/session"
 import { calendarToday } from "@/lib/utils/calendar"
-import { formatQuantity } from "@/lib/utils/format"
+import { formatDate, formatQuantity } from "@/lib/utils/format"
 
 export const metadata = { title: "Registrar entrada" }
 
@@ -37,6 +40,9 @@ export default async function EntradaGeralPage({
     lido?: string
     /** o nome que achou um produto só e o abriu direto (issue 074, item 83) */
     achado?: string
+    /** lote e validade lidos no código 2D da caixa (issue 083) */
+    lotelido?: string
+    validadelida?: string
   }>
 }) {
   const query = await searchParams
@@ -52,6 +58,7 @@ export default async function EntradaGeralPage({
   )
 
   if (produto) {
+    const read = query.lotelido ? { code: query.lotelido, expiresAt: query.validadelida ?? null } : null
     const [product, { company }, { suppliers }] = await Promise.all([
       getProduct(produto),
       getSession(),
@@ -65,17 +72,34 @@ export default async function EntradaGeralPage({
             <ScanSignal kind="found" signalKey={`${product.id}-${query.lido ?? query.achado}`} />
           ) : null}
           <Card className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              {/* Aberto sozinho pelo nome (item 83): diz por quê, para quem esperava uma lista */}
-              <p className="text-label text-fg-muted">
-                {query.achado ? `Único produto para “${query.achado}”` : "Produto"}
-              </p>
-              <p className="mt-0.5 font-display text-section font-bold text-fg">{product.name}</p>
-              <p className="mt-0.5 text-label text-fg-muted">
-                <span className="whitespace-nowrap">{product.sku}</span>
-                {product.barcode ? <span className="whitespace-nowrap"> · {product.barcode}</span> : null}
-                {" · "}tem <span className="tnum">{formatQuantity(product.totalQuantity, product.unit)}</span>
-              </p>
+            <div className="flex min-w-0 items-center gap-4">
+              <ProductArt name={product.name} photoUrl={product.photoUrl} size="sm" />
+              <div className="min-w-0">
+                {/* Aberto sozinho pelo nome (item 83): diz por quê, para quem esperava uma lista */}
+                <p className="text-label text-fg-muted">
+                  {query.achado ? `Único produto para “${query.achado}”` : "Produto"}
+                </p>
+                <p className="mt-0.5 font-display text-section font-bold text-fg">{product.name}</p>
+                <p className="mt-0.5 text-label text-fg-muted">
+                  <span className="whitespace-nowrap">{product.sku}</span>
+                  {product.barcode ? <span className="whitespace-nowrap"> · {product.barcode}</span> : null}
+                  {" · "}tem{" "}
+                  <span className="tnum">{formatQuantity(product.totalQuantity, product.unit)}</span>
+                </p>
+                {read ? (
+                  <p className="mt-2 flex items-center gap-1.5 text-label text-fg">
+                    <ScanQrCode className="size-4 shrink-0 text-primary" aria-hidden />
+                    <span>
+                      Lido do código 2D: lote <strong className="font-semibold">{read.code}</strong>
+                      {read.expiresAt ? (
+                        <>
+                          , validade <span className="tnum">{formatDate(`${read.expiresAt}T00:00:00Z`)}</span>
+                        </>
+                      ) : null}
+                    </span>
+                  </p>
+                ) : null}
+              </div>
             </div>
             <Link
               href="/estoque/entrada"
@@ -91,6 +115,7 @@ export default async function EntradaGeralPage({
             focusLot
             returnTo="entry"
             suppliers={suppliers}
+            read={read}
           />
         </div>
       )
@@ -98,15 +123,22 @@ export default async function EntradaGeralPage({
   }
 
   let results = null
+  let shown = term
   if (term) {
-    const { data } = await getProducts({ search: term, perPage: MAX_RESULTS })
-    // Código exato (o que o leitor manda) abre o produto sem passar pela lista
-    const exact = data.find((p) => p.barcode === term || p.sku.toLowerCase() === term.toLowerCase())
-    if (exact) redirect(`/estoque/entrada?produto=${exact.id}&lido=${encodeURIComponent(term)}`)
+    const scan = await findScanned(term, MAX_RESULTS)
+    // Código exato (o que o leitor manda) abre o produto sem passar pela lista; do código 2D
+    // da caixa, o lote e a validade lidos vão junto (issue 083)
+    if (scan.exact) {
+      const next = new URLSearchParams({ produto: scan.exact.id, lido: scan.term })
+      if (scan.read?.lot) next.set("lotelido", scan.read.lot)
+      if (scan.read?.expiresAt) next.set("validadelida", scan.read.expiresAt)
+      redirect(`/estoque/entrada?${next}`)
+    }
     // Pelo nome, um resultado só também abre (issue 074, item 83); a tela do produto diz que foi o único
-    if (data.length === 1)
-      redirect(`/estoque/entrada?produto=${data[0].id}&achado=${encodeURIComponent(term)}`)
-    results = data
+    if (!scan.read && scan.results.length === 1)
+      redirect(`/estoque/entrada?produto=${scan.results[0].id}&achado=${encodeURIComponent(term)}`)
+    results = scan.results
+    shown = scan.term
   }
 
   // O que já entrou hoje pelas mãos de quem está usando (issue 074, item 81)
@@ -131,7 +163,7 @@ export default async function EntradaGeralPage({
               product={{ name: registeredProduct.name, href: `/estoque/${registeredProduct.id}` }}
             />
           ) : null}
-          <EntrySearch term={term} results={results} />
+          <EntrySearch term={shown} results={results} />
         </div>
         <EntryToday
           movements={conferred.data}

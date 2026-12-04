@@ -12,8 +12,6 @@ import type { NextConfig } from "next";
 const API_ORIGIN = process.env.API_ORIGIN?.replace(/\/+$/, "")
 
 const nextConfig: NextConfig = {
-  // Não conta ao mundo qual framework (e versão) responde
-  poweredByHeader: false,
   /**
    * Proxy de `/api/v1/*` para o backend.
    *
@@ -36,6 +34,8 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // Não conta ao mundo qual framework (e versão) responde
+  poweredByHeader: false,
   /**
    * Cabeçalhos de segurança que valem para toda resposta, inclusive arquivo
    * estático (auditoria de 28/11/2026). A política de conteúdo (CSP) muda a cada

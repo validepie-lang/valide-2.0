@@ -1,6 +1,6 @@
 import { ArrowRight, Minus, TrendingDown, TrendingUp } from "lucide-react"
 import { LinkButton } from "@/components/ui/button"
-import { formatMoney, formatMoneyWhole, formatNumber } from "@/lib/utils/format"
+import { formatMoney, formatMoneyWhole } from "@/lib/utils/format"
 import { weekChange } from "@/lib/utils/week-change"
 import type { DashboardData } from "@/lib/types"
 
@@ -12,17 +12,22 @@ const TREND_ICON = { up: TrendingUp, down: TrendingDown, flat: Minus } as const
  *
  * A variação fica numa pílula no canto, como no Pharmly, e em texto neutro:
  * vermelho e verde são de validade. Sem a semana passada, a pílula não aparece.
+ *
+ * Desde 14/10 (issue 077, Marcus achou dois "valores em risco" divergentes) a
+ * divisão é em reais, não em produtos: R$ X vencidos mais R$ Y a vencer dá o
+ * número grande, e os dois aparecem iguais nas colunas da linha do tempo. As
+ * contagens ficam nos cartões de estado ao lado.
  */
 export function ValueAtRiskCard({
   dashboard,
   threshold,
 }: {
-  dashboard: Pick<DashboardData, "valueAtRisk" | "valueAtRiskLastWeek" | "counts">
+  dashboard: Pick<DashboardData, "valueAtRisk" | "valueAtRiskLastWeek" | "lotTotals">
   threshold: number
 }) {
-  const { expired: expiredCount, soon: soonCount } = dashboard.counts
-  const atRisk = expiredCount + soonCount
-  const expiredShare = atRisk > 0 ? (expiredCount / atRisk) * 100 : 0
+  const { expired, soon } = dashboard.lotTotals
+  const atRisk = expired.value + soon.value
+  const expiredShare = atRisk > 0 ? (expired.value / atRisk) * 100 : 0
   const change = weekChange(dashboard.valueAtRisk, dashboard.valueAtRiskLastWeek)
   const TrendIcon = change ? TREND_ICON[change.direction] : null
 
@@ -63,13 +68,13 @@ export function ValueAtRiskCard({
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden className="size-2 rounded-pill bg-status-expired" />
               <span>
-                <span className="tnum">{formatNumber(expiredCount)}</span> vencidos
+                <span className="tnum">{formatMoneyWhole(expired.value)}</span> vencidos
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden className="size-2 rounded-pill bg-status-soon" />
               <span>
-                <span className="tnum">{formatNumber(soonCount)}</span> a vencer
+                <span className="tnum">{formatMoneyWhole(soon.value)}</span> a vencer
               </span>
             </span>
           </p>

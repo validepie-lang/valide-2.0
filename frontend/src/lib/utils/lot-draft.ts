@@ -124,6 +124,22 @@ export function validateQueueLot(
   }
 }
 
+/* --------------------------------------- entrada num lote que já existe (083) */
+
+/** O que vai para `POST /products/:id/lots/:lotId/entries` (contrato v36) */
+export type RestockInput = { quantity: number; supplier?: string | null; invoiceNumber?: string | null }
+
+/**
+ * Mais caixas de um lote que o produto já tem (issue 083): número e validade
+ * são os do lote, então só a quantidade é conferida.
+ */
+export function validateRestock(typed: string): { error: string | null; quantity: number | null } {
+  const quantity = parseQuantity(typed)
+  if (!typed.trim()) return { error: "Informe quanto chegou deste lote.", quantity: null }
+  if (!Number.isFinite(quantity) || quantity <= 0) return { error: NOT_POSITIVE, quantity: null }
+  return { error: null, quantity }
+}
+
 /* ------------------------------------------------- origem da entrada (22) */
 
 export type EntryOriginDraft = { supplier: string; invoice: string }

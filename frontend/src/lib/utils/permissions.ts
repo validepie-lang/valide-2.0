@@ -32,6 +32,14 @@ export function canAdjustStock(role: UserRole): boolean {
   return role === "pharmacist" || role === "admin"
 }
 
+/**
+ * Quem anuncia, compra e responde pedidos na rede (issue 079, business-rules
+ * 10): Farmacêutico e Administrador, como o descarte. O Balconista vê.
+ */
+export function canTradeOnNetwork(role: UserRole): boolean {
+  return role === "pharmacist" || role === "admin"
+}
+
 export function isDiscard(reason: ExitReason): boolean {
   return DISCARD_REASONS.includes(reason)
 }

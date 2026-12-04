@@ -4,13 +4,13 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   ArrowLeftRight,
-  Bell,
   CalendarClock,
   CalendarDays,
   CircleHelp,
   House,
   Package,
   Settings,
+  Store,
   TrendingDown,
   type LucideIcon,
 } from "lucide-react"
@@ -29,6 +29,8 @@ const QUEUE: Item = {
   exact: true,
 }
 // Perdas (issue 036): o item que o canvas da direção A já mostrava
+// Rede de farmácias (issue 079): vender o lote que vai vencer e comprar de outras farmácias
+const NETWORK: Item = { href: "/rede", label: "Rede", icon: Store }
 const LOSSES: Item = { href: "/perdas", label: "Perdas", icon: TrendingDown }
 const SETTINGS: Item = { href: "/configuracoes", label: "Ajustes", icon: Settings }
 const HELP: Item = { href: "/ajuda", label: "Ajuda", icon: CircleHelp, exact: true }
@@ -36,16 +38,18 @@ const HELP: Item = { href: "/ajuda", label: "Ajuda", icon: CircleHelp, exact: tr
 /**
  * Oito destinos no desktop (issue 066, itens 80, 97 e 61 do que ficou de
  * fora): Movimentações e Calendário continuam como abas do Estoque, e o menu
- * leva direto a elas; Avisos continua também no sino. "Movimentos", e não
+ * leva direto a elas. "Movimentos", e não
  * "Movimentações", porque a palavra longa passa da largura do trilho.
+ * Nove desde a issue 079, com a Rede logo depois de Validades. Oito de novo desde
+ * 14/10 (pedido do Marcus): Avisos saiu, porque o sino do topo já leva a eles.
  */
 const RAIL: Item[] = [
   HOME,
   STOCK,
   QUEUE,
+  NETWORK,
   { href: "/estoque/movimentacoes", label: "Movimentos", icon: ArrowLeftRight },
   { href: "/estoque/calendario", label: "Calendário", icon: CalendarDays },
-  { href: "/avisos", label: "Avisos", icon: Bell },
   LOSSES,
   SETTINGS,
 ]

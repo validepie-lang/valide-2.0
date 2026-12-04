@@ -7,6 +7,7 @@
  */
 
 import type { UserRole } from "@/lib/types"
+import { phoneError } from "./user-contact.ts"
 
 /** Do menor para o maior nível, como em `perfil_acesso` */
 export const ROLE_ORDER: readonly UserRole[] = ["clerk", "pharmacist", "admin"]
@@ -24,7 +25,7 @@ export const MIN_PASSWORD = 8
 /** Letras sem acento, números, ponto, hífen e sublinhado: o que se digita no login sem erro */
 const LOGIN_PATTERN = /^[a-z0-9._-]+$/i
 
-export type UserDraft = { name: string; login: string; password: string; role: UserRole }
+export type UserDraft = { name: string; login: string; password: string; role: UserRole; phone: string }
 export type UserDraftErrors = Partial<Record<keyof UserDraft, string>>
 
 /**
@@ -50,6 +51,10 @@ export function validateUserDraft(
     errors.password = editing
       ? `A nova senha precisa de ao menos ${MIN_PASSWORD} caracteres.`
       : `Ao menos ${MIN_PASSWORD} caracteres.`
+
+  // Telefone (issue 078): opcional, mas completo quando preenchido
+  const phone = phoneError(draft.phone)
+  if (phone) errors.phone = phone
 
   return errors
 }

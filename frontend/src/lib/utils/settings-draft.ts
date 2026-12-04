@@ -59,6 +59,7 @@ export type CompanyDraft = {
   district: string
   city: string
   phone: string
+  secondaryPhone: string
   email: string
   website: string
   soonThresholdDays: string
@@ -76,10 +77,48 @@ export type CompanyPatch = {
   taxRegime: string
   address: { zipCode: string; street: string; number: string; district: string; city: string }
   phone: string
+  secondaryPhone: string | null
   email: string
   website: string | null
   soonThresholdDays: number
   timezone: string
+}
+
+/** O rascunho com o que está salvo: cada seção de Empresa grava sozinha e manda as outras como estão (issue 086) */
+export function companyToDraft(company: {
+  cnpj: string
+  tradeName: string
+  legalName: string
+  stateRegistration: string | null
+  cityRegistration: string | null
+  taxRegime: string
+  address: { zipCode: string; street: string; number: string; district: string; city: string }
+  phone: string
+  secondaryPhone: string | null
+  email: string
+  website: string | null
+  soonThresholdDays: number
+  timezone: string
+}): CompanyDraft {
+  return {
+    cnpj: company.cnpj,
+    tradeName: company.tradeName,
+    legalName: company.legalName,
+    stateRegistration: company.stateRegistration ?? "",
+    cityRegistration: company.cityRegistration ?? "",
+    taxRegime: company.taxRegime,
+    zipCode: company.address.zipCode,
+    street: company.address.street,
+    number: company.address.number,
+    district: company.address.district,
+    city: company.address.city,
+    phone: company.phone,
+    secondaryPhone: company.secondaryPhone ?? "",
+    email: company.email,
+    website: company.website ?? "",
+    soonThresholdDays: String(company.soonThresholdDays),
+    timezone: company.timezone,
+  }
 }
 
 /**
@@ -109,6 +148,11 @@ export function validateCompany(draft: CompanyDraft): {
   if (identity.tradeName) errors.tradeName = identity.tradeName
   if (identity.legalName) errors.legalName = identity.legalName
   if (t("zipCode") && digits(t("zipCode")).length !== 8) errors.zipCode = "O CEP tem 8 números."
+  // Segundo telefone (issue 086, item 115): opcional; preenchido, com DDD
+  const second = digits(t("secondaryPhone"))
+  if (second && (second.length < 10 || second.length > 11)) {
+    errors.secondaryPhone = "Confira o telefone: com DDD, são 10 ou 11 números."
+  }
   if (t("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t("email"))) {
     errors.email = "Confira o e-mail: falta o @ ou o domínio."
   }
@@ -135,6 +179,7 @@ export function validateCompany(draft: CompanyDraft): {
         city: t("city"),
       },
       phone: t("phone"),
+      secondaryPhone: t("secondaryPhone") || null,
       email: t("email"),
       website,
       soonThresholdDays: days,

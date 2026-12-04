@@ -45,6 +45,8 @@ O produto assume o status do **lote que vence primeiro**. Um produto com um lote
 - A quantidade total do produto é a soma das quantidades dos lotes
 - **Validação de frontend:** data de validade não pode ser anterior à data de fabricação
 - **Validação de frontend:** ao cadastrar um lote já vencido, a interface avisa mas não impede. Produto vencido no estoque existe e precisa ser registrado para ser descartado
+- **Mais caixas de um lote que já existe (15/10/2026, issue 083):** a entrada mostra os lotes do produto e deixa escolher um. A quantidade soma ao lote e vira ENTRADA no histórico; número e validade não mudam. Número repetido em "Lote novo" oferece somar, em vez de só recusar. Um lote novo com número repetido continua recusado (`LOT_CODE_TAKEN`)
+- **Código 2D da caixa (issue 083):** o GS1 DataMatrix do remédio traz GTIN, lote e validade. Lido na entrada, o lote já vem escolhido (ou preenchido como lote novo); validade lida diferente da do lote cadastrado é avisada, não bloqueada
 
 ---
 
@@ -61,6 +63,8 @@ O motivo é o que permite ao gestor entender onde está a perda, e é a base do 
 Ao dar baixa, o sistema **sugere** o lote que vence primeiro, já pré-selecionado e sinalizado.
 
 Sugere, não obriga. Se o balconista precisa dar baixa em outro lote, ele troca. Interface que força a regra quebra o trabalho real de quem está no balcão.
+
+**Desde 15/10/2026 (issue 083):** a sugestão é o primeiro lote que **não venceu**; lote vencido nunca vem marcado para venda. Lido no código 2D da caixa, o lote lido vem marcado. Lote vencido não sai como **venda** nem como **consumo interno**: só avaria, roubo ou vencimento. Escolher um lote vencido já põe o motivo em Vencimento para quem pode descartar.
 
 ### 3.3. Registro automático
 
@@ -109,6 +113,7 @@ Três cargos, conforme a tabela `perfil_acesso` do banco (07/10/2026), em ordem 
 | Informar lote e validade | Sim | Sim | Sim |
 | **Descartar por vencimento ou avaria** | **Não** | Sim | Sim |
 | **Corrigir uma movimentação (ajuste)** | **Não** | Sim | Sim |
+| **Anunciar, comprar e responder pedidos na rede (seção 10)** | **Não** | Sim | Sim |
 | Importar catálogo | Não | Não | Sim |
 | Gerenciar pastas | Não | Não | Sim |
 | Gerenciar usuários | Não | Não | Sim |
@@ -174,7 +179,32 @@ Soma do custo de aquisição dos produtos com status **vencido** mais **a vencer
 
 ---
 
-## 10. Fora do escopo desta versão
+## 10. Rede de farmácias (14/10/2026, issue 079)
+
+Decidido pelo Marcus em 14/10/2026. PRD em `docs/02-prd/prd-rede-de-farmacias.md`. **Protótipo:** roda com dado simulado; nada disto existe no servidor ainda (contrato v33).
+
+- **Só farmácias da rede compram.** Não há venda ao público
+- **Qualquer lote ainda válido** (A vencer ou No prazo) pode ir à venda. Lote vencido, nunca
+- A quantidade à venda não passa do que o lote tem, menos o que já está à venda
+- **Preço sugerido:** desconto sobre o custo de aquisição, pelos dias que faltam para vencer. Quem anuncia pode mudar
+
+| Dias para vencer | Desconto sugerido |
+| --- | --- |
+| Até 15 | 50% |
+| De 16 a 30 | 35% |
+| De 31 a 60 | 20% |
+| Mais de 60 | 10% |
+
+- **Pedido:** esperando resposta → aceito ou recusado → entregue. Quem compra cancela só enquanto espera resposta. Aceitar reserva a quantidade; recusar libera
+- **Entregue lança a SAÍDA** do lote com motivo Venda (regra 3.1), com a farmácia e o número do pedido na observação. O histórico continua imutável
+- Pagamento e frete são combinados entre as farmácias, fora do Valide
+- O que outra farmácia vê é o anúncio (produto, lote, validade, quantidade, preço, nome, bairro e distância), nunca o estoque. É a primeira informação que cruza contas (regra 4): a confirmar com o Pedro e o Antônio
+- **Quem anuncia, compra e responde pedidos:** Farmacêutico e Administrador (proposta do frontend, como o descarte). O Balconista vê. A confirmar com o Pedro
+- **Em aberto:** a regra sanitária da venda entre farmácias (farmácia não é distribuidora; controlados da Portaria 344). Pergunta para a farmácia parceira antes de qualquer versão real
+
+---
+
+## 11. Fora do escopo desta versão
 
 Sem tela e sem regra implementada. Se alguém pedir, estão no backlog como posteriores.
 

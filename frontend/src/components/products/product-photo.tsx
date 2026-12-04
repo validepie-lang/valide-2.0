@@ -67,11 +67,12 @@ export function ProductPhoto({
       className="overflow-hidden rounded-md border border-line bg-surface shadow-card"
     >
       {/* Sem foto, uma faixa baixa: o quadro vazio empurrava o cartão Estoque para baixo */}
-      <div className={cn("relative bg-sunken", url ? "aspect-[4/3]" : "h-24")}>
+      {/* Foto de embalagem vem com fundo branco: inteira, sem corte, sobre o branco (issue 084) */}
+      <div className={cn("relative", url ? "aspect-[4/3] bg-photo" : "h-24 bg-sunken")}>
         {url ? (
           // A foto vem do servidor do Pedro ou do próprio navegador (simulado): o otimizador do Next não alcança
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt={`Foto de ${productName}`} className="size-full object-cover" />
+          <img src={url} alt={`Foto de ${productName}`} className="size-full object-contain p-4" />
         ) : (
           <div className="grid size-full place-items-center text-fg-muted">
             <span className="flex items-center gap-2 text-label">

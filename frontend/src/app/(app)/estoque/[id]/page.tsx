@@ -15,7 +15,8 @@ import { getMovements } from "@/lib/services/movements"
 import { getProductChanges, getProductNotes } from "@/lib/services/product-extras"
 import { getSession } from "@/lib/services/session"
 import { formatNumber } from "@/lib/utils/format"
-import { canEditProduct, demoRole } from "@/lib/utils/permissions"
+import { canEditProduct, canTradeOnNetwork, demoRole } from "@/lib/utils/permissions"
+import { HOME_BACK, isFromHome } from "@/lib/utils/origin"
 
 /**
  * Detalhe do produto: tem algo a resolver, e em qual lote (SPEC 5.3).
@@ -51,9 +52,12 @@ export default async function ProdutoPage({
     cargo?: string
     mov?: string
     desfeito?: string
+    /** veio do "Registrar saída" ou do "Adicionar produto" do Início */
+    origem?: string
   }>
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams])
+  const fromHome = isFromHome(query.origem)
   const { aba } = query
   // Volta da entrada ou da saída gravada (issue 054)
   const registered = parseRegistered(query)
@@ -68,6 +72,8 @@ export default async function ProdutoPage({
   if (!product) notFound()
   // Item 18 (issue 070, decisão do Marcus): o Balconista vê, não edita
   const canEdit = canEditProduct(demoRole(query.cargo, user.role))
+  // Rede de farmácias (issue 079): quem pode pôr o lote à venda
+  const canSell = canTradeOnNetwork(demoRole(query.cargo, user.role))
   // O cargo de demonstração acompanha a troca de aba
   const keep = query.cargo ? `cargo=${encodeURIComponent(query.cargo)}` : ""
 
@@ -108,7 +114,7 @@ export default async function ProdutoPage({
         ) : null}
         <PageHeader
           title={product.name}
-          back={{ href: "/estoque", label: "Voltar ao estoque" }}
+          back={fromHome ? HOME_BACK : { href: "/estoque", label: "Voltar ao estoque" }}
           description={
             <>
               {product.sku}
@@ -177,7 +183,7 @@ export default async function ProdutoPage({
           </Card>
         </section>
       ) : (
-        <ProductOverview product={product} lots={lots} canEdit={canEdit} />
+        <ProductOverview product={product} lots={lots} canEdit={canEdit} canSell={canSell} />
       )}
     </div>
   )

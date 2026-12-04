@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/errors"
 import { demoProducts, record, unrecord } from "@/lib/services/demo-store"
 import { CURRENT_COMPANY } from "@/lib/mocks/session"
 import { getExpiryStatus } from "@/lib/utils/expiry"
-import type { LotInput } from "@/lib/utils/lot-draft"
+import type { LotInput, RestockInput } from "@/lib/utils/lot-draft"
 import type { CalendarLot, Lot } from "@/lib/types"
 
 /**
@@ -51,6 +51,44 @@ export async function createLot(productId: string, input: LotInput): Promise<Lot
 }
 
 /**
+ * POST /products/:id/lots/:lotId/entries (issue 083, contrato v36, proposto):
+ * mais caixas de um lote que o produto já tem. O servidor soma a quantidade e
+ * grava a ENTRADA no histórico, com fornecedor e nota como na entrada de lote
+ * novo. Número e validade não mudam.
+ *
+ * Sem a área ligada, a soma fica no registro da demonstração.
+ */
+export async function restockLot(productId: string, lotId: string, input: RestockInput): Promise<Lot> {
+  if (isLive("products")) {
+    const path = `/products/${encodeURIComponent(productId)}/lots/${encodeURIComponent(lotId)}/entries`
+    const { lot } = await apiPost<{ lot: Lot }>(path, input)
+    return lot
+  }
+  const product = (await demoProducts()).find((p) => p.id === productId)
+  const lot = product?.lots.find((l) => l.id === lotId)
+  if (!product || !lot) {
+    throw new ApiError(
+      "notFound",
+      404,
+      "Este lote não está mais no estoque. Escolha outro lote ou registre como lote novo.",
+      "LOT_NOT_FOUND",
+    )
+  }
+  await record({
+    t: "restock",
+    at: new Date().toISOString(),
+    id: `entrada-simulada-${Date.now()}`,
+    productId,
+    lotId,
+    lotCode: lot.code,
+    quantity: input.quantity,
+    supplier: input.supplier ?? null,
+    invoiceNumber: input.invoiceNumber ?? null,
+  })
+  return { ...lot, quantity: lot.quantity + input.quantity }
+}
+
+/**
  * DELETE /products/:id/lots/:lotId (issue 072, item 98, contrato v27): desfaz
  * o lote que acabou de entrar pela fila. O servidor só aceita lote sem outra
  * movimentação além da própria ENTRADA (`409 LOT_NOT_REMOVABLE`).
@@ -78,9 +116,11 @@ export async function deleteLot(productId: string, lotId: string): Promise<void>
  * último, com o produto e o status prontos. É o calendário de vencimentos.
  * Sem a área ligada, sai dos lotes do catálogo simulado.
  */
-export async function getLotsExpiring({ from, to }: { from: string; to: string }): Promise<CalendarLot[]> {
+export async function getLotsExpiring({ from, to }: { from?: string; to: string }): Promise<CalendarLot[]> {
   if (isLive("products")) {
-    const { data } = await apiGet<{ data: CalendarLot[] }>("/lots", { expiresFrom: from, expiresTo: to })
+    // v31: sem `expiresFrom`, todos até `expiresTo` (os vencidos do Início)
+    const query = from ? { expiresFrom: from, expiresTo: to } : { expiresTo: to }
+    const { data } = await apiGet<{ data: CalendarLot[] }>("/lots", query)
     return data
   }
   return (await demoProducts())
@@ -95,11 +135,13 @@ export async function getLotsExpiring({ from, to }: { from: string; to: string }
         status: lot.status,
         quantity: lot.quantity,
         unit: p.unit,
+        value: lot.quantity * p.acquisitionCost,
+        photoUrl: p.photoUrl,
       })),
     )
     .filter((lot) => {
       const day = lot.expiresAt.slice(0, 10)
-      return day >= from && day <= to
+      return lot.quantity > 0 && (!from || day >= from) && day <= to
     })
     .sort((a, b) => a.expiresAt.localeCompare(b.expiresAt))
 }

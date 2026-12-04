@@ -8,9 +8,12 @@ import { Dialog, DialogActions } from "@/components/ui/dialog"
 
 /** O que o navegador expõe em `window.BarcodeDetector` (Chrome no Android, macOS e Windows) */
 type Detector = { detect: (source: HTMLVideoElement) => Promise<{ rawValue: string }[]> }
-type DetectorClass = new (options: { formats: string[] }) => Detector
+type DetectorClass = (new (options: { formats: string[] }) => Detector) & {
+  getSupportedFormats?: () => Promise<string[]>
+}
 
-const FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"]
+/** Os códigos lineares da caixa e, desde a issue 083, o código 2D do remédio (DataMatrix) */
+const FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "data_matrix"]
 
 function hasCamera(): boolean {
   return typeof window !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia)
@@ -19,14 +22,33 @@ function hasCamera(): boolean {
 /**
  * O leitor do navegador, quando existe; senão (Safari no iPhone, Firefox), o
  * ZXing, carregado só agora que a câmera abriu (issue 074, item 94). Lê os
- * códigos de barras de produto (EAN, UPC e Code 128), que é o que a farmácia
- * bipa; o leitor só de códigos lineares é bem menor que o completo.
+ * códigos de barras de produto (EAN, UPC e Code 128) e, desde a issue 083, o
+ * DataMatrix da caixa de remédio, que traz o lote e a validade. Por isso o
+ * ZXing é o leitor de vários formatos, limitado aos que a farmácia usa.
  */
 async function makeDetector(): Promise<Detector> {
   const Native = (window as unknown as { BarcodeDetector?: DetectorClass }).BarcodeDetector
-  if (Native) return new Native({ formats: FORMATS })
-  const { BrowserCodeReader, BrowserMultiFormatOneDReader } = await import("@zxing/browser")
-  const reader = new BrowserMultiFormatOneDReader()
+  if (Native) {
+    // Formato que o aparelho não lê faz o leitor recusar a lista inteira
+    const supported = (await Native.getSupportedFormats?.().catch(() => null)) ?? FORMATS
+    return new Native({ formats: FORMATS.filter((f) => supported.includes(f)) })
+  }
+  const [{ BrowserCodeReader, BrowserMultiFormatReader }, { BarcodeFormat, DecodeHintType }] =
+    await Promise.all([import("@zxing/browser"), import("@zxing/library")])
+  const hints = new Map([
+    [
+      DecodeHintType.POSSIBLE_FORMATS,
+      [
+        BarcodeFormat.EAN_13,
+        BarcodeFormat.EAN_8,
+        BarcodeFormat.UPC_A,
+        BarcodeFormat.UPC_E,
+        BarcodeFormat.CODE_128,
+        BarcodeFormat.DATA_MATRIX,
+      ],
+    ],
+  ])
+  const reader = new BrowserMultiFormatReader(hints)
   return {
     detect: async (video) => {
       try {
@@ -132,7 +154,7 @@ export function CameraScan({ action = "/estoque/entrada" }: { action?: string })
         open={open}
         onClose={() => setOpen(false)}
         title="Ler o código de barras"
-        description="Aponte a câmera para o código da caixa. Ao ler, o produto abre sozinho."
+        description="Aponte a câmera para o código de barras ou para o quadradinho do código 2D. Ao ler, o produto abre sozinho."
       >
         <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-md bg-rail">
           {error ? (

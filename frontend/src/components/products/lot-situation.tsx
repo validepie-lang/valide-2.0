@@ -26,12 +26,15 @@ export function LotSituation({
   status,
   nearest,
   unit,
+  action,
   children,
 }: {
   status: ExpiryStatus
   /** o lote que vence primeiro, ou null se o produto não tem lote */
   nearest: Lot | null
   unit: ProductUnit
+  /** o que fazer com o lote, abaixo da frase (issue 079: pôr à venda na rede) */
+  action?: React.ReactNode
   /** os números do produto, abaixo da frase */
   children?: React.ReactNode
 }) {
@@ -64,6 +67,7 @@ export function LotSituation({
             </span>
           </p>
         )}
+        {action}
       </div>
       {children ? <div className="mt-6 border-t border-line pt-6">{children}</div> : null}
     </section>
